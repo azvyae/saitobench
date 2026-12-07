@@ -28,7 +28,7 @@ const en = {
         "Pick at least one framework above to see its numbers.",
     "compare.emptyTitle": "Nothing picked",
     "compare.lede":
-        "Pick the frameworks you're deciding between, then switch the route and the concurrency. Every chart and table below follows your choice, and the address keeps it so you can share the comparison.",
+        "Pick the frameworks you're deciding between, then switch the route. Every chart and table below follows your choice, and the address keeps it so you can share the comparison.",
     "compare.method": "Every number here was made the same way.",
     "compare.methodLink": "Read how it is measured.",
     "compare.none": "Clear",
@@ -48,7 +48,7 @@ const en = {
     "nav.compare": "Compare",
     "nav.menu": "Menu",
     "results.lede":
-        "Every chart follows the route and concurrency picked at the top. The table under them holds the same numbers.",
+        "Every chart follows the route picked at the top. The table under them holds the same numbers.",
     "results.title": "All the numbers",
     "table.caption": "at c=",
     "table.errors": "Errors",
@@ -82,7 +82,7 @@ const id: Record<StringKey, string> = {
         "Pilih minimal satu framework di atas untuk melihat angkanya.",
     "compare.emptyTitle": "Belum ada yang dipilih",
     "compare.lede":
-        "Pilih framework yang lagi kamu timbang, lalu ganti rute dan konkurensinya. Semua grafik dan tabel di bawah ikut pilihanmu, dan alamat halamannya menyimpan pilihan itu jadi perbandingannya bisa kamu bagikan.",
+        "Pilih framework yang lagi kamu timbang, lalu ganti rutenya. Semua grafik dan tabel di bawah ikut pilihanmu, dan alamat halamannya menyimpan pilihan itu jadi perbandingannya bisa kamu bagikan.",
     "compare.method": "Semua angka di sini dibuat dengan cara yang sama.",
     "compare.methodLink": "Baca cara mengukurnya.",
     "compare.none": "Kosongkan",
@@ -102,7 +102,7 @@ const id: Record<StringKey, string> = {
     "nav.compare": "Bandingkan",
     "nav.menu": "Menu",
     "results.lede":
-        "Semua grafik ikut rute dan konkurensi yang kamu pilih di atas. Tabel di bawahnya berisi angka yang sama.",
+        "Semua grafik ikut rute yang kamu pilih di atas. Tabel di bawahnya berisi angka yang sama.",
     "results.title": "Semua angkanya",
     "table.caption": "di c=",
     "table.errors": "Error",
