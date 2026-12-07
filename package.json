@@ -1,4 +1,7 @@
 {
+    "dependencies": {
+        "gsap": "^3.15.1"
+    },
     "devDependencies": {
         "@biomejs/biome": "^2.6.8",
         "@sveltejs/adapter-static": "^4.0.1",

@@ -4,6 +4,7 @@ import {
     countPrimes,
     FRAMEWORKS,
     ROUTES,
+    SERIES_COUNT,
     seedUser,
 } from "#lib/bench/contract.js";
 import { niceMax, ticks } from "#lib/components/scale.js";
@@ -52,13 +53,19 @@ describe("contract", () => {
         ).not.toBeNull();
     });
 
-    test("framework ids and series are unique", () => {
+    test("framework ids are unique and safe as file names", () => {
         expect(new Set(FRAMEWORKS.map((f) => f.id)).size).toBe(
             FRAMEWORKS.length,
         );
-        expect(FRAMEWORKS.map((f) => f.series).sort()).toEqual([
-            1, 2, 3, 4, 5, 6, 7,
-        ]);
+        for (const f of FRAMEWORKS) {
+            expect(f.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+        }
+    });
+
+    test("print treatments repeat in list order past the seventh framework", () => {
+        FRAMEWORKS.forEach((f, i) => {
+            expect(f.series).toBe((i % SERIES_COUNT) + 1);
+        });
     });
 });
 

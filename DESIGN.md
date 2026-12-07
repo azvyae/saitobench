@@ -269,7 +269,7 @@ A 28-point star (red fill with navy stroke, or red-press with cream stroke on na
 - Charts carry `data-chart`; values for screen readers include the unit in visually hidden text.
 
 ### Framework series
-Seven print treatments, readable without colour and in grayscale: 1 solid navy, 2 solid red, 3 heavy navy screen, 4 red screen, 5 navy hatch, 6 red hatch, 7 open (cream with the navy border). Assignment is fixed per framework across every chart.
+Seven print treatments, readable without colour and in grayscale: 1 solid navy, 2 solid red, 3 heavy navy screen, 4 red screen, 5 navy hatch, 6 red hatch, 7 open (cream with the navy border). Assignment follows the suite order in `src/lib/bench/contract.ts` and is the same on every chart; past the seventh framework the treatments repeat, and the name printed beside each tag tells them apart. Comparison bars do not use the series: the highest value is solid red, every other bar red hatch.
 
 ### Code block
 Navy plate, cream data type at sm, line-height 1.7, plate radius.

@@ -1,7 +1,5 @@
 <script lang="ts">
-import Results from "#lib/components/Results.svelte";
-
-let { data } = $props();
+import Home from "#lib/components/Home.svelte";
 </script>
 
-<Results lang="en" results={data.results} />
+<Home lang="en" />

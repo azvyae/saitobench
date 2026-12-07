@@ -1,6 +1,8 @@
 {
     // Static assets only: no Worker script, no bindings, no secrets.
     // Cloudflare Workers Builds: build command `bun run build`, deploy command `npx wrangler deploy`.
+    // The site is built under /saitobench (build/saitobench/…). Public traffic reaches it at azvya.dev/saitobench:
+    // azvya.dev is a custom domain of the azvya.dev Worker, which forwards /saitobench* here through a service binding.
     "$schema": "node_modules/wrangler/config-schema.json",
     "assets": {
         "directory": "./build",

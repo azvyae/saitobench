@@ -15,7 +15,7 @@ Every framework runs alone in a Docker container capped at **2 CPUs and 2 GB RAM
 
 Metrics: RPS (2xx only), p50 / p90 / p99 latency, mean CPU, peak memory, and the client timings.
 
-Frameworks: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit, Next.js.
+Frameworks so far: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit, Next.js. The list is open: adding one is a line in `src/lib/bench/contract.ts` plus the app (see [docs/CONTRACT.md](docs/CONTRACT.md)).
 
 ## Layout
 
@@ -48,7 +48,7 @@ bun run dev      # http://localhost:5173
 bun run build    # static output in ./build
 ```
 
-The site is prerendered from `benchmarks/*.md` (English at `/`, Indonesian at `/id/`). It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets).
+The site is prerendered from `benchmarks/*.md` and served at **azvya.dev/saitobench** (English at `/saitobench/`, Indonesian at `/saitobench/id/`; locally at http://localhost:5173/saitobench/). It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets); the azvya.dev Worker forwards `/saitobench*` to it through a service binding.
 
 ## Contribute
 

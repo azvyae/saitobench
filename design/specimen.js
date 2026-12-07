@@ -172,7 +172,7 @@ const STRINGS = {
         "nav.results": "Hasil",
         "nav.method": "Metode",
         "nav.contribute": "Kontribusi",
-        "hero.title": "Tujuh framework web, beban yang sama, mesin yang sama kecilnya.",
+        "hero.title": "Semua framework web, beban yang sama, mesin yang sama kecilnya.",
         "hero.lede":
             "Tiap framework jalan di container sendiri dengan batas 2 CPU dan 2 GB RAM, kena beban oha yang sama, dan hasilnya dicetak di sini biar kamu bisa bandingin langsung.",
         "hero.route": "Rute",

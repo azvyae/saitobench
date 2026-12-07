@@ -1,8 +1,6 @@
 # Framework app contract
 
-Every framework lives in `frameworks/<id>/` with its own `Dockerfile`. The folder's contents are gitignored; only `frameworks/.keepme` is tracked. The ids are fixed in `src/lib/bench/contract.ts`:
-
-`laravel-php`, `laravel-rust`, `laravel-go`, `tanstack-start`, `vite-svelte`, `sveltekit`, `nextjs`
+Every framework lives in `frameworks/<id>/` with its own `Dockerfile`. The folder's contents are gitignored; only `frameworks/.keepme` is tracked. The suite is the list in `src/lib/bench/contract.ts` (`SUITE`). To add a framework, append one line there with a lowercase, dash-separated id and its display name; the id is also its folder name and its result file name (`benchmarks/<id>.md`). Print patterns repeat in list order after the seventh framework.
 
 `bun run bench:verify <id>` builds the image, starts it and checks every rule below without load.
 
@@ -17,6 +15,7 @@ Every framework lives in `frameworks/<id>/` with its own `Dockerfile`. The folde
   ```
 
 - Must work with `--cpus=2 --memory=2g --memory-swap=2g`. Worker or process counts should match 2 CPUs.
+- Written the way the framework's own docs suggest for production. Faster is welcome in a pull request as long as it stays idiomatic: no hand-rolled HTTP servers inside a framework app, no caching answers the contract says to compute.
 
 ## Data
 
