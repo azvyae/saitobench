@@ -34,17 +34,29 @@ JSON keys are exactly `id, name, email, age, active, tags`; key order doesn't ma
 
 ## Routes
 
-Every response is `application/json`.
+Every response is `application/json`, except `/ssr` and `/client`, which are HTML.
 
 | Route | Request | Response |
 | --- | --- | --- |
-| `GET /users/:id` | id 1–999 during load | `200` the user, `404` if it doesn't exist |
-| `POST /users` | `{"name","email","age","active","tags"}` | `201` the stored user with a new `id` above 1000; `422` when `name` or `email` is missing or empty, or `age` isn't an integer |
-| `GET /users?limit=100` | | `200` users 1..limit in id order |
-| `POST /users/bulk` | an array of 100 users | `200` `{"count": 100, "ageSum": <sum of age>}` after parsing and validating every item |
-| `GET /compute?n=100000` | | `200` `{"n": 100000, "primes": 9592}`: count primes below n by trial division over odd divisors up to √k, computed on every request (no memo) |
+| `GET /users?limit=1000` | | `200` users 1..limit in id order, about 100 KB of JSON (serialization) |
+| `POST /process` | an array of users 1..1000, about 100 KB of JSON | `200` `{"count": 1000, "scoreSum": <sum of scores>}`; `422` when any item is invalid |
+| `GET /ssr` | | `200` `text/html`: the server-rendered page described below |
 
-`POST /users` runs under load for minutes, so the store keeps at most 100,000 created users: when it is full, the oldest created user is dropped. Seed users are never dropped.
+`POST /process` measures deserialization, validation and CPU work together. The app parses the body and validates every item: `id` and `age` are integers, `name` and `email` are present and not empty, `active` is a boolean and `tags` an array of strings when given. One invalid item makes the whole request a `422`. Then each user gets a score, the number of primes below `1000 + age * 50`, counted by trial division over odd divisors up to √k on every request (no memo). The answer stays small on purpose, so serialization isn't measured twice.
+
+## /ssr page
+
+`GET /ssr` measures server-side HTML rendering. It answers a complete document (starting with `<!doctype html>`) rendered by the framework's own page system: Blade, Svelte or React components, Go or Rust templates, whatever the framework's docs use for a normal page. Hand-built strings don't count.
+
+The page holds a `<table>` of users 1..100 in id order, one row each:
+
+```html
+<tr data-id="7"><td>7</td><td>User 7</td><td>user7@example.com</td><td>67</td><td>yes</td><td>t2, t0</td></tr>
+```
+
+Cells are id, name, email, age, `yes`/`no` for `active`, and the tags joined with `", "`. Markup around the table (layout, head, scripts the framework adds) is up to the framework.
+
+The page is rendered on every request, with no page or fragment cache. The one exception is an ISR variant (its id ends in `-isr`): it exists to show the framework's incremental static regeneration, so it may answer `/ssr` from its page cache and render again in the background, as its docs describe.
 
 ## /client page
 
@@ -57,4 +69,4 @@ Every response is `application/json`.
 | `filter` | keeps only rows where `active` is true |
 | `clear` | removes every row |
 
-When the page is interactive it sets `data-saitobench-ready` on any element. The runner times each click until the next frame is laid out, 7 times at 4x CPU throttle, and keeps the median. The page loads no fonts, images or third-party scripts.
+When the page is interactive it sets `data-saitobench-ready` on any element. The runner loads the page once to warm up, then times each click until the next frame is laid out over 3 more runs at 4x CPU throttle, and keeps the median. The page loads no fonts, images or third-party scripts.

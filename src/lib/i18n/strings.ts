@@ -43,8 +43,7 @@ const en = {
     "foot.note": "every number comes from a markdown file in the repo",
     "foot.studio": "Need a web app built? azvya.dev Studio",
     "foot.tagline":
-        "An open source benchmark of web frameworks: same 2 CPU / 2 GB box, same oha load, same five routes, every result in plain markdown.",
-    "hero.concurrency": "Concurrency",
+        "An open source benchmark of web frameworks: same 2 CPU / 2 GB box, same oha load, same three routes, every result in plain markdown.",
     "hero.route": "Route",
     "nav.compare": "Compare",
     "nav.menu": "Menu",
@@ -98,8 +97,7 @@ const id: Record<StringKey, string> = {
     "foot.note": "tiap angka berasal dari file markdown di repo",
     "foot.studio": "Butuh web dibikinin? Studio azvya.dev",
     "foot.tagline":
-        "Benchmark framework web yang open source: mesin 2 CPU / 2 GB yang sama, beban oha yang sama, lima rute yang sama, tiap hasil dalam markdown biasa.",
-    "hero.concurrency": "Konkurensi",
+        "Benchmark framework web yang open source: mesin 2 CPU / 2 GB yang sama, beban oha yang sama, tiga rute yang sama, tiap hasil dalam markdown biasa.",
     "hero.route": "Rute",
     "nav.compare": "Bandingkan",
     "nav.menu": "Menu",

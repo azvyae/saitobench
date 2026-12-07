@@ -27,7 +27,7 @@
     "scripts": {
         "bench": "bun scripts/bench.ts",
         "bench:verify": "bun scripts/bench.ts --verify",
-        "build": "vite build",
+        "build": "rm -rf build && vite build",
         "check": "rm -rf .svelte-kit/output && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "ci": "bun run lint && bun run check && bun test && bun run build",
         "deploy": "bun run build && node node_modules/wrangler/bin/wrangler.js deploy",

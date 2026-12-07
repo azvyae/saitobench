@@ -2,20 +2,18 @@
 
 サイトベンチ · site bench. An open source benchmark of web frameworks under the same load on the same small box.
 
-Every framework runs alone in a Docker container capped at **2 CPUs and 2 GB RAM** and is loaded by [oha](https://github.com/hatoo/oha) (4 threads, 4 CPUs, 4 GB) at concurrency **64, 512 and 1024**. There is no database: each app keeps its data in memory.
+Every framework runs alone in a Docker container capped at **2 CPUs and 2 GB RAM** and is loaded by [oha](https://github.com/hatoo/oha) (4 threads, 4 CPUs, 4 GB) at concurrency **1024**, 15 seconds per route after a 5-second warm-up. There is no database: each app keeps its data in memory.
 
 | Route | Measures |
 | --- | --- |
-| `GET /users/:id` | lookup and JSON response |
-| `POST /users` | body parsing, validation, insert |
-| `GET /users?limit=100` | serialization |
-| `POST /users/bulk` | deserialization of 100 users |
-| `GET /compute?n=100000` | CPU-bound work |
+| `GET /users?limit=1000` | serialization of 1,000 users |
+| `POST /process` | deserialization and validation of 1,000 users, then CPU work per user |
+| `GET /ssr` | server-side HTML rendering of a 100-row table |
 | `/client` in Chromium | client-side cost of rendering and updating 1,000 rows |
 
 Metrics: RPS (2xx only), p50 / p90 / p99 latency, mean CPU, peak memory, and the client timings.
 
-Frameworks so far: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit, Next.js. The list is open: adding one is a line in `src/lib/bench/contract.ts` plus the app (see [docs/CONTRACT.md](docs/CONTRACT.md)).
+Frameworks so far: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit (Node, Bun, Bun ISR), Next.js. The list is open: adding one is a line in `src/lib/bench/contract.ts` plus the app (see [docs/CONTRACT.md](docs/CONTRACT.md)).
 
 ## Layout
 
@@ -39,7 +37,7 @@ bun run bench sveltekit              # load it and write benchmarks/sveltekit.md
 bun run bench                        # every app found in frameworks/
 ```
 
-`DURATION=10s`, `CONCURRENCY=64`, `WARMUP=5s` and `SKIP_CLIENT=1` shorten a run while you work on an app. Published results use the defaults.
+`DURATION=5s`, `CONCURRENCY=64`, `WARMUP=2s` and `SKIP_CLIENT=1` shorten a run while you work on an app. Published results use the defaults.
 
 ## Site
 
