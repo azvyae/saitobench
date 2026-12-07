@@ -1,0 +1,10 @@
+# saitobench moved under a locale prefix: azvya.dev/en/saitobench/ and azvya.dev/id/saitobench/.
+# The old addresses keep working with a permanent redirect.
+/saitobench /en/saitobench/ 301
+/saitobench/ /en/saitobench/ 301
+/saitobench/compare /en/saitobench/benchmarks/ 301
+/saitobench/compare/ /en/saitobench/benchmarks/ 301
+/saitobench/id /id/saitobench/ 301
+/saitobench/id/ /id/saitobench/ 301
+/saitobench/id/compare /id/saitobench/benchmarks/ 301
+/saitobench/id/compare/ /id/saitobench/benchmarks/ 301

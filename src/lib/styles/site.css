@@ -1240,3 +1240,211 @@ main {
         order: 6;
     }
 }
+
+/* ---------- Head-to-head pages and their index ---------- */
+
+.pairs-page {
+    padding-top: 0;
+}
+
+.picker__duo {
+    justify-self: start;
+}
+
+.h2h-hero .hero h1,
+.h2h-hero h1 {
+    max-width: 22ch;
+}
+
+.h2h-crumbs {
+    display: flex;
+    gap: var(--sb-space-2);
+    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.h2h-crumbs a {
+    color: var(--sb-navy);
+}
+
+.h2h-kicker {
+    font: 800 var(--sb-text-sm) / 1 var(--sb-font-label);
+    color: var(--sb-red-press);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.h2h-vs {
+    color: var(--sb-red-press);
+}
+
+.h2h-suffix {
+    display: block;
+    font-size: 0.45em;
+    color: var(--sb-ink-soft);
+    letter-spacing: 0;
+}
+
+/* Verdict stamp: a solid plate, never a halftone under text. */
+.h2h-badge,
+.pairs__badge {
+    justify-self: start;
+    padding: 0.45em 0.9em 0.4em;
+    font: 800 var(--sb-text-sm) / 1.1 var(--sb-font-label);
+    color: var(--sb-paper);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--sb-navy);
+    border-radius: var(--sb-radius-pill);
+}
+
+.h2h-badge[data-margin="wide"],
+.h2h-badge[data-margin="rout"],
+.pairs__badge[data-margin="wide"],
+.pairs__badge[data-margin="rout"] {
+    background: var(--sb-red-press);
+}
+
+.h2h-badge[data-margin="tie"],
+.pairs__badge[data-margin="tie"] {
+    color: var(--sb-navy);
+    background: var(--sb-paper);
+    box-shadow: inset 0 0 0 var(--sb-rule) var(--sb-navy);
+}
+
+.h2h-lede {
+    font-size: var(--sb-text-lg);
+}
+
+.h2h-measured {
+    font: var(--sb-text-xs) / 1.4 var(--sb-font-data);
+    color: var(--sb-ink-soft);
+}
+
+.h2h-story {
+    display: grid;
+    gap: var(--sb-space-3);
+    max-width: var(--sb-measure);
+}
+
+.h2h-story p {
+    margin: 0;
+    line-height: var(--sb-leading-body);
+}
+
+.h2h-story a,
+.h2h-switch a,
+.h2h-links a {
+    font-weight: 700;
+    color: var(--sb-navy);
+    text-decoration: underline 2px var(--sb-red);
+    text-underline-offset: 0.25em;
+}
+
+.sb-table td.h2h-best {
+    font-weight: 800;
+    color: var(--sb-red-press);
+}
+
+.h2h-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--sb-space-5);
+}
+
+.h2h-card {
+    display: grid;
+    gap: var(--sb-space-3);
+    align-content: start;
+    padding: var(--sb-space-5);
+}
+
+.h2h-card h3 {
+    margin: 0;
+}
+
+.h2h-card p {
+    margin: 0;
+    line-height: var(--sb-leading-body);
+}
+
+.h2h-card dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sb-space-1) var(--sb-space-3);
+    margin: 0;
+    font-size: var(--sb-text-sm);
+}
+
+.h2h-card dt {
+    font: 800 var(--sb-text-xs) / 1.6 var(--sb-font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.h2h-card dd {
+    margin: 0;
+}
+
+.h2h-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sb-space-4);
+}
+
+.h2h-related,
+.pairs__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--sb-space-5);
+}
+
+.h2h-related h3,
+.pairs__group h3 {
+    margin: 0 0 var(--sb-space-3);
+    font: 800 var(--sb-text-sm) / 1.2 var(--sb-font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.h2h-related ul,
+.pairs__group ul {
+    display: grid;
+    gap: var(--sb-space-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.h2h-related a {
+    color: var(--sb-navy);
+}
+
+.pairs__group a {
+    display: grid;
+    gap: var(--sb-space-1);
+    padding: var(--sb-space-3);
+    color: var(--sb-navy);
+    text-decoration: none;
+    border: var(--sb-rule) solid var(--sb-navy);
+    border-radius: var(--sb-radius-tag);
+}
+
+.pairs__name {
+    font-weight: 700;
+}
+
+.pairs__group a:hover {
+    color: var(--sb-paper);
+    background: var(--sb-navy);
+}
+
+.pairs__group a:hover .pairs__badge {
+    color: var(--sb-navy);
+    background: var(--sb-paper);
+}
+
+.pairs__badge {
+    font-size: var(--sb-text-xs);
+}

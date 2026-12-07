@@ -37,7 +37,7 @@ export interface HomeCopy {
 
 const en: HomeCopy = {
     band: {
-        cta: "Compare frameworks",
+        cta: "See the benchmarks",
         title: "That's the whole method. Now pick the frameworks you're deciding between.",
     },
     client: {
@@ -62,8 +62,8 @@ const en: HomeCopy = {
         title: "One heavy level of load",
     },
     hero: {
-        compare: "Compare frameworks",
-        lede: "saitobench runs each web framework alone in a container capped at 2 CPUs and 2 GB of RAM, sends it the same load with oha, and prints what happens. This page explains how, so you know what every number on the compare page means.",
+        compare: "See the benchmarks",
+        lede: "saitobench runs each web framework alone in a container capped at 2 CPUs and 2 GB of RAM, sends it the same load with oha, and prints what happens. This page explains how, so you know what every number on the benchmarks page means.",
         method: "How it is measured",
         title: "Every web framework, the same load, the same small box.",
     },
@@ -138,7 +138,7 @@ const en: HomeCopy = {
 
 const id: HomeCopy = {
     band: {
-        cta: "Bandingkan framework",
+        cta: "Lihat benchmarknya",
         title: "Itu seluruh metodenya. Sekarang pilih framework yang lagi kamu timbang.",
     },
     client: {
@@ -163,8 +163,8 @@ const id: HomeCopy = {
         title: "Satu level beban yang berat",
     },
     hero: {
-        compare: "Bandingkan framework",
-        lede: "saitobench menjalankan tiap framework web sendirian di container dengan batas 2 CPU dan 2 GB RAM, memberinya beban yang sama lewat oha, lalu mencetak hasilnya. Halaman ini menjelaskan caranya, jadi kamu tahu arti tiap angka di halaman perbandingan.",
+        compare: "Lihat benchmarknya",
+        lede: "saitobench menjalankan tiap framework web sendirian di container dengan batas 2 CPU dan 2 GB RAM, memberinya beban yang sama lewat oha, lalu mencetak hasilnya. Halaman ini menjelaskan caranya, jadi kamu tahu arti tiap angka di halaman benchmark.",
         method: "Cara mengukurnya",
         title: "Semua framework web, beban yang sama, mesin yang sama kecilnya.",
     },

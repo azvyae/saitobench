@@ -13,7 +13,7 @@ Every framework runs alone in a Docker container capped at **2 CPUs and 2 GB RAM
 
 Metrics: RPS (2xx only), p50 / p90 / p99 latency, mean CPU, peak memory, and the client timings.
 
-Frameworks so far: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit (Node, Bun, Bun ISR), Next.js. The list is open: adding one is a line in `src/lib/bench/contract.ts` plus the app (see [docs/CONTRACT.md](docs/CONTRACT.md)).
+Frameworks so far: Laravel (PHP), Laravel (Rust), Laravel (Go), TanStack Start, Vite + Svelte, SvelteKit (Node, Bun, Bun ISR), Next.js. The list is open: adding one is an entry in `src/lib/bench/contract.ts` (id, name, website, source) and a paragraph in `src/lib/i18n/frameworks.ts`, plus the app (see [docs/CONTRACT.md](docs/CONTRACT.md)).
 
 ## Layout
 
@@ -42,11 +42,21 @@ bun run bench                        # every app found in frameworks/
 ## Site
 
 ```bash
-bun run dev      # http://localhost:5173
+bun run dev      # http://localhost:5173/en/saitobench/
 bun run build    # static output in ./build
 ```
 
-The site is prerendered from `benchmarks/*.md` and served at **azvya.dev/saitobench** (English at `/saitobench/`, Indonesian at `/saitobench/id/`; locally at http://localhost:5173/saitobench/). It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets); the azvya.dev Worker forwards `/saitobench*` to it through a service binding.
+The site is prerendered from `benchmarks/*.md`. Pages sit under a locale prefix, handled by [Paraglide](https://paraglidejs.com): English at **azvya.dev/en/saitobench/**, Indonesian at **azvya.dev/id/saitobench/** (locally http://localhost:5173/en/saitobench/). The app's own files are under `/saitobench/` (`/saitobench/_app`, fonts, `sitemap.xml`).
+
+| Page | Path |
+| --- | --- |
+| Method | `/<lang>/saitobench/` |
+| Benchmarks (every framework, every route, the list of head-to-heads) | `/<lang>/saitobench/benchmarks/` |
+| Head to head, one per pair of measured frameworks, with a written verdict | `/<lang>/saitobench/benchmarks/<a>-vs-<b>/` |
+
+Each head-to-head page is generated from the two result files: the verdict (tie, slight edge, clear win, far ahead, another class) comes from `src/lib/results/headtohead.ts` and the sentences from `messages/{en,id}.json` (`h2h_*`), so rerunning a framework rewrites every page it appears on. `bun run build` also writes `build/saitobench/sitemap.xml` with every page in both languages and hreflang alternates; azvya.dev's `robots.txt` points at it. The old addresses (`/saitobench/`, `/saitobench/compare/`, `/saitobench/id/…`) redirect permanently through `static/_redirects`.
+
+It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets); the azvya.dev Worker forwards `/en/saitobench*`, `/id/saitobench*` and `/saitobench*` to it through a service binding.
 
 ## Contribute
 

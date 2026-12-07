@@ -4,7 +4,7 @@ import { type Menu, NetworkHeader } from "azvya-network";
 import { FRAMEWORKS } from "#lib/bench/contract.js";
 import { t } from "#lib/i18n/strings.js";
 import {
-    COMPARE_PATH,
+    BENCHMARKS_PATH,
     hrefOf,
     type Lang,
     NAV_MENUS,
@@ -21,7 +21,7 @@ const frameworkMenu: NavMenu = {
         { length: Math.ceil(FRAMEWORKS.length / CHUNK) },
         (_, i) => ({
             links: FRAMEWORKS.slice(i * CHUNK, (i + 1) * CHUNK).map((f) => ({
-                href: `${COMPARE_PATH}?f=${f.id}`,
+                href: `${BENCHMARKS_PATH}?f=${f.id}`,
                 text: { en: f.name, id: f.name },
             })),
             title:
@@ -32,11 +32,11 @@ const frameworkMenu: NavMenu = {
     ),
     featured: {
         body: {
-            en: "Pick two or more frameworks and see their throughput, latency, CPU and memory side by side.",
-            id: "Pilih dua framework atau lebih, lalu lihat throughput, latensi, CPU, dan memorinya berdampingan.",
+            en: "Every framework on every route, plus a head-to-head page for each pair with the verdict written out.",
+            id: "Semua framework di semua rute, plus halaman head-to-head untuk tiap pasangan lengkap dengan kesimpulannya.",
         },
-        href: COMPARE_PATH,
-        title: { en: "Compare frameworks", id: "Bandingkan framework" },
+        href: BENCHMARKS_PATH,
+        title: { en: "Benchmarks", id: "Benchmark" },
     },
     id: "frameworks",
     label: { en: "Frameworks", id: "Framework" },
@@ -68,12 +68,14 @@ const menus: Menu[] = $derived(
     <nav class="sb-seg sb-seg--ink locale" aria-label="Language">
         <a
             href={switchLocale(page.url.pathname, "en")}
+            data-sveltekit-reload
             hreflang="en"
             aria-current={lang === "en" ? "page" : undefined}
             >EN</a
         >
         <a
             href={switchLocale(page.url.pathname, "id")}
+            data-sveltekit-reload
             hreflang="id"
             aria-current={lang === "id" ? "page" : undefined}
             >ID</a
@@ -96,7 +98,7 @@ const menus: Menu[] = $derived(
         {@render locale()}
         <a
             class="sb-button sb-button--red nav__cta"
-            href={hrefOf(COMPARE_PATH, lang)}
+            href={hrefOf(BENCHMARKS_PATH, lang)}
             >{t(lang, "nav.compare")}</a
         >
     {/snippet}

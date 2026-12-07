@@ -45,12 +45,14 @@ const columns: MenuColumn[] = $derived(
         <nav class="footer__lang" aria-label="Language">
             <a
                 href={switchLocale(page.url.pathname, "en")}
+                data-sveltekit-reload
                 hreflang="en"
                 aria-current={lang === "en" ? "page" : undefined}
                 >English</a
             >
             <a
                 href={switchLocale(page.url.pathname, "id")}
+                data-sveltekit-reload
                 hreflang="id"
                 aria-current={lang === "id" ? "page" : undefined}
                 >Bahasa Indonesia</a

@@ -8,11 +8,11 @@ import { ADSENSE_CLIENT, hasAnyAdSlot } from "#lib/ads.js";
 import Icons from "#lib/components/Icons.svelte";
 import SiteFooter from "#lib/components/SiteFooter.svelte";
 import SiteNav from "#lib/components/SiteNav.svelte";
-import { langOf, ORIGIN, switchLocale } from "#lib/site.js";
+import { currentLang, ORIGIN, switchLocale } from "#lib/site.js";
 
 let { children } = $props();
 
-const lang = $derived(langOf(page.url.pathname));
+const lang = $derived(currentLang());
 </script>
 
 <svelte:head>
@@ -26,6 +26,12 @@ const lang = $derived(langOf(page.url.pathname));
         hreflang="id"
         rel="alternate"
     >
+    <link
+        href="{ORIGIN}{switchLocale(page.url.pathname, "en")}"
+        hreflang="x-default"
+        rel="alternate"
+    >
+    <link href="{ORIGIN}{page.url.pathname}" rel="canonical">
     {#if hasAnyAdSlot}
         <script
             async

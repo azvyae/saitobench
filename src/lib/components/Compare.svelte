@@ -16,7 +16,9 @@ import LatencyChart from "#lib/components/LatencyChart.svelte";
 import { type StringKey, t } from "#lib/i18n/strings.js";
 import { leaders } from "#lib/motion/print.js";
 import type { Result } from "#lib/results/markdown.js";
-import { hrefOf, type Lang } from "#lib/site.js";
+import { pairSlug } from "#lib/results/headtohead.js";
+import { m } from "#lib/paraglide/messages.js";
+import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site.js";
 
 let { lang, results }: { lang: Lang; results: Result[] } = $props();
 
@@ -78,6 +80,14 @@ const client = $derived(
     }),
 );
 const hasResults = $derived(results.length > 0);
+/** With exactly two frameworks picked, their head-to-head page is one click away. */
+const duo = $derived.by(() => {
+    if (picked.length !== 2) return null;
+    const [a, b] = FRAMEWORKS.filter((f) => picked.includes(f.id));
+    return a && b
+        ? { a, b, href: hrefOf(`${BENCHMARKS_PATH}${pairSlug(a, b)}/`, lang) }
+        : null;
+});
 </script>
 
 <svelte:head>
@@ -135,6 +145,16 @@ const hasResults = $derived(results.length > 0);
                             </label>
                         {/each}
                     </div>
+                    {#if duo}
+                        <a
+                            class="sb-button sb-button--red picker__duo"
+                            href={duo.href}
+                            >{m.h2h_index_open(
+                                { a: duo.a.name, b: duo.b.name },
+                                { locale: lang },
+                            )}</a
+                        >
+                    {/if}
                     <div class="picker__actions">
                         <button
                             class="sb-button sb-button--outline"

@@ -11,7 +11,8 @@ bun install
 bun run dev | build | preview
 bun run lint | format          # biome
 bun run check                  # svelte-check (heavy: ask first)
-bun test tests                 # unit tests
+bun run test                   # compile messages, then unit tests
+bun run paraglide              # compile messages/*.json into src/lib/paraglide
 bun run bench [ids…]           # needs Docker; overwrites benchmarks/<id>.md
 bun run bench:verify <id>      # contract check, no load
 bun run ci                     # lint + check + test + build
@@ -24,6 +25,8 @@ Wrangler API calls need real Node: `node node_modules/wrangler/bin/wrangler.js �
 - The site holds no data the repo doesn't: everything comes from `benchmarks/*.md` at build time.
 - `frameworks/*` stays gitignored except `.keepme`.
 - Styles come from the design system (`src/lib/styles/`, copied from `design/`): two inks on paper, tints only by halftone or hatch, red text uses `--sb-red-press`. Motion runs only under `.sb-motion` (set before paint unless reduced motion is on or `?still` is in the URL).
-- Copy in English and Indonesian ("kamu") in `src/lib/i18n/strings.ts`. No persona openings, no jokes in brackets.
+- i18n is Paraglide (`project.inlang`, `paraglide.config.ts`): UI and head-to-head copy in `messages/en.json` and `messages/id.json` ("kamu"), compiled into the gitignored `src/lib/paraglide` (`bun run paraglide` outside Vite). Long-form home copy stays in `src/lib/i18n/home.ts`, framework notes in `src/lib/i18n/frameworks.ts`. No persona openings, no jokes in brackets.
+- URLs are locale first: pages at `/en/saitobench/…` and `/id/saitobench/…` (routes live once under `src/routes/saitobench`, `src/hooks.ts` reroutes), the app's files under `/saitobench/` (`appDir: saitobench/_app`, `static/saitobench/`). Build links with `hrefOf()` from `#lib/site.js`, never by hand.
+- Head-to-head pages: verdict logic in `src/lib/results/headtohead.ts`, sentence choice in `story.ts`, sitemap in `sitemap.ts`; all covered by `tests/unit/headtohead.test.ts`.
 - Kit 3: config lives in `vite.config.ts`; aliases `#lib/…`, `#src/…` with `.js` extensions.
 - Commits only when asked.

@@ -18,6 +18,8 @@
             "./**",
             "!**/.svelte-kit",
             "!**/build",
+            "!src/lib/paraglide",
+            "!project.inlang",
             "!**/node_modules",
             "!bun.lock",
             "!bun.lockd",

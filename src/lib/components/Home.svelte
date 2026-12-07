@@ -5,7 +5,7 @@ import AdSlot from "#lib/components/AdSlot.svelte";
 import { HOME } from "#lib/i18n/home.js";
 import { t } from "#lib/i18n/strings.js";
 import { leaders } from "#lib/motion/print.js";
-import { COMPARE_PATH, hrefOf, type Lang } from "#lib/site.js";
+import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site.js";
 
 let { lang }: { lang: Lang } = $props();
 
@@ -67,7 +67,7 @@ onMount(() => {
                         <div class="home-hero__actions">
                             <a
                                 class="sb-button sb-button--red"
-                                href={hrefOf(COMPARE_PATH, lang)}
+                                href={hrefOf(BENCHMARKS_PATH, lang)}
                                 >{copy.hero.compare}</a
                             >
                             <a
@@ -296,7 +296,7 @@ onMount(() => {
             <h2 id="band-title">{copy.band.title}</h2>
             <a
                 class="sb-button sb-button--red"
-                href={hrefOf(COMPARE_PATH, lang)}
+                href={hrefOf(BENCHMARKS_PATH, lang)}
                 >{copy.band.cta}</a
             >
         </div>
