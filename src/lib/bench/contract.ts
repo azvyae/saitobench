@@ -17,19 +17,31 @@ export const APP_PORT = 8080;
 export interface Framework {
     id: string;
     name: string;
-    /** Print treatment 1–7 from the design system (`data-series`). */
+    /** Print treatment 1–7 from the design system (`data-series`), repeating in list order. */
     series: number;
 }
 
-export const FRAMEWORKS: readonly Framework[] = [
-    { id: "laravel-php", name: "Laravel · PHP", series: 1 },
-    { id: "laravel-rust", name: "Laravel · Rust", series: 2 },
-    { id: "laravel-go", name: "Laravel · Go", series: 3 },
-    { id: "tanstack-start", name: "TanStack Start", series: 4 },
-    { id: "vite-svelte", name: "Vite + Svelte", series: 5 },
-    { id: "sveltekit", name: "SvelteKit", series: 6 },
-    { id: "nextjs", name: "Next.js", series: 7 },
+/** The design system has seven print treatments; past the seventh framework they repeat. */
+export const SERIES_COUNT = 7;
+
+/**
+ * Every framework in the suite, in display order. To add one: append a line here, put its app in
+ * frameworks/<id>/ (docs/CONTRACT.md) and run `bun run bench <id>`.
+ */
+const SUITE = [
+    { id: "laravel-php", name: "Laravel · PHP" },
+    { id: "laravel-rust", name: "Laravel · Rust" },
+    { id: "laravel-go", name: "Laravel · Go" },
+    { id: "tanstack-start", name: "TanStack Start" },
+    { id: "vite-svelte", name: "Vite + Svelte" },
+    { id: "sveltekit", name: "SvelteKit" },
+    { id: "nextjs", name: "Next.js" },
 ];
+
+export const FRAMEWORKS: readonly Framework[] = SUITE.map((f, i) => ({
+    ...f,
+    series: (i % SERIES_COUNT) + 1,
+}));
 
 export function frameworkOf(id: string): Framework | undefined {
     return FRAMEWORKS.find((f) => f.id === id);
