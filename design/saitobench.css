@@ -353,9 +353,8 @@ samp {
 }
 
 .sb-button--outline:hover {
-    background: var(--sb-screen-navy);
-    background-color: var(--sb-paper);
-    color: var(--sb-navy);
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .sb-button:disabled,
@@ -411,8 +410,8 @@ samp {
 }
 
 .sb-seg label:hover {
-    background: var(--sb-screen-navy);
-    background-color: var(--sb-paper);
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .sb-seg input:checked + label {

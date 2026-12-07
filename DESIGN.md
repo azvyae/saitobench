@@ -160,6 +160,7 @@ Light mode only (`color-scheme: light`, cream ground everywhere). The copy is bi
 
 **Key Characteristics:**
 - Two inks on cream; tints only by halftone and hatch screens.
+- Text never prints on a screen. A screened surface that carries words gives them a paper patch; hover and selected states that carry text are solid navy with cream text.
 - Seven framework series as print treatments, none reserved for a winner.
 - Bars for amounts, a range mark for latency, a table under every chart.
 - Flat: depth is the ink rule, the overprint and misregistration, never a cast shadow.
@@ -237,7 +238,7 @@ Three radii from the poster's labels and frames: pill (999px) for buttons, pills
 - **Shape:** pill, 2.5px ink border, label type, uppercase, optional 1.15em inline SVG icon.
 - **Primary:** navy with cream text; hover navy-press.
 - **Red:** red-press with cream text; hover red-deep. For the closing call and "run it yourself".
-- **Outline:** cream with navy text; hover lays the navy screen.
+- **Outline:** cream with navy text; hover is solid navy with cream text.
 - **Disabled:** deep stock, soft navy text, dashed soft navy border, no press.
 - **Focus:** 2.5px red outline, 3px offset, tag radius (global `:focus-visible`).
 
@@ -247,7 +248,7 @@ Three radii from the poster's labels and frames: pill (999px) for buttons, pills
 - **Sample stamp:** red-press label text, red border plus a 1.5px red outline 2px out, サンプル in Dela above "Sample data", rotated -4°.
 
 ### Segmented control
-Pill-bordered fieldset of radio options (concurrency, route, locale). Options in data type (or label type with `--label`); hover lays the navy screen; checked is solid navy with cream text. `--ink` inverts it for the masthead: navy ground, cream border and text, checked in red-press. `--wrap` lets long option sets wrap with a 1.4rem radius.
+Pill-bordered fieldset of radio options (concurrency, route, locale). Options in data type (or label type with `--label`); hover is solid navy with cream text, as checked is. `--ink` inverts it for the masthead: navy ground, cream border and text, checked in red-press. `--wrap` lets long option sets wrap with a 1.4rem radius.
 
 ### Navigation (masthead)
 A thick navy bar with a 5px red rule under it. Logo lockup left (cream pill with "saitobench" in Dela, red-press block with サイトベンチ), uppercase label links in cream that take a red underline on hover and `aria-current`, and the ink segmented EN/ID switch.

@@ -147,9 +147,8 @@
 }
 
 .doc__rail a:hover {
-    color: var(--sb-navy);
-    background: var(--sb-screen-navy);
-    background-color: var(--sb-paper);
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .doc__body {
@@ -613,8 +612,8 @@
 
 .nav__trigger:hover,
 .nav__trigger[aria-expanded="true"] {
-    background: var(--sb-screen-navy);
-    background-color: var(--sb-paper);
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .nav__trigger svg {
@@ -718,11 +717,11 @@
     border-radius: var(--sb-radius-tag);
 }
 
+/* Text never sits on a halftone: hover is a solid navy plate with paper text. */
 .nav__column a:hover,
 .nav__mobile li a:hover {
-    color: var(--sb-red-press);
-    background: var(--sb-screen-navy);
-    background-color: var(--sb-paper);
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .nav__end {
@@ -959,8 +958,8 @@ main {
 }
 
 .picker__chip:has(input:checked) {
-    background: var(--sb-screen-red);
-    background-color: var(--sb-paper);
+    background: var(--sb-paper);
+    box-shadow: inset 0 0 0 var(--sb-rule-heavy) var(--sb-red-press);
 }
 
 .picker__chip:has(input:focus-visible) {
@@ -1029,6 +1028,15 @@ main {
 .rig__box--oha {
     background: var(--sb-screen-navy);
     background-color: var(--sb-paper);
+}
+
+/* The dots stay on the box; its labels print on a paper patch so they read. */
+.rig__box--oha .rig__name,
+.rig__box--oha .rig__note {
+    justify-self: start;
+    padding: 0.05em 0.35em;
+    margin-inline: -0.35em;
+    background: var(--sb-paper);
 }
 
 .rig__box--app {

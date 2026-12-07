@@ -1,10 +1,10 @@
 // Runs the suite against the framework apps in frameworks/<id>/ and overwrites benchmarks/<id>.md.
 //
 //   bun run bench                    every framework that has frameworks/<id>/Dockerfile
-//   bun run bench sveltekit nextjs   only these
-//   bun run bench:verify sveltekit   build, start and check every route against the contract, no load
+//   bun run bench sveltekit-node nextjs   only these
+//   bun run bench:verify sveltekit-node   build, start and check every route against the contract, no load
 //
-// Env: DURATION (default 30s), WARMUP (default 10s), CONCURRENCY (default "64,512,1024"), SKIP_CLIENT=1.
+// Env: DURATION (default 15s), WARMUP (default 5s), CONCURRENCY (default "1024"), SKIP_CLIENT=1.
 
 import { existsSync } from "node:fs";
 import { cpus } from "node:os";
@@ -17,6 +17,7 @@ import {
     CONCURRENCY,
     FRAMEWORKS,
     type Framework,
+    invalidProcessBody,
     LIMITS,
     ROUTES,
     type Route,
@@ -33,8 +34,8 @@ const APP = "saitobench-app";
 const HOST_PORT = 18_080;
 const OHA_IMAGE = "ghcr.io/hatoo/oha:latest";
 
-const DURATION = process.env.DURATION ?? "30s";
-const WARMUP = process.env.WARMUP ?? "10s";
+const DURATION = process.env.DURATION ?? "15s";
+const WARMUP = process.env.WARMUP ?? "5s";
 const LEVELS = (process.env.CONCURRENCY ?? CONCURRENCY.join(","))
     .split(",")
     .map(Number);
@@ -113,6 +114,9 @@ async function startApp(fw: Framework) {
         APP,
         "--network",
         NETWORK,
+        // 1,024 connections plus the process's own files go past Docker's default limit of 1,024.
+        "--ulimit",
+        "nofile=65536:65536",
         `--cpus=${LIMITS.app.cpus}`,
         `--memory=${LIMITS.app.memoryGb}g`,
         `--memory-swap=${LIMITS.app.memoryGb}g`,
@@ -123,7 +127,9 @@ async function startApp(fw: Framework) {
     const deadline = Date.now() + 60_000;
     while (Date.now() < deadline) {
         try {
-            const res = await fetch(`http://127.0.0.1:${HOST_PORT}/users/1`);
+            const res = await fetch(
+                `http://127.0.0.1:${HOST_PORT}/users?limit=1`,
+            );
             if (res.ok) return;
         } catch {
             // not listening yet
@@ -133,7 +139,9 @@ async function startApp(fw: Framework) {
     const logs = await sh(["docker", "logs", "--tail", "30", APP], {
         allowFail: true,
     });
-    throw new Error(`${fw.id}: no answer on /users/1 within 60s\n${logs}`);
+    throw new Error(
+        `${fw.id}: no answer on /users?limit=1 within 60s\n${logs}`,
+    );
 }
 
 // ---------- Contract check ----------
@@ -155,20 +163,23 @@ async function probe(route: Route): Promise<string | null> {
     );
     if (res.status !== route.probe.status)
         return `status ${res.status}, expected ${route.probe.status}`;
-    if (!res.headers.get("content-type")?.includes("application/json"))
-        return "content-type is not application/json";
-    return route.probe.check(await res.json());
+    const type = route.kind === "html" ? "text/html" : "application/json";
+    if (!res.headers.get("content-type")?.includes(type))
+        return `content-type is not ${type}`;
+    return route.probe.check(
+        route.kind === "html" ? await res.text() : await res.json(),
+    );
 }
 
 async function probeInvalid(): Promise<string | null> {
-    const res = await fetch(`http://127.0.0.1:${HOST_PORT}/users`, {
-        body: JSON.stringify({ name: "" }),
+    const res = await fetch(`http://127.0.0.1:${HOST_PORT}/process`, {
+        body: JSON.stringify(invalidProcessBody()),
         headers: { "content-type": "application/json" },
         method: "POST",
     });
     return res.status === 422
         ? null
-        : `invalid POST /users gave ${res.status}, expected 422`;
+        : `POST /process with an invalid item gave ${res.status}, expected 422`;
 }
 
 async function verify(fw: Framework): Promise<string[]> {
@@ -180,9 +191,6 @@ async function verify(fw: Framework): Promise<string[]> {
     }
     const invalid = await probeInvalid();
     if (invalid) failures.push(invalid);
-    const missing = await fetch(`http://127.0.0.1:${HOST_PORT}/users/999999`);
-    if (missing.status !== 404)
-        failures.push(`GET /users/999999 gave ${missing.status}, expected 404`);
     return failures;
 }
 
@@ -202,6 +210,8 @@ function ohaArgs(route: Route, c: number, duration: string): string[] {
         "--rm",
         "--network",
         NETWORK,
+        "--ulimit",
+        "nofile=65536:65536",
         `--cpus=${LIMITS.oha.cpus}`,
         `--memory=${LIMITS.oha.memoryGb}g`,
         `--memory-swap=${LIMITS.oha.memoryGb}g`,
@@ -213,12 +223,13 @@ function ohaArgs(route: Route, c: number, duration: string): string[] {
         String(LIMITS.oha.threads),
         "-z",
         duration,
+        // Let requests in flight at the deadline finish; otherwise oha counts them as errors.
+        "--wait-ongoing-requests-after-deadline",
         "-c",
         String(c),
         "-m",
         route.method,
     ];
-    if (route.randomPath) args.push("--rand-regex-url");
     if (route.body !== undefined)
         args.push("-T", "application/json", "-d", JSON.stringify(route.body));
     args.push(`http://${APP}:${APP_PORT}${route.path}`);
@@ -316,7 +327,8 @@ async function clientTest(): Promise<{
     );
     let jsKb: number | null = null;
     try {
-        for (let run = 0; run < CLIENT_RUNS; run++) {
+        // Run 0 warms the browser and the app up and isn't counted.
+        for (let run = 0; run <= CLIENT_RUNS; run++) {
             const context = await browser.newContext();
             const page = await context.newPage();
             const cdp = await context.newCDPSession(page);
@@ -339,17 +351,16 @@ async function clientTest(): Promise<{
                     void document.body.offsetHeight;
                     return performance.now() - t0;
                 }, action.id);
-                times.get(action.id)?.push(ms);
+                if (run > 0) times.get(action.id)?.push(ms);
             }
             if (jsKb === null) {
+                // Every JavaScript file the page downloads: script tags, module preloads and lazy chunks.
                 jsKb = await page.evaluate(
                     () =>
                         performance
                             .getEntriesByType("resource")
-                            .filter(
-                                (e) =>
-                                    (e as PerformanceResourceTiming)
-                                        .initiatorType === "script",
+                            .filter((e) =>
+                                /\.m?js$/.test(new URL(e.name).pathname),
                             )
                             .reduce(
                                 (s, e) =>

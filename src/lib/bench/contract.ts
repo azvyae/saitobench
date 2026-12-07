@@ -2,7 +2,7 @@
 // Shared by the runner (scripts/bench.ts) and the site, so it stays free of Node and browser APIs.
 // docs/CONTRACT.md describes the same thing for people writing a framework app.
 
-export const CONCURRENCY = [64, 512, 1024] as const;
+export const CONCURRENCY = [1024] as const;
 export type Concurrency = (typeof CONCURRENCY)[number];
 
 /** Resource caps, applied with `docker run` flags. */
@@ -34,7 +34,9 @@ const SUITE = [
     { id: "laravel-go", name: "Laravel · Go" },
     { id: "tanstack-start", name: "TanStack Start" },
     { id: "vite-svelte", name: "Vite + Svelte" },
-    { id: "sveltekit", name: "SvelteKit" },
+    { id: "sveltekit-node", name: "SvelteKit · Node" },
+    { id: "sveltekit-bun", name: "SvelteKit · Bun" },
+    { id: "sveltekit-bun-isr", name: "SvelteKit · Bun ISR" },
     { id: "nextjs", name: "Next.js" },
 ];
 
@@ -75,23 +77,18 @@ export function seedUser(id: number): User {
     };
 }
 
-export const NEW_USER: NewUser = {
-    active: true,
-    age: 36,
-    email: "ada@example.com",
-    name: "Ada Lovelace",
-    tags: ["math", "engine"],
-};
+/** Users the serialize route answers with: 1..LIST_LIMIT, about 100 KB of JSON. */
+export const LIST_LIMIT = 1000;
+/** Rows of the server-rendered table on /ssr: users 1..SSR_ROWS. */
+export const SSR_ROWS = 100;
+/** Users in the POST /process body: 1..PROCESS_SIZE, about 100 KB of JSON. */
+export const PROCESS_SIZE = 1000;
 
-export const LIST_LIMIT = 100;
-export const BULK_SIZE = 100;
-export const COMPUTE_N = 100_000;
-
-export function bulkUsers(): User[] {
-    return Array.from({ length: BULK_SIZE }, (_, i) => seedUser(i + 1));
+export function processUsers(): User[] {
+    return Array.from({ length: PROCESS_SIZE }, (_, i) => seedUser(i + 1));
 }
 
-/** Primes below n, counted by trial division over odd divisors: the reference for /compute. */
+/** Primes below n, counted by trial division over odd divisors. */
 export function countPrimes(n: number): number {
     let count = n > 2 ? 1 : 0;
     for (let k = 3; k < n; k += 2) {
@@ -107,120 +104,130 @@ export function countPrimes(n: number): number {
     return count;
 }
 
+/** A user's score on /process: the primes below 1000 + age * 50. */
+export function scoreOf(user: Pick<User, "age">): number {
+    return countPrimes(1000 + user.age * 50);
+}
+
+/** The reference answer to POST /process for a body of users. */
+export function processAnswer(users: readonly User[]): {
+    count: number;
+    scoreSum: number;
+} {
+    return {
+        count: users.length,
+        scoreSum: users.reduce((s, u) => s + scoreOf(u), 0),
+    };
+}
+
 // ---------- Routes ----------
 
 export interface Route {
     id: string;
     label: string;
     method: "GET" | "POST";
-    /** Path oha requests. A `[…]` pattern is expanded by oha's --rand-regex-url. */
+    /** What the route answers with; JSON unless it says html. */
+    kind?: "json" | "html";
     path: string;
-    randomPath?: boolean;
     body?: unknown;
     /** Request used to verify the app before it is loaded. */
     probe: {
         path: string;
         status: number;
-        check: (json: unknown) => string | null;
+        /** Gets the parsed JSON, or the HTML text for an html route. */
+        check: (body: unknown) => string | null;
     };
 }
 
-const sameUser = (expected: User) => (json: unknown) =>
-    JSON.stringify(json) === JSON.stringify(expected)
+/** JSON with object keys sorted, so answers compare by value whatever key order the app sends. */
+export function canonicalJson(value: unknown): string {
+    return JSON.stringify(value, (_, v) =>
+        v && typeof v === "object" && !Array.isArray(v)
+            ? Object.fromEntries(
+                  Object.entries(v as Record<string, unknown>).sort(
+                      ([a], [b]) => (a < b ? -1 : a > b ? 1 : 0),
+                  ),
+              )
+            : v,
+    );
+}
+
+const answers = (expected: unknown) => (json: unknown) =>
+    canonicalJson(json) === canonicalJson(expected)
         ? null
-        : `expected ${JSON.stringify(expected)}`;
+        : `expected ${canonicalJson(expected).slice(0, 120)}`;
 
 export const ROUTES: readonly Route[] = [
-    {
-        id: "get-user",
-        label: "GET /users/:id",
-        method: "GET",
-        path: "/users/[1-9][0-9]{0,2}",
-        probe: {
-            check: sameUser(seedUser(42)),
-            path: "/users/42",
-            status: 200,
-        },
-        randomPath: true,
-    },
-    {
-        body: NEW_USER,
-        id: "create-user",
-        label: "POST /users",
-        method: "POST",
-        path: "/users",
-        probe: {
-            check: (json) => {
-                const u = json as Partial<User>;
-                if (typeof u.id !== "number" || u.id <= SEED_USERS)
-                    return "expected a new numeric id above the seed";
-                return u.name === NEW_USER.name && u.email === NEW_USER.email
-                    ? null
-                    : "expected the posted user back";
-            },
-            path: "/users",
-            status: 201,
-        },
-    },
     {
         id: "serialize",
         label: "Serialize",
         method: "GET",
         path: `/users?limit=${LIST_LIMIT}`,
         probe: {
-            check: (json) =>
-                JSON.stringify(json) ===
-                JSON.stringify(
-                    Array.from({ length: LIST_LIMIT }, (_, i) =>
-                        seedUser(i + 1),
-                    ),
-                )
-                    ? null
-                    : `expected users 1..${LIST_LIMIT}`,
+            check: answers(
+                Array.from({ length: LIST_LIMIT }, (_, i) => seedUser(i + 1)),
+            ),
             path: `/users?limit=${LIST_LIMIT}`,
             status: 200,
         },
     },
     {
-        body: bulkUsers(),
-        id: "deserialize",
-        label: "Deserialize",
+        body: processUsers(),
+        id: "process",
+        label: "Process",
         method: "POST",
-        path: "/users/bulk",
+        path: "/process",
         probe: {
-            check: (json) => {
-                const expected = {
-                    ageSum: bulkUsers().reduce((s, u) => s + u.age, 0),
-                    count: BULK_SIZE,
-                };
-                return JSON.stringify(json) === JSON.stringify(expected)
-                    ? null
-                    : `expected ${JSON.stringify(expected)}`;
-            },
-            path: "/users/bulk",
+            check: answers(processAnswer(processUsers())),
+            path: "/process",
             status: 200,
         },
     },
     {
-        id: "compute",
-        label: "Compute",
+        id: "ssr",
+        kind: "html",
+        label: "SSR page",
         method: "GET",
-        path: `/compute?n=${COMPUTE_N}`,
+        path: "/ssr",
         probe: {
-            check: (json) => {
-                const expected = {
-                    n: COMPUTE_N,
-                    primes: countPrimes(COMPUTE_N),
-                };
-                return JSON.stringify(json) === JSON.stringify(expected)
-                    ? null
-                    : `expected ${JSON.stringify(expected)}`;
-            },
-            path: `/compute?n=${COMPUTE_N}`,
+            check: (html) => checkSsrPage(String(html)),
+            path: "/ssr",
             status: 200,
         },
     },
 ];
+
+/** A /process body with one invalid item (an empty name): the app must answer 422. */
+export function invalidProcessBody(): User[] {
+    const users = processUsers();
+    users[500] = { ...users[500], name: "" };
+    return users;
+}
+
+/** Checks the /ssr page: a full document with one `<tr data-id="n">` row per user 1..SSR_ROWS. */
+export function checkSsrPage(html: string): string | null {
+    if (!/^\s*<!doctype html>/i.test(html))
+        return "expected a full HTML document starting with <!doctype html>";
+    const rows = html.match(/<tr[^>]*\sdata-id="\d+"/g) ?? [];
+    if (rows.length !== SSR_ROWS)
+        return `expected ${SSR_ROWS} <tr data-id> rows, got ${rows.length}`;
+    for (let n = 1; n <= SSR_ROWS; n++) {
+        const u = seedUser(n);
+        const at = html.search(new RegExp(`<tr[^>]*\\sdata-id="${n}"`));
+        const row = html.slice(at, html.indexOf("</tr>", at));
+        for (const cell of [
+            String(u.id),
+            u.name,
+            u.email,
+            String(u.age),
+            u.active ? "yes" : "no",
+            u.tags.join(", "),
+        ]) {
+            if (!row.includes(cell)) return `row ${n} is missing "${cell}"`;
+        }
+    }
+    return null;
+}
 
 export function routeOf(id: string): Route | undefined {
     return ROUTES.find((r) => r.id === id);
@@ -240,6 +247,7 @@ export type ClientActionId = (typeof CLIENT_ACTIONS)[number]["id"];
 
 /** Rows the /client page renders from seed users 1..CLIENT_ROWS. */
 export const CLIENT_ROWS = 1000;
-export const CLIENT_RUNS = 7;
+/** Measured runs of the client test, after one warm-up run that isn't counted; the median is kept. */
+export const CLIENT_RUNS = 3;
 /** Chromium CPU throttle during the client test, to stand in for a mid-range phone. */
 export const CLIENT_CPU_THROTTLE = 4;

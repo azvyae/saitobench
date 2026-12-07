@@ -42,7 +42,7 @@ const en: HomeCopy = {
     },
     client: {
         lede: "Servers aren't the only cost. Each app also ships a /client page, built the way that framework is normally used, and Chromium times four actions on it.",
-        note: "Chromium runs at 4x CPU throttle to stand in for a mid-range phone. Each action is timed from the click until the next frame is laid out, 7 runs, median kept. The JavaScript the page downloads is counted too.",
+        note: "Chromium runs at 4x CPU throttle to stand in for a mid-range phone. After one warm-up run that isn't counted, each action is timed from the click until the next frame is laid out over 3 runs, median kept. The JavaScript the page downloads is counted too.",
         steps: [
             "Create 1,000 rows",
             "Update every 10th row",
@@ -52,22 +52,14 @@ const en: HomeCopy = {
         title: "What it costs in the browser",
     },
     concurrency: {
-        lede: "Concurrency is how many connections oha keeps open at once. Every route is measured at three levels, because a framework that is fast when quiet can fall apart when busy.",
+        lede: "Concurrency is how many connections oha keeps open at once. Every route is measured at 1,024, more than a 2 CPU box should take, so the numbers show how each framework holds up when it is saturated.",
         levels: [
             [
-                "64",
-                "Light load. Most of the time per request goes into the framework's own work.",
-            ],
-            [
-                "512",
-                "A traffic spike. Requests start to queue, so latency shows how well the framework schedules work across 2 CPUs.",
-            ],
-            [
                 "1024",
-                "More than a 2 CPU box should take. This level shows which frameworks slow down evenly and which start dropping requests.",
+                "Requests queue up, so most of the latency is time spent waiting. What matters at this level is how many requests a second the framework still finishes, and whether it starts failing any.",
             ],
         ],
-        title: "Three levels of load",
+        title: "One heavy level of load",
     },
     hero: {
         compare: "Compare frameworks",
@@ -80,7 +72,7 @@ const en: HomeCopy = {
             "There is no database. Real apps usually wait on one, which hides much of the gap between frameworks.",
             "Every run happens on one machine. Absolute numbers change with the hardware, so read them against each other, not against your own server.",
             "Each app is written the way its framework's docs suggest, not tuned to the limit. A pull request can always make one faster, as long as it stays idiomatic.",
-            "Five synthetic routes are not your app. Use these numbers to shortlist, then test your own workload.",
+            "Three synthetic routes are not your app. Use these numbers to shortlist, then test your own workload.",
         ],
         title: "What it can't tell you",
     },
@@ -111,29 +103,21 @@ const en: HomeCopy = {
     },
     routes: {
         items: {
-            compute: {
-                body: "Counts the primes below 100,000 by trial division on every request. No cache, no shortcut.",
-                stresses: "CPU-bound work",
-            },
-            "create-user": {
-                body: "Parses one JSON user, validates it, stores it in memory and answers 201 with its new id.",
-                stresses: "Body parsing and validation",
-            },
-            deserialize: {
-                body: "Receives 100 users as one JSON array, parses and validates every item, answers with the count and the sum of ages.",
-                stresses: "Deserialization",
-            },
-            "get-user": {
-                body: "Looks up one of 1,000 users held in memory by a random id and answers with it as JSON.",
-                stresses: "Routing and a small JSON answer",
+            process: {
+                body: "Receives 1,000 users as one JSON array, about 100 KB, validates every item, then counts the primes below 1000 + age × 50 for each user. The answer is two numbers, so the work is parsing, validating and computing, not writing JSON.",
+                stresses: "Deserialization, validation and CPU",
             },
             serialize: {
-                body: "Answers with the first 100 users as one JSON array.",
+                body: "Answers with all 1,000 users as one JSON array, about 100 KB.",
                 stresses: "Serialization",
+            },
+            ssr: {
+                body: "Renders a full HTML page with a table of 100 users through the framework's own templates or components, on every request. ISR variants may answer from their page cache and render again in the background.",
+                stresses: "Server-side HTML rendering",
             },
         },
         lede: "Each route isolates one kind of work a web framework does all day. The app gets the same request bodies and must give the exact answers the runner expects before any load starts.",
-        title: "Five routes, five kinds of work",
+        title: "Three routes, three kinds of work",
     },
     setup: {
         app: "App",
@@ -145,7 +129,7 @@ const en: HomeCopy = {
             "Build the framework's image from its own Dockerfile.",
             "Start it and check every route returns exactly the expected answer.",
             "Start a fresh container for each route, so memory from one test never leaks into the next.",
-            "Warm up for 10 seconds, then load for 30 seconds at each concurrency level.",
+            "Warm up for 5 seconds, then load for 15 seconds at 1,024 connections.",
             "Write the numbers into a markdown file in the repo. This site is built from those files.",
         ],
         title: "The test box",
@@ -159,7 +143,7 @@ const id: HomeCopy = {
     },
     client: {
         lede: "Biaya bukan cuma di server. Tiap app juga punya halaman /client, dibangun dengan cara framework itu biasa dipakai, lalu Chromium mengukur empat aksi di sana.",
-        note: "Chromium jalan dengan CPU diperlambat 4x, mewakili HP kelas menengah. Tiap aksi diukur dari klik sampai frame berikutnya selesai di-layout, 7 kali jalan, mediannya yang dipakai. JavaScript yang diunduh halaman juga dihitung.",
+        note: "Chromium jalan dengan CPU diperlambat 4x, mewakili HP kelas menengah. Setelah satu kali jalan untuk pemanasan yang tidak dihitung, tiap aksi diukur dari klik sampai frame berikutnya selesai di-layout selama 3 kali jalan, mediannya yang dipakai. JavaScript yang diunduh halaman juga dihitung.",
         steps: [
             "Bikin 1.000 baris",
             "Update tiap baris ke-10",
@@ -169,22 +153,14 @@ const id: HomeCopy = {
         title: "Bebannya di browser",
     },
     concurrency: {
-        lede: "Konkurensi adalah jumlah koneksi yang dibuka oha sekaligus. Tiap rute diukur di tiga level, karena framework yang cepat saat sepi bisa ambruk saat ramai.",
+        lede: "Konkurensi adalah jumlah koneksi yang dibuka oha sekaligus. Tiap rute diukur di 1.024 koneksi, lebih dari yang sanggup ditanggung mesin 2 CPU, jadi angkanya menunjukkan cara tiap framework bertahan saat kewalahan.",
         levels: [
             [
-                "64",
-                "Beban ringan. Sebagian besar waktu per request habis untuk kerja framework itu sendiri.",
-            ],
-            [
-                "512",
-                "Lonjakan trafik. Request mulai antre, jadi latensi menunjukkan seberapa baik framework membagi kerja di 2 CPU.",
-            ],
-            [
                 "1024",
-                "Lebih dari yang sanggup ditanggung mesin 2 CPU. Di level ini kelihatan framework mana yang melambat merata dan mana yang mulai menjatuhkan request.",
+                "Request mengantre, jadi sebagian besar latensinya adalah waktu tunggu. Yang penting di level ini adalah berapa request per detik yang masih selesai, dan apakah mulai ada yang gagal.",
             ],
         ],
-        title: "Tiga level beban",
+        title: "Satu level beban yang berat",
     },
     hero: {
         compare: "Bandingkan framework",
@@ -197,7 +173,7 @@ const id: HomeCopy = {
             "Tidak ada database. App sungguhan biasanya menunggu database, dan itu menutupi banyak selisih antar framework.",
             "Semua tes jalan di satu mesin. Angka mutlaknya berubah mengikuti hardware, jadi bandingkan antar framework, bukan dengan server kamu sendiri.",
             "Tiap app ditulis seperti yang disarankan dokumentasi framework-nya, bukan dioprek sampai mentok. Pull request selalu boleh bikin lebih cepat, asal tetap idiomatis.",
-            "Lima rute sintetis bukan app kamu. Pakai angka ini untuk menyaring pilihan, lalu uji dengan beban kerjamu sendiri.",
+            "Tiga rute sintetis bukan app kamu. Pakai angka ini untuk menyaring pilihan, lalu uji dengan beban kerjamu sendiri.",
         ],
         title: "Yang tidak bisa dijawab",
     },
@@ -228,29 +204,21 @@ const id: HomeCopy = {
     },
     routes: {
         items: {
-            compute: {
-                body: "Menghitung bilangan prima di bawah 100.000 dengan pembagian coba-coba di tiap request. Tanpa cache, tanpa jalan pintas.",
-                stresses: "Kerja berat di CPU",
-            },
-            "create-user": {
-                body: "Membaca satu user dalam JSON, memvalidasinya, menyimpannya di memori, lalu menjawab 201 dengan id barunya.",
-                stresses: "Parsing body dan validasi",
-            },
-            deserialize: {
-                body: "Menerima 100 user dalam satu array JSON, membaca dan memvalidasi tiap item, lalu menjawab jumlahnya dan total umurnya.",
-                stresses: "Deserialisasi",
-            },
-            "get-user": {
-                body: "Mencari satu dari 1.000 user di memori dengan id acak, lalu menjawabnya sebagai JSON.",
-                stresses: "Routing dan jawaban JSON kecil",
+            process: {
+                body: "Menerima 1.000 user dalam satu array JSON, sekitar 100 KB, memvalidasi tiap item, lalu menghitung bilangan prima di bawah 1000 + umur × 50 untuk tiap user. Jawabannya cuma dua angka, jadi yang diukur adalah membaca, memvalidasi, dan menghitung, bukan menulis JSON.",
+                stresses: "Deserialisasi, validasi, dan CPU",
             },
             serialize: {
-                body: "Menjawab dengan 100 user pertama dalam satu array JSON.",
+                body: "Menjawab dengan 1.000 user dalam satu array JSON, sekitar 100 KB.",
                 stresses: "Serialisasi",
+            },
+            ssr: {
+                body: "Merender satu halaman HTML utuh berisi tabel 100 user lewat template atau komponen framework itu sendiri, di tiap request. Varian ISR boleh menjawab dari cache halamannya lalu merender ulang di belakang.",
+                stresses: "Render HTML di server",
             },
         },
         lede: "Tiap rute memisahkan satu jenis kerja yang dilakukan framework web setiap hari. App menerima body request yang sama dan wajib memberi jawaban persis seperti yang diharapkan runner sebelum beban dimulai.",
-        title: "Lima rute, lima jenis kerja",
+        title: "Tiga rute, tiga jenis kerja",
     },
     setup: {
         app: "App",
@@ -262,7 +230,7 @@ const id: HomeCopy = {
             "Build image framework dari Dockerfile miliknya sendiri.",
             "Nyalakan, lalu cek tiap rute memberi jawaban persis seperti yang diharapkan.",
             "Nyalakan container baru untuk tiap rute, supaya memori dari satu tes tidak terbawa ke tes berikutnya.",
-            "Panaskan 10 detik, lalu bebani 30 detik di tiap level konkurensi.",
+            "Panaskan 5 detik, lalu bebani 15 detik dengan 1.024 koneksi.",
             "Tulis angkanya ke file markdown di repo. Situs ini dibangun dari file-file itu.",
         ],
         title: "Mesin ujinya",

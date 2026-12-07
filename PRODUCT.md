@@ -12,7 +12,7 @@ SvelteKit with `adapter-static` (every page prerendered from `benchmarks/*.md`),
 
 ## Users
 
-- **Developers choosing a web framework** for a new project, who want to see how Laravel (PHP, plus its Rust and Go ports), TanStack Start, Vite + Svelte, SvelteKit and Next.js compare under the same load before they commit.
+- **Developers choosing a web framework** for a new project, who want to see how Laravel (PHP, plus its Rust and Go ports), TanStack Start, Vite + Svelte, SvelteKit (on Node, on Bun and on Bun with ISR) and Next.js compare under the same load before they commit.
 - **Contributors** who rerun the suite on a newer framework version and open a pull request with the updated markdown result.
 
 ## Product Purpose
@@ -23,7 +23,7 @@ Each run overwrites a markdown file in `benchmarks/`; the site is a static build
 
 ## Positioning
 
-Same hardware limits, same five routes, same load generator for every framework, and every result is a plain markdown file in the repo, so anyone can rerun it and update it by pull request.
+Same hardware limits, same three routes, same load generator for every framework, and every result is a plain markdown file in the repo, so anyone can rerun it and update it by pull request.
 
 ## Operating Context
 

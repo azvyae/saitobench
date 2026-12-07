@@ -29,7 +29,8 @@ const ms = (v: number) => (v === 0 ? "0" : v < 10 ? v.toFixed(1) : whole(v));
 const measured = $derived(new Set(results.map((r) => r.meta.framework)));
 
 let route = $state(ROUTES[0].id);
-let c = $state<number>(512);
+/** The suite runs one concurrency level. */
+const c = CONCURRENCY[0];
 /** Picked framework ids. Every measured framework until the reader picks, or ?f= says otherwise. */
 let picked = $state<string[]>([]);
 let ready = $state(false);
@@ -42,8 +43,6 @@ onMount(() => {
     picked = fromUrl.length ? fromUrl : [...measured];
     const r = params.get("route");
     if (r && ROUTES.some((x) => x.id === r)) route = r;
-    const level = Number(params.get("c"));
-    if (CONCURRENCY.some((x) => x === level)) c = level;
     ready = true;
 });
 
@@ -55,7 +54,7 @@ $effect(() => {
     if (all) url.searchParams.delete("f");
     else url.searchParams.set("f", picked.join(","));
     url.searchParams.set("route", route);
-    url.searchParams.set("c", String(c));
+    url.searchParams.delete("c");
     replaceState(url, {});
 });
 
@@ -100,7 +99,7 @@ const hasResults = $derived(results.length > 0);
                     <ul class="sb-method" aria-label="Test conditions">
                         <li><b>APP</b><span>2 CPU · 2 GB</span></li>
                         <li><b>OHA</b><span>4 threads · 4 GB</span></li>
-                        <li><b>C</b><span>64 · 512 · 1024</span></li>
+                        <li><b>C</b><span>{c}</span></li>
                     </ul>
                 </div>
             </div>
@@ -169,20 +168,6 @@ const hasResults = $derived(results.length > 0);
                             ><label for="r-{r.id}">{r.label}</label>
                         {/each}
                     </fieldset>
-                    <fieldset class="sb-seg control">
-                        <legend class="control__legend">
-                            {s("hero.concurrency")}
-                        </legend>
-                        {#each CONCURRENCY as level (level)}
-                            <input
-                                bind:group={c}
-                                id="c-{level}"
-                                name="c"
-                                type="radio"
-                                value={level}
-                            ><label for="c-{level}">{level}</label>
-                        {/each}
-                    </fieldset>
                 </div>
             {/if}
 
@@ -194,7 +179,7 @@ const hasResults = $derived(results.length > 0);
                         <pre
                             class="sb-code"
                         ><code><span class="c"># {s("empty.code")}</span>
-<span class="k">bun</span> run bench sveltekit
+<span class="k">bun</span> run bench sveltekit-node
 <span class="k">bun</span> run build</code></pre>
                     </div>
                 {:else if rows.length === 0}

@@ -48,7 +48,7 @@ export const NAV_MENUS: NavMenu[] = [
                     },
                     {
                         href: "/#routes",
-                        text: { en: "Five routes", id: "Lima rute" },
+                        text: { en: "Three routes", id: "Tiga rute" },
                     },
                     {
                         href: "/#metrics",
@@ -86,8 +86,8 @@ export const NAV_MENUS: NavMenu[] = [
         ],
         featured: {
             body: {
-                en: "Same caps, same load generator, same five routes. Read how every number is made before you trust it.",
-                id: "Batas yang sama, generator beban yang sama, lima rute yang sama. Baca cara tiap angka dibuat sebelum kamu percaya.",
+                en: "Same caps, same load generator, same three routes. Read how every number is made before you trust it.",
+                id: "Batas yang sama, generator beban yang sama, tiga rute yang sama. Baca cara tiap angka dibuat sebelum kamu percaya.",
             },
             href: "/",
             title: { en: "The method", id: "Metodenya" },
