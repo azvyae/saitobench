@@ -1,0 +1,26 @@
+node_modules
+
+# Framework apps live locally; only the placeholder is tracked
+frameworks/*
+!frameworks/.keepme
+
+# Output
+/.svelte-kit
+/build
+/.wrangler
+/.bench
+/test-results
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Local tool state
+.impeccable/hook.cache.json
+.impeccable/review/

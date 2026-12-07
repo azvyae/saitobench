@@ -1,0 +1,8 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "types": ["$app/types", "bun"]
+    },
+    "extends": "$app/tsconfig",
+    "include": ["src", "scripts", "tests", "vite.config.ts"]
+}

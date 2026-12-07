@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "design/**"
+        ],
+        "createdAt": "2026-12-07T10:54:39.542Z",
+        "reason": "hatching is the two-ink tint system the user's screenprint references pin; it encodes chart series, not decoration"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design/**"
+        ],
+        "createdAt": "2026-12-07T10:54:45.234Z",
+        "reason": "user's binding reference posters print on cream stock (PRODUCT.md Brand Commitments)"
+      }
+    ]
+  }
+}

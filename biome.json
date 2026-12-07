@@ -1,0 +1,149 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on",
+                "recommended": true,
+                "useSortedAttributes": "on",
+                "useSortedEnumMembers": "on",
+                "useSortedKeys": "on",
+                "useSortedProperties": "on"
+            }
+        }
+    },
+    "files": {
+        "ignoreUnknown": false,
+        "includes": [
+            "./**",
+            "!**/.svelte-kit",
+            "!**/build",
+            "!**/node_modules",
+            "!bun.lock",
+            "!bun.lockd",
+            "!.wrangler",
+            "!worker-configuration.d.ts",
+            "!design",
+            "!.claude",
+            "!**/*.md",
+            "!.impeccable",
+            "!test-results",
+            "!frameworks",
+            "!static",
+            "!benchmarks"
+        ]
+    },
+    "formatter": {
+        "attributePosition": "auto",
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineEnding": "lf"
+    },
+    "html": {
+        "assist": {
+            "enabled": true
+        },
+        "experimentalFullSupportEnabled": true,
+        "formatter": {
+            "enabled": true
+        },
+        "linter": {
+            "enabled": true
+        },
+        "parser": {
+            "interpolation": true
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double",
+            "semicolons": "always",
+            "trailingCommas": "all"
+        }
+    },
+    "json": {
+        "formatter": {
+            "trailingCommas": "none"
+        },
+        "parser": {
+            "allowTrailingCommas": true
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "a11y": {},
+            "complexity": {},
+            "preset": "recommended",
+            "style": {
+                "noInferrableTypes": "error",
+                "noParameterAssign": "error",
+                "noUnusedTemplateLiteral": "error",
+                "noUselessElse": "error",
+                "useAsConstAssertion": "error",
+                "useDefaultParameterLast": "error",
+                "useEnumInitializers": "error",
+                "useNamingConvention": "off",
+                "useNumberNamespace": "error",
+                "useSelfClosingElements": "error",
+                "useSingleVarDeclarator": "error"
+            },
+            "suspicious": {
+                "noUnsafeDeclarationMerging": "off"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["src/lib/styles/**"],
+            "linter": {
+                "rules": { "style": { "noDescendingSpecificity": "off" } }
+            }
+        },
+        {
+            "assist": {
+                "actions": {
+                    "source": {
+                        "organizeImports": "off",
+                        "useSortedAttributes": "off",
+                        "useSortedEnumMembers": "off",
+                        "useSortedInterfaceMembers": "off",
+                        "useSortedKeys": "off",
+                        "useSortedProperties": "off"
+                    }
+                }
+            },
+            "formatter": {
+                "lineEnding": "lf"
+            },
+            "includes": ["**/*.svelte", "**/*.astro", "**/*.vue"],
+            "linter": {
+                "rules": {
+                    "a11y": {
+                        "useSemanticElements": "off"
+                    },
+                    "correctness": {
+                        "noUnusedImports": "off",
+                        "noUnusedVariables": "off"
+                    },
+                    "style": {
+                        "useConst": "off",
+                        "useImportType": "off"
+                    },
+                    "suspicious": {
+                        "noGlobalAssign": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["**/*.d.ts", "**/*.z.ts"]
+        }
+    ],
+    "vcs": {
+        "clientKind": "git",
+        "enabled": true,
+        "useIgnoreFile": false
+    }
+}
