@@ -1,6 +1,7 @@
 <script lang="ts">
 import "#lib/styles/tokens.css";
 import "#lib/styles/saitobench.css";
+import "azvya-network/layout.css";
 import "#lib/styles/site.css";
 import { page } from "$app/state";
 import { ADSENSE_CLIENT, hasAnyAdSlot } from "#lib/ads.js";

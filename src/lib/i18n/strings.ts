@@ -46,7 +46,6 @@ const en = {
         "An open source benchmark of web frameworks: same 2 CPU / 2 GB box, same oha load, same three routes, every result in plain markdown.",
     "hero.route": "Route",
     "nav.compare": "Compare",
-    "nav.menu": "Menu",
     "results.lede":
         "Every chart follows the route picked at the top. The table under them holds the same numbers.",
     "results.title": "All the numbers",
@@ -100,7 +99,6 @@ const id: Record<StringKey, string> = {
         "Benchmark framework web yang open source: mesin 2 CPU / 2 GB yang sama, beban oha yang sama, tiga rute yang sama, tiap hasil dalam markdown biasa.",
     "hero.route": "Rute",
     "nav.compare": "Bandingkan",
-    "nav.menu": "Menu",
     "results.lede":
         "Semua grafik ikut rute yang kamu pilih di atas. Tabel di bawahnya berisi angka yang sama.",
     "results.title": "Semua angkanya",

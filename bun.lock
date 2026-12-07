@@ -5,6 +5,7 @@
     "": {
       "name": "saitobench",
       "dependencies": {
+        "azvya-network": "github:azvyae/azvya-network#v0.2.0",
         "gsap": "^3.15.1",
       },
       "devDependencies": {
@@ -264,6 +265,8 @@
     "asynckit": ["asynckit@0.4.0", "", {}, "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q=="],
 
     "axobject-query": ["axobject-query@4.1.0", "", {}, "sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ=="],
+
+    "azvya-network": ["azvya-network@github:azvyae/azvya-network#cb34583", { "peerDependencies": { "svelte": "^5.0.0" } }, "azvyae-azvya-network-cb34583", "sha512-LUF8erfzVlUiYTt2hAKexWi1cH0NfKjtrFa0rEwfEUF6SIYBqsDL+XBnChJsUMexbpNvPztGPSPHR6CRh1BMUw=="],
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 

@@ -1,5 +1,6 @@
 {
     "dependencies": {
+        "azvya-network": "github:azvyae/azvya-network#v0.2.0",
         "gsap": "^3.15.1"
     },
     "devDependencies": {

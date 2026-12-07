@@ -13,11 +13,9 @@ export const LINKS = {
     azvya: "https://azvya.dev/",
     contract: `${REPO}/blob/main/docs/CONTRACT.md`,
     issues: `${REPO}/issues`,
-    privacy: "https://azvya.dev/kebijakan-privasi",
     repo: REPO,
     results: `${REPO}/tree/main/benchmarks`,
     studio: "https://azvya.dev/studio",
-    terms: "https://azvya.dev/syarat-ketentuan",
 } as const;
 
 export type Lang = "en" | "id";
@@ -145,8 +143,10 @@ export const NAV_MENUS: NavMenu[] = [
 
 export const COMPARE_PATH = "/compare/";
 
-export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
+/** saitobench's own footer columns; the shared azvya.dev footer adds Products, Contact and Legal after them. */
+export const FOOTER_COLUMNS: { id: string; title: Text; links: NavLink[] }[] = [
     {
+        id: "benchmark",
         links: [
             { href: "/", text: { en: "Method", id: "Metode" } },
             {
@@ -168,6 +168,7 @@ export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
         title: { en: "Benchmark", id: "Benchmark" },
     },
     {
+        id: "open-source",
         links: [
             { href: LINKS.repo, text: { en: "GitHub", id: "GitHub" } },
             {
@@ -184,36 +185,6 @@ export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
             },
         ],
         title: { en: "Open source", id: "Open source" },
-    },
-    {
-        links: [
-            { href: LINKS.azvya, text: { en: "azvya.dev", id: "azvya.dev" } },
-            {
-                href: LINKS.studio,
-                text: {
-                    en: "Studio: web apps built for you",
-                    id: "Studio: web dibikinin untukmu",
-                },
-            },
-            {
-                href: `${ORIGIN}${BASE}/`,
-                text: { en: "saitobench", id: "saitobench" },
-            },
-        ],
-        title: { en: "azvya.dev", id: "azvya.dev" },
-    },
-    {
-        links: [
-            {
-                href: LINKS.privacy,
-                text: { en: "Privacy Policy", id: "Kebijakan Privasi" },
-            },
-            {
-                href: LINKS.terms,
-                text: { en: "Terms of Service", id: "Syarat & Ketentuan" },
-            },
-        ],
-        title: { en: "Legal", id: "Legal" },
     },
 ];
 

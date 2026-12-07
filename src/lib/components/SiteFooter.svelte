@@ -1,5 +1,6 @@
 <script lang="ts">
 import { page } from "$app/state";
+import { type MenuColumn, NetworkFooter } from "azvya-network";
 import { t } from "#lib/i18n/strings.js";
 import {
     FOOTER_COLUMNS,
@@ -11,41 +12,36 @@ import {
 
 let { lang }: { lang: Lang } = $props();
 
-const year = new Date().getFullYear();
+// saitobench's own columns; the shared azvya.dev footer adds Products, Contact and Legal after them.
+const columns: MenuColumn[] = $derived(
+    FOOTER_COLUMNS.map((column) => ({
+        id: column.id,
+        links: column.links.map((link) => ({
+            href: hrefOf(link.href, lang),
+            label: link.text[lang],
+        })),
+        title: column.title[lang],
+    })),
+);
 </script>
 
-<footer class="footer">
-    <div class="footer__inner">
-        <div class="footer__brand">
-            <a class="sb-logo" href={hrefOf("/", lang)} aria-label="saitobench">
-                <span class="sb-logo__name">saitobench</span>
-                <span class="sb-logo__kana" lang="ja">サイトベンチ</span>
-            </a>
-            <p>{t(lang, "foot.tagline")}</p>
-            <p class="footer__by">
-                {t(lang, "foot.by")} <a href={LINKS.azvya}>azvya.dev</a>.
-                <a href={LINKS.studio}>{t(lang, "foot.studio")}</a>
-            </p>
-        </div>
-
-        {#each FOOTER_COLUMNS as column (column.title.en)}
-            <nav class="footer__column" aria-label={column.title[lang]}>
-                <span class="footer__title">{column.title[lang]}</span>
-                <ul>
-                    {#each column.links as link (link.href)}
-                        <li>
-                            <a href={hrefOf(link.href, lang)}
-                                >{link.text[lang]}</a
-                            >
-                        </li>
-                    {/each}
-                </ul>
-            </nav>
-        {/each}
-    </div>
-
-    <div class="footer__base">
-        <p>© {year} azvya.dev · {t(lang, "foot.note")}</p>
+<NetworkFooter {columns} current="saitobench" {lang}>
+    {#snippet brand()}
+        <a class="sb-logo" href={hrefOf("/", lang)} aria-label="saitobench">
+            <span class="sb-logo__name">saitobench</span>
+            <span class="sb-logo__kana" lang="ja">サイトベンチ</span>
+        </a>
+        <p>{t(lang, "foot.tagline")}</p>
+        <p class="footer__by">
+            {t(lang, "foot.by")}
+            <a data-sveltekit-reload href={LINKS.azvya}>azvya.dev</a>.
+            <a data-sveltekit-reload href={LINKS.studio}
+                >{t(lang, "foot.studio")}</a
+            >
+        </p>
+    {/snippet}
+    {#snippet base()}
+        <p>{t(lang, "foot.note")}</p>
         <nav class="footer__lang" aria-label="Language">
             <a
                 href={switchLocale(page.url.pathname, "en")}
@@ -60,5 +56,5 @@ const year = new Date().getFullYear();
                 >Bahasa Indonesia</a
             >
         </nav>
-    </div>
-</footer>
+    {/snippet}
+</NetworkFooter>
