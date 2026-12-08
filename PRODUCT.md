@@ -22,6 +22,28 @@ saitobench (site bench) is an open source benchmark of web frameworks for pickin
 
 Each run overwrites a markdown file in `benchmarks/`; the site is a static build of those files, with comparison charts. Success is a developer finding the comparison they need in seconds and trusting how it was measured.
 
+## Guides
+
+Ten landing pages answer the searches a reader types before picking a stack, each in English and Indonesian at `/<lang>/saitobench/guides/<slug>/` (one slug for both languages, as every saitobench address), with a hub at `/guides/` that links them all. Footer link: Benchmark > Guides.
+
+| Slug | Search it answers (en / id) | Reads from the results |
+| --- | --- | --- |
+| `tech-stack-for-vibe-coding` | best tech stack for vibe coding / tech stack vibe coding | Serialize RPS, peak memory, Serialize RPS per MB |
+| `fastest-web-framework` | fastest web framework 2026 / framework tercepat | geometric mean RPS of the three routes (ISR left out), RPS per route, Serialize p99 |
+| `framework-for-saas` | best framework for saas / framework terbaik untuk saas | Serialize RPS, the Process row (errors first), peak memory, SSR p99 (ISR left out) |
+| `bun-vs-node` | bun vs node performance / bun vs node | Node and Bun stacks only (by `runtime`): Serialize RPS, peak memory, RPS per busy core; verdict from the SvelteKit Node vs Bun head-to-head |
+| `small-server-capacity` | how much traffic can a small server handle / server kecil kuat berapa user | SSR RPS and per minute, errors, peak memory, RPS per busy core, the Serialize row |
+| `laravel-vs-node` | laravel vs node js / laravel atau node js | Laravel on PHP, its Rust and Go ports and the Node stacks: Serialize and SSR RPS, peak memory |
+| `framework-for-web-apps` | best framework for web app / framework terbaik untuk membuat website | SSR RPS (ISR left out), the SSR row, client total, Process RPS |
+| `fastest-frontend-framework` | fastest frontend framework / framework frontend paling ringan | client total, each client action, JavaScript size |
+| `web-framework-benchmark` | web framework benchmark 2026 / benchmark framework web | each result's version, runtime, date, duration and host; SSR RPS; the rerun commands |
+| `coding-assistant-stack-prompt` | what to tell your coding assistant about the stack / prompt tech stack untuk vibe coding | a first prompt naming the stack with the most Serialize RPS per MB among those with no failed request, with its version and runtime |
+
+- The topics, their panels and the verdict logic live in `src/lib/results/guides.ts`; the sentences in `messages/*.json` (`guide_*`); the hand-written copy (hero, sections, how it works, FAQ, related anchors) in `src/lib/i18n/guides.ts`. The copy never states a result, so a rerun can't make it wrong.
+- Every page has its own title, description, OG card (`guides`, `guide-<slug>`), hreflang alternates, TechArticle, FAQPage and BreadcrumbList JSON-LD, and sits in the sitemap with the later of its latest run and `GUIDES_UPDATED` as lastmod.
+- Guides link three to five other guides and the relevant head-to-head pages; they never repeat a head-to-head page's route-by-route story.
+- `tests/unit/guides.test.ts` checks both languages exist, an FAQ, at least 300 words of body per page, under 60% shared three-word phrasing between any two pages, unique titles and descriptions, the sitemap entries and the cards.
+
 ## Positioning
 
 Same hardware limits, same three routes, same load generator for every framework, and every result is a plain markdown file in the repo, so anyone can rerun it and update it by pull request.

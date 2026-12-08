@@ -3,9 +3,11 @@
 // the card and the page always say the same thing.
 
 import { FRAMEWORKS } from "#lib/bench/contract";
+import { GUIDE_COPY, GUIDES_HUB } from "#lib/i18n/guides";
 import { HOME } from "#lib/i18n/home";
 import { PRIVACY } from "#lib/i18n/privacy";
 import { m } from "#lib/paraglide/messages.js";
+import { TOPICS } from "#lib/results/guides";
 import { headToHead, pairSlug, pairsOf } from "#lib/results/headtohead";
 import type { Result } from "#lib/results/markdown";
 import { storyOf } from "#lib/results/story";
@@ -14,7 +16,7 @@ import { BASE, type Lang, ORIGIN } from "#lib/site";
 export const OG_SIZE = { height: 630, width: 1200 } as const;
 
 export interface OgCard {
-    /** File name without extension: "home", "benchmarks", "privacy" or a pair slug. */
+    /** File name without extension: "home", "benchmarks", "privacy", "guides", "guide-<slug>" or a pair slug. */
     key: string;
     kicker: string;
     title: string;
@@ -58,6 +60,23 @@ export function ogCards(results: Result[], lang: Lang): OgCard[] {
             line: PRIVACY[lang].cardLine,
             title: PRIVACY[lang].title,
         },
+        {
+            alt: `saitobench: ${GUIDES_HUB[lang].card.title}`,
+            key: "guides",
+            kicker: "saitobench",
+            line: GUIDES_HUB[lang].card.line,
+            title: GUIDES_HUB[lang].card.title,
+        },
+        ...TOPICS.map((t) => {
+            const card = GUIDE_COPY[t.slug][lang].card;
+            return {
+                alt: `saitobench: ${card.title}`,
+                key: `guide-${t.slug}`,
+                kicker: `saitobench · ${m.guide_kicker({}, o)}`,
+                line: card.line,
+                title: card.title,
+            };
+        }),
     ];
     for (const [a, b] of pairsOf(measured)) {
         const ra = byId.get(a.id);
