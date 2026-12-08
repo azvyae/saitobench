@@ -1,18 +1,12 @@
 <script lang="ts">
 import { onMount } from "svelte";
-import { CONCURRENCY, ROUTES } from "#lib/bench/contract.js";
+import { CONCURRENCY, ROUTES } from "#lib/bench/contract";
 import AdSlot from "#lib/components/AdSlot.svelte";
 import Seo from "#lib/components/Seo.svelte";
-import { HOME } from "#lib/i18n/home.js";
-import { t } from "#lib/i18n/strings.js";
-import { leaders } from "#lib/motion/print.js";
-import {
-    BENCHMARKS_PATH,
-    hrefOf,
-    type Lang,
-    LINKS,
-    ORIGIN,
-} from "#lib/site.js";
+import { HOME } from "#lib/i18n/home";
+import { t } from "#lib/i18n/strings";
+import { leaders } from "#lib/motion/print";
+import { BENCHMARKS_PATH, hrefOf, type Lang, LINKS, ORIGIN } from "#lib/site";
 
 let { lang }: { lang: Lang } = $props();
 
@@ -30,7 +24,7 @@ const jsonLd = $derived(
     JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        description: copy.hero.lede,
+        description: copy.meta.description,
         inLanguage: lang,
         name: "saitobench",
         publisher: { "@type": "Organization", name: "azvya.dev", url: ORIGIN },
@@ -45,7 +39,7 @@ onMount(() => {
     let stop = () => {};
     let gone = false;
     if (root) {
-        import("#lib/motion/home.js")
+        import("#lib/motion/home")
             .then(({ homeMotion }) => (root ? homeMotion(root) : () => {}))
             .then((fn) => {
                 if (gone) fn();
@@ -60,14 +54,12 @@ onMount(() => {
 </script>
 
 <Seo
-    description={copy.hero.lede}
+    description={copy.meta.description}
     imageAlt="saitobench: {copy.hero.title}"
     {lang}
     ogKey="home"
     path={hrefOf("/", lang)}
-    title={lang === "id"
-        ? "saitobench · benchmark framework web"
-        : "saitobench · web framework benchmark"}
+    title={copy.meta.title}
 />
 <svelte:head>
     {@html `<script type="application/ld+json">${jsonLd}</script>`}
@@ -158,6 +150,25 @@ onMount(() => {
     </section>
 
     <div class="page">
+        <section class="spec" id="stack" aria-labelledby="stack-h">
+            <div class="spec__head" data-wipe>
+                <h2 id="stack-h">{copy.stack.title}</h2>
+                <span class="spec__kana" lang="ja" aria-hidden="true"
+                    >スタック</span
+                >
+            </div>
+            <p class="spec__lede">{copy.stack.lede}</p>
+            <ol class="steps" data-stagger>
+                {#each copy.stack.points as point, i (i)}
+                    <li>
+                        <span class="steps__n sb-num"
+                            >{String(i + 1).padStart(2, "0")}</span
+                        ><span>{point}</span>
+                    </li>
+                {/each}
+            </ol>
+        </section>
+
         <section class="spec" id="setup" aria-labelledby="setup-h">
             <div class="spec__head" data-wipe>
                 <h2 id="setup-h">{copy.setup.title}</h2>

@@ -2,7 +2,7 @@
 import { rememberLocale } from "azvya-network/locale";
 import { page } from "$app/state";
 import { type MenuColumn, NetworkFooter } from "azvya-network";
-import { t } from "#lib/i18n/strings.js";
+import { t } from "#lib/i18n/strings";
 import {
     FOOTER_COLUMNS,
     hrefOf,
@@ -10,7 +10,7 @@ import {
     LINKS,
     ORIGIN,
     switchLocale,
-} from "#lib/site.js";
+} from "#lib/site";
 
 let { lang }: { lang: Lang } = $props();
 

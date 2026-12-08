@@ -4,7 +4,7 @@ import {
     type Result,
     ResultParseError,
     toMarkdown,
-} from "#lib/results/markdown.js";
+} from "#lib/results/markdown";
 
 const result: Result = {
     client: [

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { dev } from "$app/env";
-import { AD_SLOTS, ADSENSE_CLIENT, type AdSlotName } from "#lib/ads.js";
-import type { Lang } from "#lib/i18n/strings.js";
+import { AD_SLOTS, ADSENSE_CLIENT, type AdSlotName } from "#lib/ads";
+import type { Lang } from "#lib/i18n/strings";
 
 let { name, lang }: { name: AdSlotName; lang: Lang } = $props();
 

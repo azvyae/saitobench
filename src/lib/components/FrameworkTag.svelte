@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Framework } from "#lib/bench/contract.js";
+import type { Framework } from "#lib/bench/contract";
 
 let { fw }: { fw: Framework } = $props();
 </script>

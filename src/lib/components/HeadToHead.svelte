@@ -1,21 +1,17 @@
 <script lang="ts">
-import { type Framework, plainName, ROUTES } from "#lib/bench/contract.js";
+import { type Framework, plainName, ROUTES } from "#lib/bench/contract";
 import AdSlot from "#lib/components/AdSlot.svelte";
 import BarChart from "#lib/components/BarChart.svelte";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
 import Seo from "#lib/components/Seo.svelte";
-import { aboutOf } from "#lib/i18n/frameworks.js";
-import { HOME } from "#lib/i18n/home.js";
+import { aboutOf } from "#lib/i18n/frameworks";
+import { HOME } from "#lib/i18n/home";
 import { m } from "#lib/paraglide/messages.js";
-import {
-    type HeadToHead,
-    pairPath,
-    pairSlug,
-} from "#lib/results/headtohead.js";
-import type { ResultMeta } from "#lib/results/markdown.js";
-import { ogImageUrl } from "#lib/results/og.js";
-import { formatters, storyOf } from "#lib/results/story.js";
-import { BENCHMARKS_PATH, hrefOf, type Lang, ORIGIN } from "#lib/site.js";
+import { type HeadToHead, pairPath, pairSlug } from "#lib/results/headtohead";
+import type { ResultMeta } from "#lib/results/markdown";
+import { ogImageUrl } from "#lib/results/og";
+import { formatters, storyOf } from "#lib/results/story";
+import { BENCHMARKS_PATH, hrefOf, type Lang, ORIGIN } from "#lib/site";
 
 let {
     h2h,

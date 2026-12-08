@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
-import { frameworkOf } from "#lib/bench/contract.js";
-import { headToHead, pairOf, pairsOf } from "#lib/results/headtohead.js";
-import { loadResults } from "#lib/results/load.server.js";
+import { frameworkOf } from "#lib/bench/contract";
+import { headToHead, pairOf, pairsOf } from "#lib/results/headtohead";
+import { loadResults } from "#lib/results/load.server";
 
 // Prerendered from the links on the benchmarks page: one page per pair of measured frameworks, per locale.
 export const load = ({ params }) => {

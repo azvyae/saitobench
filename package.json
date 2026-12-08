@@ -1,6 +1,6 @@
 {
     "dependencies": {
-        "azvya-network": "github:azvyae/azvya-network#v0.7.0",
+        "azvya-network": "github:azvyae/azvya-network#v0.8.0",
         "gsap": "^3.15.1"
     },
     "devDependencies": {
@@ -21,8 +21,12 @@
         "bun": ">=1.4"
     },
     "imports": {
-        "#lib/*": "./src/lib/*",
-        "#src/*": "./src/*"
+        "#lib/*": [
+            "./src/lib/*",
+            "./src/lib/*.ts",
+            "./src/lib/*.svelte.ts",
+            "./src/lib/*/index.ts"
+        ]
     },
     "name": "saitobench",
     "private": true,

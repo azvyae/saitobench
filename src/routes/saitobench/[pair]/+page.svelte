@@ -1,6 +1,6 @@
 <script lang="ts">
 import HeadToHead from "#lib/components/HeadToHead.svelte";
-import { currentLang } from "#lib/site.js";
+import { currentLang } from "#lib/site";
 
 let { data } = $props();
 </script>

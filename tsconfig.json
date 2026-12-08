@@ -1,5 +1,10 @@
 {
     "compilerOptions": {
+        // Bun's test runner resolves the extensionless "#lib/*" imports through these paths; the build uses
+        // the "imports" map in package.json.
+        "paths": {
+            "#lib/*": ["./src/lib/*"]
+        },
         "strict": true,
         "types": ["$app/types", "bun"]
     },

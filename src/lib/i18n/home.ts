@@ -1,10 +1,15 @@
-// Copy for the home page, which explains how saitobench measures. EN and ID ("kamu").
+// Copy for the home page: why the stack matters when an assistant writes the code, then how saitobench
+// measures. EN and ID ("kamu"). Wording follows what vibe coders search for ("best tech stack for vibe coding",
+// "tech stack vibe coding").
 // Every figure here comes from the contract (src/lib/bench/contract.ts); no result numbers on this page.
 
-import type { Lang } from "#lib/site.js";
+import type { Lang } from "#lib/site";
 
 export interface HomeCopy {
+    /** The <title> and meta description (Google shows about 60 and 155 characters). */
+    meta: { title: string; description: string };
     hero: { title: string; lede: string; compare: string; method: string };
+    stack: { title: string; lede: string; points: string[] };
     setup: {
         title: string;
         lede: string;
@@ -38,7 +43,7 @@ export interface HomeCopy {
 const en: HomeCopy = {
     band: {
         cta: "See the benchmarks",
-        title: "That's the whole method. Now pick the frameworks you're deciding between.",
+        title: "That's the whole method. Now pick your stack before your assistant picks one for you.",
     },
     client: {
         lede: "Servers aren't the only cost. Each app also ships a /client page, built the way that framework is normally used, and Chromium times four actions on it.",
@@ -63,9 +68,9 @@ const en: HomeCopy = {
     },
     hero: {
         compare: "See the benchmarks",
-        lede: "saitobench runs each web framework alone in a container capped at 2 CPUs and 2 GB of RAM, sends it the same load with oha, and prints what happens. This page explains how, so you know what every number on the benchmarks page means.",
+        lede: "Vibe coding gets an app running in an afternoon, but the stack under it decides how many visitors one small server can hold and what hosting costs once they show up. saitobench runs each web framework alone on 2 CPUs and 2 GB of RAM, sends them all the same load and prints what happens, so you can pick a stack before the first prompt.",
         method: "How it is measured",
-        title: "Every web framework, the same load, the same small box.",
+        title: "The best tech stack for vibe coding, measured.",
     },
     limits: {
         items: [
@@ -73,8 +78,14 @@ const en: HomeCopy = {
             "Every run happens on one machine. Absolute numbers change with the hardware, so read them against each other, not against your own server.",
             "Each app is written the way its framework's docs suggest, not tuned to the limit. A pull request can always make one faster, as long as it stays idiomatic.",
             "Three synthetic routes are not your app. Use these numbers to shortlist, then test your own workload.",
+            "It doesn't measure how well a coding assistant writes each framework, or how easy each one is to deploy where you host. Those count too.",
         ],
         title: "What it can't tell you",
+    },
+    meta: {
+        description:
+            "Laravel, Next.js, SvelteKit, TanStack Start and more under the same load on a 2 CPU, 2 GB box. Pick the tech stack for your vibe-coded app on numbers.",
+        title: "Best tech stack for vibe coding · saitobench",
     },
     metrics: {
         cpu: [
@@ -134,12 +145,21 @@ const en: HomeCopy = {
         ],
         title: "The test box",
     },
+    stack: {
+        lede: "When an assistant writes the code, the stack is usually its choice, not yours. Most vibe coders never look at it again, and it's the one thing that is hard to change once the app works.",
+        points: [
+            "Ask for a web app without naming a framework and you get whatever the assistant reaches for by default. It rarely tells you what that costs to run.",
+            "The framework decides how many requests one small server answers before visitors start waiting. A heavier one means a bigger server, and a bigger bill, for the same traffic.",
+            "Switching later means rewriting the app. Naming the framework in your first prompt costs one sentence.",
+        ],
+        title: "Why the stack matters when you vibe code",
+    },
 };
 
 const id: HomeCopy = {
     band: {
         cta: "Lihat benchmarknya",
-        title: "Itu seluruh metodenya. Sekarang pilih framework yang lagi kamu timbang.",
+        title: "Itu seluruh metodenya. Sekarang pilih tech stack kamu sebelum asisten coding yang milihin.",
     },
     client: {
         lede: "Biaya bukan cuma di server. Tiap app juga punya halaman /client, dibangun dengan cara framework itu biasa dipakai, lalu Chromium mengukur empat aksi di sana.",
@@ -164,9 +184,9 @@ const id: HomeCopy = {
     },
     hero: {
         compare: "Lihat benchmarknya",
-        lede: "saitobench menjalankan tiap framework web sendirian di container dengan batas 2 CPU dan 2 GB RAM, memberinya beban yang sama lewat oha, lalu mencetak hasilnya. Halaman ini menjelaskan caranya, jadi kamu tahu arti tiap angka di halaman benchmark.",
+        lede: "Vibe coding bisa bikin app jalan dalam satu sore, tapi tech stack di bawahnya yang menentukan berapa pengunjung yang sanggup ditampung satu server kecil dan berapa biaya hosting begitu mereka datang. saitobench menjalankan tiap framework web sendirian di 2 CPU dan 2 GB RAM, memberi semuanya beban yang sama, lalu mencetak hasilnya, supaya kamu bisa milih stack sebelum prompt pertama.",
         method: "Cara mengukurnya",
-        title: "Semua framework web, beban yang sama, mesin yang sama kecilnya.",
+        title: "Tech stack terbaik buat vibe coding, diukur.",
     },
     limits: {
         items: [
@@ -174,8 +194,14 @@ const id: HomeCopy = {
             "Semua tes jalan di satu mesin. Angka mutlaknya berubah mengikuti hardware, jadi bandingkan antar framework, bukan dengan server kamu sendiri.",
             "Tiap app ditulis seperti yang disarankan dokumentasi framework-nya, bukan dioprek sampai mentok. Pull request selalu boleh bikin lebih cepat, asal tetap idiomatis.",
             "Tiga rute sintetis bukan app kamu. Pakai angka ini untuk menyaring pilihan, lalu uji dengan beban kerjamu sendiri.",
+            "Benchmark ini tidak mengukur seberapa bagus asisten coding menulis tiap framework, atau seberapa gampang tiap framework di-deploy di hosting kamu. Dua hal itu juga penting.",
         ],
         title: "Yang tidak bisa dijawab",
+    },
+    meta: {
+        description:
+            "Laravel, Next.js, SvelteKit, TanStack Start, dan lainnya diuji di mesin 2 CPU, 2 GB yang sama. Pilih tech stack buat app vibe coding kamu dari angkanya.",
+        title: "Tech stack terbaik buat vibe coding · saitobench",
     },
     metrics: {
         cpu: [
@@ -234,6 +260,15 @@ const id: HomeCopy = {
             "Tulis angkanya ke file markdown di repo. Situs ini dibangun dari file-file itu.",
         ],
         title: "Mesin ujinya",
+    },
+    stack: {
+        lede: "Kalau asisten yang nulis kodenya, tech stack-nya biasanya pilihan dia, bukan kamu. Kebanyakan vibe coder nggak pernah ngecek lagi, padahal itu satu-satunya hal yang susah diganti begitu app-nya jalan.",
+        points: [
+            "Minta dibikinin web app tanpa nyebut framework, kamu dapat apa pun yang biasa dipakai asistennya. Dia jarang bilang berapa biaya ngejalaninnya.",
+            "Framework yang menentukan berapa request yang bisa dijawab satu server kecil sebelum pengunjung mulai nunggu. Framework yang lebih berat butuh server lebih besar, dan tagihan lebih besar, untuk trafik yang sama.",
+            "Ganti belakangan artinya nulis ulang app-nya. Nyebut framework di prompt pertama cuma butuh satu kalimat.",
+        ],
+        title: "Kenapa tech stack penting waktu vibe coding",
     },
 };
 

@@ -1,7 +1,7 @@
 // One paragraph per framework for its head-to-head pages: what it is and how the saitobench app runs it.
 // Facts only, taken from each app's Dockerfile and README in frameworks/<id>/. EN and ID ("kamu").
 
-import type { Lang } from "#lib/site.js";
+import type { Lang } from "#lib/site";
 
 const ABOUT: Record<string, Record<Lang, string>> = {
     "laravel-go": {

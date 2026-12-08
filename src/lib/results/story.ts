@@ -1,15 +1,10 @@
 // Turns a head-to-head into the words on its page. The sentences live in messages/{locale}.json (Paraglide);
 // this file only picks which sentence fits the numbers and fills it in.
 
-import { plainName } from "#lib/bench/contract.js";
+import { plainName } from "#lib/bench/contract";
 import { m } from "#lib/paraglide/messages.js";
-import type {
-    Duel,
-    HeadToHead,
-    Margin,
-    Side,
-} from "#lib/results/headtohead.js";
-import type { Lang } from "#lib/site.js";
+import type { Duel, HeadToHead, Margin, Side } from "#lib/results/headtohead";
+import type { Lang } from "#lib/site";
 
 export interface RouteStory {
     route: string;
@@ -247,6 +242,7 @@ export function storyOf(h: HeadToHead, lang: Lang): Story {
     const pick: string[] = [];
     if (!winner) {
         pick.push(m.h2h_pick_tie({}, o));
+        pick.push(m.h2h_pick_prompt_tie({}, o));
     } else {
         pick.push(m.h2h_pick_lead({ winner: names[winner] }, o));
         const loserWins = wins[other(winner)]
@@ -265,6 +261,7 @@ export function storyOf(h: HeadToHead, lang: Lang): Story {
                   )
                 : m.h2h_pick_sweep({ winner: names[winner] }, o),
         );
+        pick.push(m.h2h_pick_prompt({ winner: names[winner] }, o));
     }
     pick.push(m.h2h_caveat({}, o));
 

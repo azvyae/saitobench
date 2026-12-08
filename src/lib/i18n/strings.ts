@@ -3,9 +3,9 @@
 // longer copy lives in home.ts. Framework names, routes and units stay as they are.
 
 import { m } from "#lib/paraglide/messages.js";
-import type { Lang } from "#lib/site.js";
+import type { Lang } from "#lib/site";
 
-export type { Lang } from "#lib/site.js";
+export type { Lang } from "#lib/site";
 
 type Dotted<S extends string> = S extends `${infer A}_${infer B}`
     ? `${A}.${Dotted<B>}`

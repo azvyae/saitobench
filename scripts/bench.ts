@@ -21,12 +21,12 @@ import {
     LIMITS,
     ROUTES,
     type Route,
-} from "#lib/bench/contract.js";
+} from "#lib/bench/contract";
 import {
     type ClientRow,
     type ServerRow,
     toMarkdown,
-} from "#lib/results/markdown.js";
+} from "#lib/results/markdown";
 
 const ROOT = join(import.meta.dir, "..");
 const NETWORK = "saitobench";

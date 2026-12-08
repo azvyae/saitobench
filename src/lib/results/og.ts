@@ -2,18 +2,19 @@
 // `bun run og` into static/saitobench/og/<lang>/<key>.png. The text on each card comes from here, so
 // the card and the page always say the same thing.
 
-import { FRAMEWORKS } from "#lib/bench/contract.js";
-import { HOME } from "#lib/i18n/home.js";
+import { FRAMEWORKS } from "#lib/bench/contract";
+import { HOME } from "#lib/i18n/home";
+import { PRIVACY } from "#lib/i18n/privacy";
 import { m } from "#lib/paraglide/messages.js";
-import { headToHead, pairSlug, pairsOf } from "#lib/results/headtohead.js";
-import type { Result } from "#lib/results/markdown.js";
-import { storyOf } from "#lib/results/story.js";
-import { BASE, type Lang, ORIGIN } from "#lib/site.js";
+import { headToHead, pairSlug, pairsOf } from "#lib/results/headtohead";
+import type { Result } from "#lib/results/markdown";
+import { storyOf } from "#lib/results/story";
+import { BASE, type Lang, ORIGIN } from "#lib/site";
 
 export const OG_SIZE = { height: 630, width: 1200 } as const;
 
 export interface OgCard {
-    /** File name without extension: "home", "benchmarks" or a pair slug. */
+    /** File name without extension: "home", "benchmarks", "privacy" or a pair slug. */
     key: string;
     kicker: string;
     title: string;
@@ -49,6 +50,13 @@ export function ogCards(results: Result[], lang: Lang): OgCard[] {
             kicker: "saitobench",
             line: list,
             title: benchmarks,
+        },
+        {
+            alt: `saitobench: ${PRIVACY[lang].title}`,
+            key: "privacy",
+            kicker: "saitobench",
+            line: PRIVACY[lang].cardLine,
+            title: PRIVACY[lang].title,
         },
     ];
     for (const [a, b] of pairsOf(measured)) {

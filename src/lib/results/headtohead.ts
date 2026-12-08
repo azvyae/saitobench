@@ -6,8 +6,8 @@ import {
     FRAMEWORKS,
     type Framework,
     ROUTES,
-} from "#lib/bench/contract.js";
-import type { Result, ServerRow } from "#lib/results/markdown.js";
+} from "#lib/bench/contract";
+import type { Result, ServerRow } from "#lib/results/markdown";
 
 /**
  * How far apart two numbers are, from the better one's side (ratio ≥ 1):

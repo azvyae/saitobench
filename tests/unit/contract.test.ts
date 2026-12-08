@@ -10,8 +10,8 @@ import {
     ROUTES,
     SERIES_COUNT,
     seedUser,
-} from "#lib/bench/contract.js";
-import { niceMax, ticks } from "#lib/components/scale.js";
+} from "#lib/bench/contract";
+import { niceMax, ticks } from "#lib/components/scale";
 import { parseMem } from "../../scripts/bench.ts";
 
 const ssrRow = (n: number) => {
