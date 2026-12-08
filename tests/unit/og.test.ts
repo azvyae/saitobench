@@ -58,5 +58,5 @@ describe("social preview cards", () => {
 
 test("the language cookie is the one every azvya.dev product shares", () => {
     expect(PARAGLIDE.cookieName).toBe(LOCALE_COOKIE);
-    expect(PARAGLIDE.strategy).toEqual(["url", "cookie", "baseLocale"]);
+    expect(PARAGLIDE.strategy).toEqual(["url", "baseLocale"]);
 });

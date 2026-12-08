@@ -17,7 +17,7 @@ import LatencyChart from "#lib/components/LatencyChart.svelte";
 import { type StringKey, t } from "#lib/i18n/strings.js";
 import { leaders } from "#lib/motion/print.js";
 import type { Result } from "#lib/results/markdown.js";
-import { pairSlug } from "#lib/results/headtohead.js";
+import { pairPath } from "#lib/results/headtohead.js";
 import { m } from "#lib/paraglide/messages.js";
 import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site.js";
 
@@ -88,9 +88,7 @@ const hasResults = $derived(results.length > 0);
 const duo = $derived.by(() => {
     if (picked.length !== 2) return null;
     const [a, b] = FRAMEWORKS.filter((f) => picked.includes(f.id));
-    return a && b
-        ? { a, b, href: hrefOf(`${BENCHMARKS_PATH}${pairSlug(a, b)}/`, lang) }
-        : null;
+    return a && b ? { a, b, href: hrefOf(pairPath(a, b), lang) } : null;
 });
 </script>
 
@@ -219,8 +217,10 @@ const duo = $derived.by(() => {
                     </div>
                 {:else}
                     <BarChart
+                        better="higher"
                         format={whole}
                         id="chart-rps"
+                        {lang}
                         rows={byRps.map((x) => ({
                             fw: x.fw,
                             value: x.row.rps,
@@ -266,6 +266,7 @@ const duo = $derived.by(() => {
                 <LatencyChart
                     format={ms}
                     id="chart-latency"
+                    {lang}
                     rows={[...rows]
                         .sort((a, b) => a.row.p99 - b.row.p99)
                         .map((x) => ({ fw: x.fw, ...x.row }))}
@@ -291,9 +292,13 @@ const duo = $derived.by(() => {
             <div class="chart-pair">
                 <div class="sb-plate chart-plate">
                     <BarChart
+                        better="lower"
                         format={whole}
                         id="chart-cpu"
-                        rows={rows.map((x) => ({ fw: x.fw, value: x.row.cpu }))}
+                        {lang}
+                        rows={rows
+                            .map((x) => ({ fw: x.fw, value: x.row.cpu }))
+                            .sort((a, b) => a.value - b.value)}
                         srUnit="percent CPU"
                         title={s("chart.cpu")}
                         unit={s("chart.cpu.unit")}
@@ -301,9 +306,13 @@ const duo = $derived.by(() => {
                 </div>
                 <div class="sb-plate chart-plate">
                     <BarChart
+                        better="lower"
                         format={whole}
                         id="chart-mem"
-                        rows={rows.map((x) => ({ fw: x.fw, value: x.row.mem }))}
+                        {lang}
+                        rows={rows
+                            .map((x) => ({ fw: x.fw, value: x.row.mem }))
+                            .sort((a, b) => a.value - b.value)}
                         srUnit="MB"
                         title={s("chart.mem")}
                         unit={s("chart.mem.unit")}
@@ -314,8 +323,10 @@ const duo = $derived.by(() => {
             {#if client.length}
                 <div class="sb-plate chart-plate">
                     <BarChart
+                        better="lower"
                         format={ms}
                         id="chart-client"
+                        {lang}
                         rows={[...client].sort((a, b) => a.value - b.value)}
                         srUnit="ms"
                         title={s("chart.client")}

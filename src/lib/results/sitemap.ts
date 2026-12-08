@@ -2,7 +2,7 @@
 // scripts/sitemap.ts writes it to build/saitobench/sitemap.xml after the build.
 
 import { FRAMEWORKS, type Framework } from "#lib/bench/contract.js";
-import { pairSlug, pairsOf } from "#lib/results/headtohead.js";
+import { pairPath, pairsOf } from "#lib/results/headtohead.js";
 
 export const SITE_ORIGIN = "https://azvya.dev";
 export const SITEMAP_LOCALES = ["en", "id"] as const;
@@ -12,7 +12,7 @@ export function sitemapPaths(measured: readonly Framework[]): string[] {
     return [
         "/",
         "/benchmarks/",
-        ...pairsOf(measured).map(([a, b]) => `/benchmarks/${pairSlug(a, b)}/`),
+        ...pairsOf(measured).map(([a, b]) => pairPath(a, b)),
     ];
 }
 
