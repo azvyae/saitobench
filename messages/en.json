@@ -104,6 +104,7 @@
     "h2h_version": "Version",
     "hero_route": "Route",
     "nav_compare": "Benchmarks",
+    "og_line": "{n} frameworks, each alone on 2 CPUs and 2 GB of RAM",
     "results_lede": "Every chart follows the route picked at the top. The table under them holds the same numbers.",
     "results_title": "All the numbers",
     "table_caption": "at c=",

@@ -32,6 +32,13 @@ export interface Story {
 type Params = Record<string, string>;
 type Msg = (params: Params, options: { locale: Lang }) => string;
 
+/**
+ * A message picked from a table at runtime. The variants of one sentence take different placeholders and the
+ * caller passes every placeholder any variant needs, so table entries are typed as taking any of them.
+ */
+const loose = <P>(message: (params: P, options: { locale: Lang }) => string) =>
+    message as unknown as Msg;
+
 /** Number formatting for the page's language. */
 export function formatters(lang: Lang) {
     const tag = lang === "id" ? "id-ID" : "en-US";
@@ -56,45 +63,45 @@ export function formatters(lang: Lang) {
 }
 
 const ROUTE_HEADING: Record<string, Msg> = {
-    process: m.h2h_route_process,
-    serialize: m.h2h_route_serialize,
-    ssr: m.h2h_route_ssr,
+    process: loose(m.h2h_route_process),
+    serialize: loose(m.h2h_route_serialize),
+    ssr: loose(m.h2h_route_ssr),
 };
 
 const LEDE: Record<Margin, Msg> = {
-    clear: m.h2h_lede_clear,
-    edge: m.h2h_lede_edge,
-    rout: m.h2h_lede_rout,
-    tie: m.h2h_lede_tie,
-    wide: m.h2h_lede_wide,
+    clear: loose(m.h2h_lede_clear),
+    edge: loose(m.h2h_lede_edge),
+    rout: loose(m.h2h_lede_rout),
+    tie: loose(m.h2h_lede_tie),
+    wide: loose(m.h2h_lede_wide),
 };
 
 const BADGE: Record<Margin, Msg> = {
-    clear: m.h2h_badge_clear,
-    edge: m.h2h_badge_edge,
-    rout: m.h2h_badge_rout,
-    tie: m.h2h_badge_tie,
-    wide: m.h2h_badge_wide,
+    clear: loose(m.h2h_badge_clear),
+    edge: loose(m.h2h_badge_edge),
+    rout: loose(m.h2h_badge_rout),
+    tie: loose(m.h2h_badge_tie),
+    wide: loose(m.h2h_badge_wide),
 };
 
 const RPS: Record<Margin, Msg> = {
-    clear: m.h2h_rps_clear,
-    edge: m.h2h_rps_edge,
-    rout: m.h2h_rps_rout,
-    tie: m.h2h_rps_tie,
-    wide: m.h2h_rps_wide,
+    clear: loose(m.h2h_rps_clear),
+    edge: loose(m.h2h_rps_edge),
+    rout: loose(m.h2h_rps_rout),
+    tie: loose(m.h2h_rps_tie),
+    wide: loose(m.h2h_rps_wide),
 };
 
 const MEASURE: Record<string, Msg> = {
-    client: m.h2h_m_client,
-    js: m.h2h_m_js,
-    mem: m.h2h_m_mem,
-    "p99:process": m.h2h_m_p99_process,
-    "p99:serialize": m.h2h_m_p99_serialize,
-    "p99:ssr": m.h2h_m_p99_ssr,
-    "rps:process": m.h2h_m_rps_process,
-    "rps:serialize": m.h2h_m_rps_serialize,
-    "rps:ssr": m.h2h_m_rps_ssr,
+    client: loose(m.h2h_m_client),
+    js: loose(m.h2h_m_js),
+    mem: loose(m.h2h_m_mem),
+    "p99:process": loose(m.h2h_m_p99_process),
+    "p99:serialize": loose(m.h2h_m_p99_serialize),
+    "p99:ssr": loose(m.h2h_m_p99_ssr),
+    "rps:process": loose(m.h2h_m_rps_process),
+    "rps:serialize": loose(m.h2h_m_rps_serialize),
+    "rps:ssr": loose(m.h2h_m_rps_ssr),
 };
 
 const other = (s: Side): Side => (s === "a" ? "b" : "a");
@@ -143,7 +150,7 @@ export function storyOf(h: HeadToHead, lang: Lang): Story {
             ),
         );
 
-        let latency = m.h2h_latency(
+        let latency: string = m.h2h_latency(
             {
                 ...pair,
                 p50A: f.ms(r.p50.a),

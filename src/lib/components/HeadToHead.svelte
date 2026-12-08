@@ -1,13 +1,16 @@
 <script lang="ts">
+import { rememberLocale } from "azvya-network/locale";
 import { type Framework, plainName, ROUTES } from "#lib/bench/contract.js";
 import AdSlot from "#lib/components/AdSlot.svelte";
 import BarChart from "#lib/components/BarChart.svelte";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
+import Seo from "#lib/components/Seo.svelte";
 import { aboutOf } from "#lib/i18n/frameworks.js";
 import { HOME } from "#lib/i18n/home.js";
 import { m } from "#lib/paraglide/messages.js";
 import { type HeadToHead, pairSlug } from "#lib/results/headtohead.js";
 import type { ResultMeta } from "#lib/results/markdown.js";
+import { ogImageUrl } from "#lib/results/og.js";
 import { formatters, storyOf } from "#lib/results/story.js";
 import {
     BENCHMARKS_PATH,
@@ -66,6 +69,7 @@ const jsonLd = $derived(
                 url: fw.site,
             })),
             dateModified: measuredAt,
+            image: ogImageUrl(lang, h2h.slug),
             description: story.lede,
             headline: story.title,
             inLanguage: lang,
@@ -95,14 +99,16 @@ const jsonLd = $derived(
 );
 </script>
 
+<Seo
+    description={story.description}
+    imageAlt="{m.h2h_title({ a: story.a, b: story.b }, o)}: {story.badge}"
+    {lang}
+    ogKey={h2h.slug}
+    {path}
+    title="{story.title} · saitobench"
+    type="article"
+/>
 <svelte:head>
-    <title>{story.title} · saitobench</title>
-    <meta content={story.description} name="description">
-    <meta content={story.title} property="og:title">
-    <meta content={story.description} property="og:description">
-    <meta content="article" property="og:type">
-    <meta content="{ORIGIN}{path}" property="og:url">
-    <meta content={lang === "id" ? "id_ID" : "en_US"} property="og:locale">
     {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
@@ -329,6 +335,7 @@ const jsonLd = $derived(
             <a
                 data-sveltekit-reload
                 href={switchLocale(path, lang === "en" ? "id" : "en")}
+                onclick={() => rememberLocale(lang === "en" ? "id" : "en")}
                 hreflang={lang === "en" ? "id" : "en"}
                 >{lang === "en"
                     ? "Baca dalam Bahasa Indonesia"

@@ -44,6 +44,7 @@ bun run bench                        # every app found in frameworks/
 ```bash
 bun run dev      # http://localhost:5173/en/saitobench/
 bun run build    # static output in ./build
+bun run og       # redraw the social preview cards after results change
 ```
 
 The site is prerendered from `benchmarks/*.md`. Pages sit under a locale prefix, handled by [Paraglide](https://paraglidejs.com): English at **azvya.dev/en/saitobench/**, Indonesian at **azvya.dev/id/saitobench/** (locally http://localhost:5173/en/saitobench/). The app's own files are under `/saitobench/` (`/saitobench/_app`, fonts, `sitemap.xml`).
@@ -54,7 +55,9 @@ The site is prerendered from `benchmarks/*.md`. Pages sit under a locale prefix,
 | Benchmarks (every framework, every route, the list of head-to-heads) | `/<lang>/saitobench/benchmarks/` |
 | Head to head, one per pair of measured frameworks, with a written verdict | `/<lang>/saitobench/benchmarks/<a>-vs-<b>/` |
 
-Each head-to-head page is generated from the two result files: the verdict (tie, slight edge, clear win, far ahead, another class) comes from `src/lib/results/headtohead.ts` and the sentences from `messages/{en,id}.json` (`h2h_*`), so rerunning a framework rewrites every page it appears on. `bun run build` also writes `build/saitobench/sitemap.xml` with every page in both languages and hreflang alternates; azvya.dev's `robots.txt` points at it. The old addresses (`/saitobench/`, `/saitobench/compare/`, `/saitobench/id/…`) redirect permanently through `static/_redirects`.
+Each head-to-head page is generated from the two result files: the verdict (tie, slight edge, clear win, far ahead, another class) comes from `src/lib/results/headtohead.ts` and the sentences from `messages/{en,id}.json` (`h2h_*`), so rerunning a framework rewrites every page it appears on. `bun run build` also writes `build/saitobench/sitemap.xml` with every page in both languages and hreflang alternates; azvya.dev's `robots.txt` points at it. The old addresses (`/saitobench/`, `/saitobench/compare/`, `/saitobench/id/…`) redirect through `static/_redirects`; azvya.dev answers the bare ones first and picks the language from the visitor's choice.
+
+The language choice is one cookie for every azvya.dev product (`AZVYA_LOCALE`, from `azvya-network/locale`), so picking Indonesian here also means Indonesian on azvya.dev. Every page carries a canonical URL, hreflang alternates, Open Graph and Twitter tags (`src/lib/components/Seo.svelte`) and a 1200×630 preview card in its own language. The cards are PNGs in `static/saitobench/og/<lang>/`, drawn with Playwright by `bun run og`; run it after a bench changes results (a unit test fails when a page has no card).
 
 It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets); the azvya.dev Worker forwards `/en/saitobench*`, `/id/saitobench*` and `/saitobench*` to it through a service binding.
 

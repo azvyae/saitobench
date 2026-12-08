@@ -104,6 +104,7 @@
     "h2h_version": "Versi",
     "hero_route": "Rute",
     "nav_compare": "Benchmark",
+    "og_line": "{n} framework, masing-masing sendirian di 2 CPU dan 2 GB RAM",
     "results_lede": "Semua grafik ikut rute yang kamu pilih di atas. Tabel di bawahnya berisi angka yang sama.",
     "results_title": "Semua angkanya",
     "table_caption": "di c=",

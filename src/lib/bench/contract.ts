@@ -207,10 +207,19 @@ export function canonicalJson(value: unknown): string {
     );
 }
 
-const answers = (expected: unknown) => (json: unknown) =>
-    canonicalJson(json) === canonicalJson(expected)
-        ? null
-        : `expected ${canonicalJson(expected).slice(0, 120)}`;
+/**
+ * A probe check against a reference answer. The answer is computed on the first check, not when this module
+ * loads: the site imports the contract on every page, and the process answer is real CPU work.
+ */
+const answers = (expected: () => unknown) => {
+    let want: string | undefined;
+    return (json: unknown) => {
+        want ??= canonicalJson(expected());
+        return canonicalJson(json) === want
+            ? null
+            : `expected ${want.slice(0, 120)}`;
+    };
+};
 
 export const ROUTES: readonly Route[] = [
     {
@@ -219,7 +228,7 @@ export const ROUTES: readonly Route[] = [
         method: "GET",
         path: `/users?limit=${LIST_LIMIT}`,
         probe: {
-            check: answers(
+            check: answers(() =>
                 Array.from({ length: LIST_LIMIT }, (_, i) => seedUser(i + 1)),
             ),
             path: `/users?limit=${LIST_LIMIT}`,
@@ -233,7 +242,7 @@ export const ROUTES: readonly Route[] = [
         method: "POST",
         path: "/process",
         probe: {
-            check: answers(processAnswer(processUsers())),
+            check: answers(() => processAnswer(processUsers())),
             path: "/process",
             status: 200,
         },

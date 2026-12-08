@@ -1,4 +1,5 @@
 <script lang="ts">
+import { rememberLocale } from "azvya-network/locale";
 import { page } from "$app/state";
 import { type Menu, NetworkHeader } from "azvya-network";
 import { FRAMEWORKS } from "#lib/bench/contract.js";
@@ -69,6 +70,7 @@ const menus: Menu[] = $derived(
         <a
             href={switchLocale(page.url.pathname, "en")}
             data-sveltekit-reload
+            onclick={() => rememberLocale("en")}
             hreflang="en"
             aria-current={lang === "en" ? "page" : undefined}
             >EN</a
@@ -76,6 +78,7 @@ const menus: Menu[] = $derived(
         <a
             href={switchLocale(page.url.pathname, "id")}
             data-sveltekit-reload
+            onclick={() => rememberLocale("id")}
             hreflang="id"
             aria-current={lang === "id" ? "page" : undefined}
             >ID</a

@@ -1,6 +1,6 @@
 {
     "dependencies": {
-        "azvya-network": "github:azvyae/azvya-network#v0.3.0",
+        "azvya-network": "github:azvyae/azvya-network#v0.6.1",
         "gsap": "^3.15.1"
     },
     "devDependencies": {
@@ -36,6 +36,7 @@
         "dev": "vite dev",
         "format": "biome check --write",
         "lint": "biome check",
+        "og": "bun run paraglide && bun scripts/og.ts",
         "paraglide": "bun scripts/paraglide.ts",
         "prepare": "svelte-kit sync || echo \"\"",
         "preview": "vite preview",

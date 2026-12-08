@@ -160,6 +160,9 @@
 .spec {
     display: grid;
     gap: var(--sb-space-5);
+    contain-intrinsic-size: auto 720px;
+    /* Sections below the fold skip style and layout until they come near the screen. */
+    content-visibility: auto;
     scroll-margin-top: var(--sb-space-5);
 }
 
