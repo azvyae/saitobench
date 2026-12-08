@@ -180,6 +180,7 @@ export const FOOTER_COLUMNS: { id: string; title: Text; links: NavLink[] }[] = [
                 href: BENCHMARKS_PATH,
                 text: { en: "Benchmarks", id: "Benchmark" },
             },
+            { href: "/guides/", text: { en: "Guides", id: "Panduan" } },
             {
                 href: "/#metrics",
                 text: { en: "Reading the numbers", id: "Cara membaca angka" },

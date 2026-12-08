@@ -1428,3 +1428,130 @@ main {
 .pairs__badge {
     font-size: var(--sb-text-xs);
 }
+
+/* ---------- Guides and their hub ---------- */
+
+.guide-hero h1 {
+    max-width: 20ch;
+}
+
+/* The verdict plate beside the hero copy: text on paper, never on a tint. */
+.guide-take {
+    display: grid;
+    gap: var(--sb-space-3);
+    align-content: start;
+    padding-right: var(--sb-space-5);
+}
+
+.guide-take p {
+    margin: 0;
+}
+
+.guide-take__line {
+    font-size: var(--sb-text-lg);
+    line-height: 1.45;
+}
+
+.guide-label {
+    font-family: var(--sb-font-data);
+    font-size: var(--sb-text-sm);
+    color: var(--sb-red-press);
+    text-shadow: none;
+}
+
+.guide-verdict p {
+    padding-left: var(--sb-space-3);
+    font-weight: 700;
+    border-left: var(--sb-rule-heavy) solid var(--sb-red-press);
+}
+
+.guide-prompt {
+    display: grid;
+    gap: var(--sb-space-2);
+    margin: 0;
+}
+
+.guide-prompt pre {
+    white-space: pre-wrap;
+}
+
+.guide-faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--sb-space-4);
+    margin: 0;
+}
+
+.guide-faq__item {
+    display: grid;
+    gap: var(--sb-space-2);
+    align-content: start;
+    padding: var(--sb-space-4);
+}
+
+.guide-faq dt {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-lg);
+    line-height: 1.2;
+}
+
+.guide-faq dd {
+    margin: 0;
+    font-size: var(--sb-text-sm);
+    line-height: 1.6;
+}
+
+.guide-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--sb-space-4);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.guide-card {
+    display: grid;
+    gap: var(--sb-space-2);
+    align-content: start;
+    height: 100%;
+    padding: var(--sb-space-4);
+    color: var(--sb-navy);
+    text-decoration: none;
+}
+
+.guide-card__kana {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-xl);
+    line-height: 1;
+    color: var(--sb-red-press);
+}
+
+.guide-card__title {
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-lg);
+    line-height: 1.15;
+}
+
+.guide-card__line {
+    font-size: var(--sb-text-sm);
+    line-height: 1.5;
+}
+
+.guide-card__open {
+    margin-top: var(--sb-space-2);
+    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: underline 2px var(--sb-red);
+    text-underline-offset: 0.25em;
+}
+
+.guide-card:hover {
+    color: var(--sb-paper);
+    background: var(--sb-navy);
+}
+
+.guide-card:hover .guide-card__kana {
+    color: var(--sb-paper);
+}
