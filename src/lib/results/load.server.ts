@@ -1,5 +1,5 @@
-import { FRAMEWORKS } from "#lib/bench/contract.js";
-import { parseResult, type Result } from "#lib/results/markdown.js";
+import { FRAMEWORKS } from "#lib/bench/contract";
+import { parseResult, type Result } from "#lib/results/markdown";
 
 // Read at build time: every page is prerendered, so the markdown never ships to the browser.
 const files = import.meta.glob<string>("/benchmarks/*.md", {

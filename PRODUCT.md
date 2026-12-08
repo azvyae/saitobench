@@ -12,12 +12,13 @@ SvelteKit with `adapter-static` (every page prerendered from `benchmarks/*.md`),
 
 ## Users
 
+- **Vibe coders** who build apps by prompting a coding assistant and usually let it choose the stack. Most never look at that choice, though it decides how much traffic one small server holds and what hosting costs, and it is the hardest thing to change once the app works. saitobench gives them the numbers to name a framework in their first prompt. They search for things like "best tech stack for vibe coding" or "tech stack vibe coding".
 - **Developers choosing a web framework** for a new project, who want to see how Laravel (PHP, plus its Rust and Go ports), TanStack Start, Vite + Svelte, SvelteKit (on Node, on Bun and on Bun with ISR) and Next.js compare under the same load before they commit. Many arrive from a search like "SvelteKit vs Next.js": each pair has its own head-to-head page with the numbers side by side and the verdict written out, in English and Indonesian.
 - **Contributors** who rerun the suite on a newer framework version and open a pull request with the updated markdown result.
 
 ## Product Purpose
 
-saitobench (site bench) is an open source benchmark of web frameworks. Every framework runs in its own Docker image, capped at 2 CPU and 2 GB RAM, and is loaded by `oha` (4 threads, 4 GB) at concurrency 64, 512 and 1024. The suite measures RPS, p50/p90/p99 latency, CPU and memory for: GET user by id, POST user, JSON serialization, JSON deserialization and a heavy compute route. There is no database: each app keeps its data in memory so the framework, not a DB, is what gets measured. A separate browser test measures client-side processing cost to show which UIs are heavy and which are light.
+saitobench (site bench) is an open source benchmark of web frameworks for picking the tech stack an app runs on, written first for vibe coders who let an assistant pick it. Every framework runs in its own Docker image, capped at 2 CPU and 2 GB RAM, and is loaded by `oha` (4 threads, 4 GB) at concurrency 64, 512 and 1024. The suite measures RPS, p50/p90/p99 latency, CPU and memory for: GET user by id, POST user, JSON serialization, JSON deserialization and a heavy compute route. There is no database: each app keeps its data in memory so the framework, not a DB, is what gets measured. A separate browser test measures client-side processing cost to show which UIs are heavy and which are light.
 
 Each run overwrites a markdown file in `benchmarks/`; the site is a static build of those files, with comparison charts. Success is a developer finding the comparison they need in seconds and trusting how it was measured.
 

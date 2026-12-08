@@ -1,7 +1,7 @@
 <script lang="ts">
 import Compare from "#lib/components/Compare.svelte";
 import PairIndex from "#lib/components/PairIndex.svelte";
-import { currentLang } from "#lib/site.js";
+import { currentLang } from "#lib/site";
 
 let { data } = $props();
 const lang = $derived(currentLang());

@@ -2,10 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALE_COOKIE } from "azvya-network/locale";
-import { FRAMEWORKS } from "#lib/bench/contract.js";
-import { parseResult } from "#lib/results/markdown.js";
-import { OG_SIZE, ogCards, ogImageUrl } from "#lib/results/og.js";
-import { sitemapPaths } from "#lib/results/sitemap.js";
+import { FRAMEWORKS } from "#lib/bench/contract";
+import { parseResult } from "#lib/results/markdown";
+import { OG_SIZE, ogCards, ogImageUrl } from "#lib/results/og";
+import { sitemapPaths } from "#lib/results/sitemap";
 import { PARAGLIDE } from "../../paraglide.config.ts";
 
 const root = join(import.meta.dir, "../..");

@@ -49,8 +49,16 @@ export default defineConfig({
             },
             // The whole stylesheet (about 45 KB) goes inline in every page, so the first paint waits on no request.
             inlineStyleThreshold: 64_000,
-            // Crawling starts from both localized home pages; every other page is linked from them.
-            prerender: { entries: ["/en/saitobench/", "/id/saitobench/"] },
+            // Crawling starts from both localized home pages; every other page is linked from them, except the
+            // privacy policy, whose footer link is an absolute azvya.dev URL the crawler doesn't follow.
+            prerender: {
+                entries: [
+                    "/en/saitobench/",
+                    "/id/saitobench/",
+                    "/en/saitobench/privacy/",
+                    "/id/saitobench/privacy/",
+                ],
+            },
         }),
     ],
     server: { fs: { allow: ["benchmarks"] } },

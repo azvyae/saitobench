@@ -1,15 +1,15 @@
 <script lang="ts">
-import { plainName } from "#lib/bench/contract.js";
+import { plainName } from "#lib/bench/contract";
 import { m } from "#lib/paraglide/messages.js";
 import {
     headToHead,
     latestPairs,
     pairPath,
     pairSlug,
-} from "#lib/results/headtohead.js";
-import type { Result } from "#lib/results/markdown.js";
-import { storyOf } from "#lib/results/story.js";
-import { hrefOf, type Lang } from "#lib/site.js";
+} from "#lib/results/headtohead";
+import type { Result } from "#lib/results/markdown";
+import { storyOf } from "#lib/results/story";
+import { hrefOf, type Lang } from "#lib/site";
 
 let { lang, results }: { lang: Lang; results: Result[] } = $props();
 

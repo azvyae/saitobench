@@ -1,17 +1,22 @@
 // The sitemap of every saitobench page in both languages, with hreflang alternates. Pure, so tests can read it;
 // scripts/sitemap.ts writes it to build/saitobench/sitemap.xml after the build.
 
-import { FRAMEWORKS, type Framework } from "#lib/bench/contract.js";
-import { pairPath, pairsOf } from "#lib/results/headtohead.js";
+import { FRAMEWORKS, type Framework } from "#lib/bench/contract";
+import { PRIVACY_EFFECTIVE } from "#lib/i18n/privacy";
+import { pairPath, pairsOf } from "#lib/results/headtohead";
 
 export const SITE_ORIGIN = "https://azvya.dev";
 export const SITEMAP_LOCALES = ["en", "id"] as const;
 
-/** Paths inside saitobench (no locale): home, benchmarks, then one head-to-head per pair of measured frameworks. */
+/**
+ * Paths inside saitobench (no locale): home, benchmarks, the privacy policy, then one head-to-head per pair of
+ * measured frameworks.
+ */
 export function sitemapPaths(measured: readonly Framework[]): string[] {
     return [
         "/",
         "/benchmarks/",
+        "/privacy/",
         ...pairsOf(measured).map(([a, b]) => pairPath(a, b)),
     ];
 }
@@ -21,12 +26,29 @@ export const localizedUrl = (path: string, locale: string) =>
 
 const esc = (s: string) => s.replaceAll("&", "&amp;");
 
-export function sitemapXml(
-    measuredIds: readonly string[],
-    lastmod: string,
-): string {
-    const measured = FRAMEWORKS.filter((f) => measuredIds.includes(f.id));
-    const urls = sitemapPaths(measured).flatMap((path) =>
+/**
+ * The sitemap XML. `runs` maps each measured framework id to the day its result was run (YYYY-MM-DD): a pair's
+ * page changes when either side is rerun, home and benchmarks when any is, so each page's lastmod is the latest
+ * run it shows. The privacy policy changes on its own date.
+ */
+export function sitemapXml(runs: Readonly<Record<string, string>>): string {
+    const measured = FRAMEWORKS.filter((f) => f.id in runs);
+    const latest = (ids: string[]) =>
+        ids
+            .map((id) => runs[id] ?? "")
+            .sort()
+            .at(-1) ?? "";
+    const all = latest(measured.map((f) => f.id));
+    const pages = [
+        { lastmod: all, path: "/" },
+        { lastmod: all, path: "/benchmarks/" },
+        { lastmod: PRIVACY_EFFECTIVE, path: "/privacy/" },
+        ...pairsOf(measured).map(([a, b]) => ({
+            lastmod: latest([a.id, b.id]),
+            path: pairPath(a, b),
+        })),
+    ];
+    const urls = pages.flatMap(({ lastmod, path }) =>
         SITEMAP_LOCALES.map((locale) => {
             const alternates = [
                 ...SITEMAP_LOCALES.map(

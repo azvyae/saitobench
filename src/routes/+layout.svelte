@@ -3,11 +3,11 @@ import "#lib/styles/tokens.css";
 import "#lib/styles/saitobench.css";
 import "azvya-network/layout.css";
 import "#lib/styles/site.css";
-import { ADSENSE_CLIENT, hasAnyAdSlot } from "#lib/ads.js";
+import { ADSENSE_CLIENT, hasAnyAdSlot } from "#lib/ads";
 import Icons from "#lib/components/Icons.svelte";
 import SiteFooter from "#lib/components/SiteFooter.svelte";
 import SiteNav from "#lib/components/SiteNav.svelte";
-import { currentLang } from "#lib/site.js";
+import { currentLang } from "#lib/site";
 
 let { children } = $props();
 

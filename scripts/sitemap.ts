@@ -1,8 +1,8 @@
 // Writes build/saitobench/sitemap.xml after `vite build`: every page in both languages, from the committed
 // results. azvya.dev's robots.txt points crawlers at it.
 import { join } from "node:path";
-import { parseResult } from "#lib/results/markdown.js";
-import { sitemapXml } from "#lib/results/sitemap.js";
+import { parseResult } from "#lib/results/markdown";
+import { sitemapXml } from "#lib/results/sitemap";
 
 const root = join(import.meta.dir, "..");
 const results = await Promise.all(
@@ -14,14 +14,10 @@ const results = await Promise.all(
             ),
     ),
 );
-const lastmod =
-    results
-        .map((r) => r.meta.date.slice(0, 10))
-        .sort()
-        .at(-1) ?? new Date().toISOString().slice(0, 10);
 const xml = sitemapXml(
-    results.map((r) => r.meta.framework),
-    lastmod,
+    Object.fromEntries(
+        results.map((r) => [r.meta.framework, r.meta.date.slice(0, 10)]),
+    ),
 );
 await Bun.write(join(root, "build/saitobench/sitemap.xml"), xml);
 console.log(`sitemap: ${xml.match(/<url>/g)?.length ?? 0} urls`);

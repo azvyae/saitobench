@@ -1,8 +1,8 @@
 <script lang="ts">
 import { type Menu, NetworkHeader } from "azvya-network";
-import { FRAMEWORKS, plainName } from "#lib/bench/contract.js";
-import { pairPath } from "#lib/results/headtohead.js";
-import { t } from "#lib/i18n/strings.js";
+import { FRAMEWORKS, plainName } from "#lib/bench/contract";
+import { pairPath } from "#lib/results/headtohead";
+import { t } from "#lib/i18n/strings";
 import {
     BENCHMARKS_PATH,
     hrefOf,
@@ -10,7 +10,7 @@ import {
     NAV_MENUS,
     type NavMenu,
     popularPairs,
-} from "#lib/site.js";
+} from "#lib/site";
 
 let { lang }: { lang: Lang } = $props();
 

@@ -8,18 +8,18 @@ import {
     FRAMEWORKS,
     frameworkOf,
     ROUTES,
-} from "#lib/bench/contract.js";
+} from "#lib/bench/contract";
 import AdSlot from "#lib/components/AdSlot.svelte";
 import Seo from "#lib/components/Seo.svelte";
 import BarChart from "#lib/components/BarChart.svelte";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
 import LatencyChart from "#lib/components/LatencyChart.svelte";
-import { type StringKey, t } from "#lib/i18n/strings.js";
-import { leaders } from "#lib/motion/print.js";
-import type { Result } from "#lib/results/markdown.js";
-import { pairPath } from "#lib/results/headtohead.js";
+import { type StringKey, t } from "#lib/i18n/strings";
+import { leaders } from "#lib/motion/print";
+import type { Result } from "#lib/results/markdown";
+import { pairPath } from "#lib/results/headtohead";
 import { m } from "#lib/paraglide/messages.js";
-import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site.js";
+import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site";
 
 let { lang, results }: { lang: Lang; results: Result[] } = $props();
 
@@ -93,12 +93,12 @@ const duo = $derived.by(() => {
 </script>
 
 <Seo
-    description={s("compare.lede")}
+    description={s("compare.meta")}
     imageAlt="saitobench: {s("compare.title")}"
     {lang}
     ogKey="benchmarks"
     path={hrefOf(BENCHMARKS_PATH, lang)}
-    title="{s("compare.title")} · saitobench"
+    title={s("compare.seo.title")}
 />
 
 <section class="hero compare-hero sb-gridpaper" aria-labelledby="compare-title">

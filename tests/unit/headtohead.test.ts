@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
-import { FRAMEWORKS, frameworkOf, plainName } from "#lib/bench/contract.js";
+import { FRAMEWORKS, frameworkOf, plainName } from "#lib/bench/contract";
+import { PRIVACY_EFFECTIVE } from "#lib/i18n/privacy";
 import {
     duel,
     headToHead,
@@ -10,11 +11,11 @@ import {
     pairPath,
     pairSlug,
     pairsOf,
-} from "#lib/results/headtohead.js";
-import { parseResult, type Result } from "#lib/results/markdown.js";
-import { sitemapPaths, sitemapXml } from "#lib/results/sitemap.js";
-import { storyOf } from "#lib/results/story.js";
-import { POPULAR_PAIRS, popularPairs } from "#lib/site.js";
+} from "#lib/results/headtohead";
+import { parseResult, type Result } from "#lib/results/markdown";
+import { sitemapPaths, sitemapXml } from "#lib/results/sitemap";
+import { storyOf } from "#lib/results/story";
+import { POPULAR_PAIRS, popularPairs } from "#lib/site";
 
 const fw = (id: string) => {
     const f = frameworkOf(id);
@@ -190,6 +191,18 @@ describe("verdict", () => {
         const s = storyOf(h, "en");
         expect(s.lede).toContain("level");
         expect(s.pick[0]).toContain("draw");
+        expect(s.pick[1]).toContain("first prompt");
+    });
+
+    test("the verdict tells a vibe coder which framework to name in the first prompt", () => {
+        const h = headToHead(a, b, result(a.id, 3000), result(b.id, 1000));
+        const winner = storyOf(h, "en").pick.find((p) =>
+            p.includes("first prompt"),
+        );
+        expect(winner).toContain(plainName(a));
+        expect(
+            storyOf(h, "id").pick.some((p) => p.includes("prompt pertama")),
+        ).toBe(true);
     });
 
     test("dropped requests are reported for the side that dropped them", () => {
@@ -229,12 +242,29 @@ describe("committed results", () => {
         }
     });
 
-    test("the sitemap lists home, benchmarks and every pair in both languages with alternates", () => {
+    test("the sitemap lists home, benchmarks, the privacy policy and every pair in both languages with alternates", () => {
         const ids = results.map((r) => r.meta.framework);
         const measured = FRAMEWORKS.filter((f) => ids.includes(f.id));
         const paths = sitemapPaths(measured);
-        const xml = sitemapXml(ids, "2026-12-07");
+        const runs = Object.fromEntries(ids.map((id) => [id, "2026-12-01"]));
+        const [x, y] = measured;
+        if (!x || !y) throw new Error("need two results");
+        runs[x.id] = "2026-12-07";
+        const xml = sitemapXml(runs);
         expect(xml.match(/<url>/g)?.length).toBe(paths.length * 2);
+        // Each page's lastmod is the latest run it shows.
+        const lastmodOf = (path: string) =>
+            xml.match(
+                new RegExp(
+                    `<loc>https://azvya.dev/en/saitobench${path}</loc>\\s*<lastmod>([\\d-]+)</lastmod>`,
+                ),
+            )?.[1];
+        expect(lastmodOf("/")).toBe("2026-12-07");
+        expect(lastmodOf("/privacy/")).toBe(PRIVACY_EFFECTIVE);
+        expect(lastmodOf(pairPath(x, y))).toBe("2026-12-07");
+        const rest = measured.filter((f) => f.id !== x.id);
+        if (rest[0] && rest[1])
+            expect(lastmodOf(pairPath(rest[0], rest[1]))).toBe("2026-12-01");
         expect(xml).toContain(
             "<loc>https://azvya.dev/id/saitobench/benchmarks/</loc>",
         );

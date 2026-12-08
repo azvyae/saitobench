@@ -5,8 +5,8 @@ import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { locales } from "#lib/paraglide/runtime.js";
-import { parseResult } from "#lib/results/markdown.js";
-import { OG_SIZE, type OgCard, ogCards } from "#lib/results/og.js";
+import { parseResult } from "#lib/results/markdown";
+import { OG_SIZE, type OgCard, ogCards } from "#lib/results/og";
 
 const root = join(import.meta.dir, "..");
 const fonts = join(root, "static/saitobench/fonts");

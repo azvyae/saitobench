@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { join } from "node:path";
-import { FRAMEWORKS, ROUTES } from "#lib/bench/contract.js";
-import { parseResult } from "#lib/results/markdown.js";
+import { FRAMEWORKS, ROUTES } from "#lib/bench/contract";
+import { parseResult } from "#lib/results/markdown";
 
 // Guards pull requests: every committed result must parse and match its file name.
 const dir = join(import.meta.dir, "../../benchmarks");

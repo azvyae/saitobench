@@ -1,8 +1,8 @@
 <script lang="ts">
 // Everything a page puts in <head> for search engines and link previews: title, description, canonical,
 // language alternates, Open Graph and Twitter cards. The card image is drawn by `bun run og`.
-import { ogImageUrl } from "#lib/results/og.js";
-import { type Lang, ORIGIN, switchLocale } from "#lib/site.js";
+import { ogImageUrl } from "#lib/results/og";
+import { type Lang, ORIGIN, switchLocale } from "#lib/site";
 
 let {
     description,

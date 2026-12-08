@@ -1,10 +1,10 @@
 <script lang="ts">
-import type { Framework } from "#lib/bench/contract.js";
-import { niceMax, ticks } from "#lib/components/scale.js";
+import type { Framework } from "#lib/bench/contract";
+import { niceMax, ticks } from "#lib/components/scale";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
 import { m } from "#lib/paraglide/messages.js";
-import type { Lang } from "#lib/site.js";
-import { barWidths, flipBars, printOnView } from "#lib/motion/print.js";
+import type { Lang } from "#lib/site";
+import { barWidths, flipBars, printOnView } from "#lib/motion/print";
 
 interface Row {
     fw: Framework;
