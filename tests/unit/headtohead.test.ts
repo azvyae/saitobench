@@ -4,14 +4,17 @@ import { FRAMEWORKS, frameworkOf, plainName } from "#lib/bench/contract.js";
 import {
     duel,
     headToHead,
+    latestPairs,
     marginOf,
     pairOf,
+    pairPath,
     pairSlug,
     pairsOf,
 } from "#lib/results/headtohead.js";
 import { parseResult, type Result } from "#lib/results/markdown.js";
 import { sitemapPaths, sitemapXml } from "#lib/results/sitemap.js";
 import { storyOf } from "#lib/results/story.js";
+import { POPULAR_PAIRS, popularPairs } from "#lib/site.js";
 
 const fw = (id: string) => {
     const f = frameworkOf(id);
@@ -96,6 +99,48 @@ describe("pairs", () => {
             "laravel-go-vs-nextjs",
             "sveltekit-node-vs-nextjs",
         ]);
+    });
+});
+
+describe("where head-to-heads live and which ones are listed", () => {
+    test("a head-to-head sits right under saitobench, not under /benchmarks", () => {
+        expect(pairPath(fw("sveltekit-node"), fw("nextjs"))).toBe(
+            "/sveltekit-node-vs-nextjs/",
+        );
+    });
+
+    test("the newest six pairs come first, a pair being as new as its later run", () => {
+        const dated = (id: string, date: string) => {
+            const r = result(id, 1000);
+            return { ...r, meta: { ...r.meta, date } };
+        };
+        const results = [
+            dated("laravel-php", "2026-01-01T00:00:00.000Z"),
+            dated("laravel-go", "2026-01-02T00:00:00.000Z"),
+            dated("tanstack-start", "2026-01-03T00:00:00.000Z"),
+            dated("sveltekit-node", "2026-01-04T00:00:00.000Z"),
+            dated("nextjs", "2026-03-01T00:00:00.000Z"),
+        ];
+        const slugs = latestPairs(results).map(([a, b]) => pairSlug(a, b));
+        expect(slugs).toHaveLength(6);
+        // Every pair with Next.js (the newest run) first, in suite order, then the next newest.
+        expect(slugs.slice(0, 4)).toEqual([
+            "laravel-php-vs-nextjs",
+            "laravel-go-vs-nextjs",
+            "tanstack-start-vs-nextjs",
+            "sveltekit-node-vs-nextjs",
+        ]);
+        expect(slugs.slice(4)).toEqual([
+            "laravel-php-vs-sveltekit-node",
+            "laravel-go-vs-sveltekit-node",
+        ]);
+        expect(latestPairs(results.slice(0, 2))).toHaveLength(1);
+    });
+
+    test("every popular head-to-head in the navbar is a real pair page", () => {
+        expect(popularPairs()).toHaveLength(POPULAR_PAIRS.length);
+        for (const [a, b] of popularPairs())
+            expect(pairOf(pairSlug(a, b))).toEqual([a, b]);
     });
 });
 

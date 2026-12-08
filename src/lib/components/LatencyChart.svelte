@@ -3,6 +3,8 @@ import type { Framework } from "#lib/bench/contract.js";
 import { niceMax, ticks } from "#lib/components/scale.js";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
 import { printOnView } from "#lib/motion/print.js";
+import { m } from "#lib/paraglide/messages.js";
+import type { Lang } from "#lib/site.js";
 
 interface Row {
     fw: Framework;
@@ -13,12 +15,14 @@ interface Row {
 
 let {
     id,
+    lang,
     title,
     unit,
     rows,
     format,
 }: {
     id: string;
+    lang: Lang;
     title: string;
     unit: string;
     rows: Row[];
@@ -40,6 +44,9 @@ const pct = (v: number) => `${(v / max) * 100}%`;
     <figcaption class="sb-chart__head">
         <span class="sb-chart__title" id="{id}-title">{title}</span>
         <span class="sb-chart__unit">{unit}</span>
+        <span class="sb-chart__better"
+            >{m.chart_latency_better({}, { locale: lang })}</span
+        >
     </figcaption>
     <ol class="sb-chart__rows">
         {#each rows as row, i (row.fw.id)}

@@ -610,6 +610,15 @@ samp {
     color: var(--sb-ink-soft);
 }
 
+/* Which way is better, on its own line under the title */
+.sb-chart__better {
+    flex-basis: 100%;
+    font-family: var(--sb-font-label);
+    font-size: var(--sb-text-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
 .sb-chart__rows {
     display: grid;
     gap: 0.5rem;

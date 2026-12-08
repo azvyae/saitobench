@@ -1,8 +1,7 @@
 <script lang="ts">
-import { rememberLocale } from "azvya-network/locale";
-import { page } from "$app/state";
 import { type Menu, NetworkHeader } from "azvya-network";
-import { FRAMEWORKS } from "#lib/bench/contract.js";
+import { FRAMEWORKS, plainName } from "#lib/bench/contract.js";
+import { pairPath } from "#lib/results/headtohead.js";
 import { t } from "#lib/i18n/strings.js";
 import {
     BENCHMARKS_PATH,
@@ -10,27 +9,33 @@ import {
     type Lang,
     NAV_MENUS,
     type NavMenu,
-    switchLocale,
+    popularPairs,
 } from "#lib/site.js";
 
 let { lang }: { lang: Lang } = $props();
 
-// The framework menu is built from the suite, so a new framework shows up here without editing the nav.
-const CHUNK = 6;
+// The framework menu is built from the suite, so a new framework shows up here without editing the nav. Left: each
+// framework's benchmarks; right: the popular head-to-heads.
 const frameworkMenu: NavMenu = {
-    columns: Array.from(
-        { length: Math.ceil(FRAMEWORKS.length / CHUNK) },
-        (_, i) => ({
-            links: FRAMEWORKS.slice(i * CHUNK, (i + 1) * CHUNK).map((f) => ({
+    columns: [
+        {
+            links: FRAMEWORKS.map((f) => ({
                 href: `${BENCHMARKS_PATH}?f=${f.id}`,
                 text: { en: f.name, id: f.name },
             })),
-            title:
-                i === 0
-                    ? { en: "In the suite", id: "Di suite ini" }
-                    : { en: "More", id: "Lainnya" },
-        }),
-    ),
+            title: { en: "Benchmarks", id: "Benchmark" },
+        },
+        {
+            links: popularPairs().map(([a, b]) => ({
+                href: pairPath(a, b),
+                text: {
+                    en: `${plainName(a)} vs ${plainName(b)}`,
+                    id: `${plainName(a)} vs ${plainName(b)}`,
+                },
+            })),
+            title: { en: "Popular head-to-heads", id: "Head-to-head populer" },
+        },
+    ],
     featured: {
         body: {
             en: "Every framework on every route, plus a head-to-head page for each pair with the verdict written out.",
@@ -65,27 +70,6 @@ const menus: Menu[] = $derived(
 );
 </script>
 
-{#snippet locale()}
-    <nav class="sb-seg sb-seg--ink locale" aria-label="Language">
-        <a
-            href={switchLocale(page.url.pathname, "en")}
-            data-sveltekit-reload
-            onclick={() => rememberLocale("en")}
-            hreflang="en"
-            aria-current={lang === "en" ? "page" : undefined}
-            >EN</a
-        >
-        <a
-            href={switchLocale(page.url.pathname, "id")}
-            data-sveltekit-reload
-            onclick={() => rememberLocale("id")}
-            hreflang="id"
-            aria-current={lang === "id" ? "page" : undefined}
-            >ID</a
-        >
-    </nav>
-{/snippet}
-
 <NetworkHeader current="saitobench" {lang} {menus}>
     {#snippet logo()}
         <a
@@ -98,14 +82,10 @@ const menus: Menu[] = $derived(
         </a>
     {/snippet}
     {#snippet end()}
-        {@render locale()}
         <a
             class="sb-button sb-button--red nav__cta"
             href={hrefOf(BENCHMARKS_PATH, lang)}
             >{t(lang, "nav.compare")}</a
         >
-    {/snippet}
-    {#snippet mobileEnd()}
-        {@render locale()}
     {/snippet}
 </NetworkHeader>

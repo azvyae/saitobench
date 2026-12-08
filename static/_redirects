@@ -8,3 +8,8 @@
 /saitobench/id/ /id/saitobench/ 301
 /saitobench/id/compare /id/saitobench/benchmarks/ 301
 /saitobench/id/compare/ /id/saitobench/benchmarks/ 301
+# Head-to-head pages moved up from /benchmarks/<a>-vs-<b>/ to /<a>-vs-<b>/.
+/en/saitobench/benchmarks/:pair/ /en/saitobench/:pair/ 301
+/en/saitobench/benchmarks/:pair /en/saitobench/:pair/ 301
+/id/saitobench/benchmarks/:pair/ /id/saitobench/:pair/ 301
+/id/saitobench/benchmarks/:pair /id/saitobench/:pair/ 301

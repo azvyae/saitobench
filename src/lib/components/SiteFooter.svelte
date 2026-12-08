@@ -1,4 +1,5 @@
 <script lang="ts">
+import { rememberLocale } from "azvya-network/locale";
 import { page } from "$app/state";
 import { type MenuColumn, NetworkFooter } from "azvya-network";
 import { t } from "#lib/i18n/strings.js";
@@ -7,6 +8,7 @@ import {
     hrefOf,
     type Lang,
     LINKS,
+    ORIGIN,
     switchLocale,
 } from "#lib/site.js";
 
@@ -34,8 +36,8 @@ const columns: MenuColumn[] = $derived(
         <p>{t(lang, "foot.tagline")}</p>
         <p class="footer__by">
             {t(lang, "foot.by")}
-            <a data-sveltekit-reload href={LINKS.azvya}>azvya.dev</a>.
-            <a data-sveltekit-reload href={LINKS.studio}
+            <a data-sveltekit-reload href="{ORIGIN}/{lang}">Azvya.dev</a>.
+            <a data-sveltekit-reload href="{ORIGIN}/{lang}/studio"
                 >{t(lang, "foot.studio")}</a
             >
         </p>
@@ -46,6 +48,7 @@ const columns: MenuColumn[] = $derived(
             <a
                 href={switchLocale(page.url.pathname, "en")}
                 data-sveltekit-reload
+                onclick={() => rememberLocale("en")}
                 hreflang="en"
                 aria-current={lang === "en" ? "page" : undefined}
                 >English</a
@@ -53,6 +56,7 @@ const columns: MenuColumn[] = $derived(
             <a
                 href={switchLocale(page.url.pathname, "id")}
                 data-sveltekit-reload
+                onclick={() => rememberLocale("id")}
                 hreflang="id"
                 aria-current={lang === "id" ? "page" : undefined}
                 >Bahasa Indonesia</a

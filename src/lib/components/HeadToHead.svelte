@@ -1,5 +1,4 @@
 <script lang="ts">
-import { rememberLocale } from "azvya-network/locale";
 import { type Framework, plainName, ROUTES } from "#lib/bench/contract.js";
 import AdSlot from "#lib/components/AdSlot.svelte";
 import BarChart from "#lib/components/BarChart.svelte";
@@ -8,17 +7,15 @@ import Seo from "#lib/components/Seo.svelte";
 import { aboutOf } from "#lib/i18n/frameworks.js";
 import { HOME } from "#lib/i18n/home.js";
 import { m } from "#lib/paraglide/messages.js";
-import { type HeadToHead, pairSlug } from "#lib/results/headtohead.js";
+import {
+    type HeadToHead,
+    pairPath,
+    pairSlug,
+} from "#lib/results/headtohead.js";
 import type { ResultMeta } from "#lib/results/markdown.js";
 import { ogImageUrl } from "#lib/results/og.js";
 import { formatters, storyOf } from "#lib/results/story.js";
-import {
-    BENCHMARKS_PATH,
-    hrefOf,
-    type Lang,
-    ORIGIN,
-    switchLocale,
-} from "#lib/site.js";
+import { BENCHMARKS_PATH, hrefOf, type Lang, ORIGIN } from "#lib/site.js";
 
 let {
     h2h,
@@ -39,7 +36,7 @@ const story = $derived(storyOf(h2h, lang));
 const f = $derived(formatters(lang));
 const routeItems = $derived(HOME[lang].routes.items);
 const routeLabel = (id: string) => ROUTES.find((r) => r.id === id)?.label ?? id;
-const path = $derived(hrefOf(`${BENCHMARKS_PATH}${h2h.slug}/`, lang));
+const path = $derived(hrefOf(`/${h2h.slug}/`, lang));
 /** The later of the two run dates, as an ISO string. */
 const measuredAt = $derived(
     [metaA.date, metaB.date].sort().at(-1) ?? metaA.date,
@@ -161,8 +158,10 @@ const jsonLd = $derived(
             {#if duel}
                 <div class="sb-plate chart-plate">
                     <BarChart
+                        better="higher"
                         format={f.whole}
                         id="chart-{r.route}"
+                        {lang}
                         rows={[
                             { fw: h2h.a, value: duel.rps.a },
                             { fw: h2h.b, value: duel.rps.b },
@@ -189,8 +188,10 @@ const jsonLd = $derived(
         {#if h2h.client}
             <div class="sb-plate chart-plate">
                 <BarChart
+                    better="lower"
                     format={f.ms}
                     id="chart-client"
+                    {lang}
                     rows={[
                         { fw: h2h.a, value: h2h.client.a },
                         { fw: h2h.b, value: h2h.client.b },
@@ -318,11 +319,7 @@ const jsonLd = $derived(
                     <ul>
                         {#each relatedFor(fw) as p (pairSlug(p.a, p.b))}
                             <li>
-                                <a
-                                    href={hrefOf(
-                                        `${BENCHMARKS_PATH}${pairSlug(p.a, p.b)}/`,
-                                        lang,
-                                    )}
+                                <a href={hrefOf(pairPath(p.a, p.b), lang)}
                                     >{plainName(p.a)} vs {plainName(p.b)}</a
                                 >
                             </li>
@@ -331,17 +328,6 @@ const jsonLd = $derived(
                 </nav>
             {/each}
         </div>
-        <p class="h2h-switch">
-            <a
-                data-sveltekit-reload
-                href={switchLocale(path, lang === "en" ? "id" : "en")}
-                onclick={() => rememberLocale(lang === "en" ? "id" : "en")}
-                hreflang={lang === "en" ? "id" : "en"}
-                >{lang === "en"
-                    ? "Baca dalam Bahasa Indonesia"
-                    : "Read in English"}</a
-            >
-        </p>
     </section>
 
     <AdSlot {lang} name="beforeFooter" />

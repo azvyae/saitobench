@@ -440,28 +440,6 @@
     gap: var(--sb-space-6);
 }
 
-/* The language switch is a pair of links, styled as the ink segmented control */
-.locale a {
-    padding: 0.5em 0.95em 0.45em;
-    font-family: var(--sb-font-label);
-    font-size: var(--sb-text-sm);
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--sb-paper);
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    border-radius: var(--sb-radius-pill);
-    transition: background-color var(--sb-dur-state) var(--sb-ease-pull);
-}
-
-.locale a:hover {
-    background: var(--sb-navy-press);
-}
-
-.locale a[aria-current="page"] {
-    background: var(--sb-red-press);
-}
-
 .empty {
     display: grid;
     gap: var(--sb-space-4);
@@ -693,12 +671,6 @@ a.azn-header__link[aria-current="page"]:hover .azn-header__label {
 /* Room for the floating bar above every first section */
 main {
     padding-top: 5.25rem;
-}
-
-@media (max-width: 62rem) {
-    .azn-header__end > .locale {
-        display: none;
-    }
 }
 
 @media (max-width: 30rem) {
@@ -1337,7 +1309,6 @@ main {
 }
 
 .h2h-story a,
-.h2h-switch a,
 .h2h-links a {
     font-weight: 700;
     color: var(--sb-navy);
@@ -1396,23 +1367,29 @@ main {
     gap: var(--sb-space-4);
 }
 
-.h2h-related,
-.pairs__groups {
+.h2h-related {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     gap: var(--sb-space-5);
 }
 
-.h2h-related h3,
-.pairs__group h3 {
+.pairs__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--sb-space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.h2h-related h3 {
     margin: 0 0 var(--sb-space-3);
     font: 800 var(--sb-text-sm) / 1.2 var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
 
-.h2h-related ul,
-.pairs__group ul {
+.h2h-related ul {
     display: grid;
     gap: var(--sb-space-2);
     padding: 0;
@@ -1424,7 +1401,7 @@ main {
     color: var(--sb-navy);
 }
 
-.pairs__group a {
+.pairs__list a {
     display: grid;
     gap: var(--sb-space-1);
     padding: var(--sb-space-3);
@@ -1438,12 +1415,12 @@ main {
     font-weight: 700;
 }
 
-.pairs__group a:hover {
+.pairs__list a:hover {
     color: var(--sb-paper);
     background: var(--sb-navy);
 }
 
-.pairs__group a:hover .pairs__badge {
+.pairs__list a:hover .pairs__badge {
     color: var(--sb-navy);
     background: var(--sb-paper);
 }

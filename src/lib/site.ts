@@ -1,6 +1,7 @@
 // Where saitobench lives, what the navbar and footer link to. Paths starting with "/" are inside saitobench and
 // get the locale prefix (/en/saitobench/…, /id/saitobench/…) from Paraglide; full URLs point at azvya.dev or GitHub.
 
+import { type Framework, frameworkOf } from "#lib/bench/contract.js";
 import {
     deLocalizeHref,
     getLocale,
@@ -16,12 +17,10 @@ export const ORIGIN = "https://azvya.dev";
 const REPO = "https://github.com/azvyae/saitobench";
 
 export const LINKS = {
-    azvya: "https://azvya.dev/",
     contract: `${REPO}/blob/main/docs/CONTRACT.md`,
     issues: `${REPO}/issues`,
     repo: REPO,
     results: `${REPO}/tree/main/benchmarks`,
-    studio: "https://azvya.dev/studio",
 } as const;
 
 export type Lang = Locale;
@@ -146,6 +145,27 @@ export const NAV_MENUS: NavMenu[] = [
         label: { en: "Contribute", id: "Kontribusi" },
     },
 ];
+
+/**
+ * The head-to-heads the navbar lists, picked by hand: the matchups people search for (the big meta-frameworks
+ * against each other, a runtime swap, one language family). Each pair is in suite order, as its page address is.
+ */
+export const POPULAR_PAIRS = [
+    ["sveltekit-node", "nextjs"],
+    ["tanstack-start", "nextjs"],
+    ["tanstack-start", "sveltekit-node"],
+    ["sveltekit-node", "sveltekit-bun"],
+    ["laravel-php", "nextjs"],
+    ["laravel-php", "laravel-go"],
+] as const;
+
+export function popularPairs(): [Framework, Framework][] {
+    return POPULAR_PAIRS.flatMap(([a, b]) => {
+        const fa = frameworkOf(a);
+        const fb = frameworkOf(b);
+        return fa && fb ? [[fa, fb] as [Framework, Framework]] : [];
+    });
+}
 
 /** The benchmarks page: every framework, every route, and the list of head-to-head pages. */
 export const BENCHMARKS_PATH = "/benchmarks/";

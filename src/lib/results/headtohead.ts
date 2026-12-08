@@ -92,6 +92,11 @@ export interface HeadToHead {
     };
 }
 
+/** Where a head-to-head page lives inside saitobench: right under it, /<lang>/saitobench/<a>-vs-<b>/. */
+export function pairPath(a: Framework, b: Framework): string {
+    return `/${pairSlug(a, b)}/`;
+}
+
 /** URL segment of a pair: the two ids in suite order, "sveltekit-node-vs-nextjs". */
 export function pairSlug(a: Framework, b: Framework): string {
     return `${a.id}-vs-${b.id}`;
@@ -105,6 +110,27 @@ export function pairsOf(
     return ordered.flatMap((a, i) =>
         ordered.slice(i + 1).map((b) => [a, b] as [Framework, Framework]),
     );
+}
+
+/**
+ * The newest head-to-heads among measured results: a pair is as new as the later of its two runs, ties keep suite
+ * order. The benchmarks page lists these; every other pair is linked from the related list on each head-to-head.
+ */
+export function latestPairs(
+    results: readonly Result[],
+    n = 6,
+): [Framework, Framework][] {
+    const dateOf = new Map(
+        results.map((r) => [r.meta.framework, Date.parse(r.meta.date) || 0]),
+    );
+    const measured = FRAMEWORKS.filter((f) => dateOf.has(f.id));
+    const when = ([a, b]: [Framework, Framework]) =>
+        Math.max(dateOf.get(a.id) ?? 0, dateOf.get(b.id) ?? 0);
+    return pairsOf(measured)
+        .map((pair, i) => ({ i, pair, t: when(pair) }))
+        .sort((x, y) => y.t - x.t || x.i - y.i)
+        .slice(0, n)
+        .map((x) => x.pair);
 }
 
 /** The pair a slug names, or undefined. */

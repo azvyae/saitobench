@@ -2,6 +2,8 @@
 import type { Framework } from "#lib/bench/contract.js";
 import { niceMax, ticks } from "#lib/components/scale.js";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
+import { m } from "#lib/paraglide/messages.js";
+import type { Lang } from "#lib/site.js";
 import { barWidths, flipBars, printOnView } from "#lib/motion/print.js";
 
 interface Row {
@@ -10,14 +12,19 @@ interface Row {
 }
 
 let {
+    better,
     id,
+    lang,
     title,
     unit,
     rows,
     srUnit,
     format,
 }: {
+    /** Which way wins: the best bar prints solid red and the caption says so. */
+    better: "higher" | "lower";
     id: string;
+    lang: Lang;
     title: string;
     unit: string;
     rows: Row[];
@@ -26,8 +33,21 @@ let {
     format: (v: number) => string;
 } = $props();
 
-// The highest value prints solid red; every other bar is red hatch.
-const top = $derived(Math.max(0, ...rows.map((r) => r.value)));
+// The best value prints solid red (highest or lowest, by `better`); every other bar is red hatch. A zero is a
+// missing measurement, never the best.
+const measuredValues = $derived(rows.map((r) => r.value).filter((v) => v > 0));
+const top = $derived(
+    measuredValues.length === 0
+        ? Number.NaN
+        : better === "higher"
+          ? Math.max(...measuredValues)
+          : Math.min(...measuredValues),
+);
+const hint = $derived(
+    better === "higher"
+        ? m.chart_better_higher({}, { locale: lang })
+        : m.chart_better_lower({}, { locale: lang }),
+);
 const max = $derived(niceMax(Math.max(0, ...rows.map((r) => r.value))));
 
 let list: HTMLOListElement | undefined = $state();
@@ -54,6 +74,7 @@ $effect(() => {
     <figcaption class="sb-chart__head">
         <span class="sb-chart__title" id="{id}-title">{title}</span>
         <span class="sb-chart__unit">{unit}</span>
+        <span class="sb-chart__better">{hint}</span>
     </figcaption>
     <ol class="sb-chart__rows" bind:this={list}>
         {#each rows as row, i (row.fw.id)}
