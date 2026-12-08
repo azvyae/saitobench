@@ -1,8 +1,14 @@
-// Where saitobench lives, what the navbar and footer link to. Imported by vite.config.ts too, so it stays
-// dependency free. Paths starting with "/" are inside saitobench (prefixed with BASE and the locale);
-// full URLs point at azvya.dev or GitHub.
+// Where saitobench lives, what the navbar and footer link to. Paths starting with "/" are inside saitobench and
+// get the locale prefix (/en/saitobench/…, /id/saitobench/…) from Paraglide; full URLs point at azvya.dev or GitHub.
 
-/** saitobench is served at azvya.dev/saitobench (the azvya.dev Worker forwards that path here). */
+import {
+    deLocalizeHref,
+    getLocale,
+    type Locale,
+    localizeHref,
+} from "#lib/paraglide/runtime.js";
+
+/** Routes live under src/routes/saitobench; the public address puts the locale first (the azvya.dev Worker forwards it). */
 export const BASE = "/saitobench";
 
 export const ORIGIN = "https://azvya.dev";
@@ -13,14 +19,12 @@ export const LINKS = {
     azvya: "https://azvya.dev/",
     contract: `${REPO}/blob/main/docs/CONTRACT.md`,
     issues: `${REPO}/issues`,
-    privacy: "https://azvya.dev/kebijakan-privasi",
     repo: REPO,
     results: `${REPO}/tree/main/benchmarks`,
     studio: "https://azvya.dev/studio",
-    terms: "https://azvya.dev/syarat-ketentuan",
 } as const;
 
-export type Lang = "en" | "id";
+export type Lang = Locale;
 type Text = Record<Lang, string>;
 
 export interface NavLink {
@@ -143,15 +147,18 @@ export const NAV_MENUS: NavMenu[] = [
     },
 ];
 
-export const COMPARE_PATH = "/compare/";
+/** The benchmarks page: every framework, every route, and the list of head-to-head pages. */
+export const BENCHMARKS_PATH = "/benchmarks/";
 
-export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
+/** saitobench's own footer columns; the shared azvya.dev footer adds Products, Contact and Legal after them. */
+export const FOOTER_COLUMNS: { id: string; title: Text; links: NavLink[] }[] = [
     {
+        id: "benchmark",
         links: [
             { href: "/", text: { en: "Method", id: "Metode" } },
             {
-                href: COMPARE_PATH,
-                text: { en: "Compare frameworks", id: "Bandingkan framework" },
+                href: BENCHMARKS_PATH,
+                text: { en: "Benchmarks", id: "Benchmark" },
             },
             {
                 href: "/#metrics",
@@ -168,6 +175,7 @@ export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
         title: { en: "Benchmark", id: "Benchmark" },
     },
     {
+        id: "open-source",
         links: [
             { href: LINKS.repo, text: { en: "GitHub", id: "GitHub" } },
             {
@@ -185,54 +193,20 @@ export const FOOTER_COLUMNS: { title: Text; links: NavLink[] }[] = [
         ],
         title: { en: "Open source", id: "Open source" },
     },
-    {
-        links: [
-            { href: LINKS.azvya, text: { en: "azvya.dev", id: "azvya.dev" } },
-            {
-                href: LINKS.studio,
-                text: {
-                    en: "Studio: web apps built for you",
-                    id: "Studio: web dibikinin untukmu",
-                },
-            },
-            {
-                href: `${ORIGIN}${BASE}/`,
-                text: { en: "saitobench", id: "saitobench" },
-            },
-        ],
-        title: { en: "azvya.dev", id: "azvya.dev" },
-    },
-    {
-        links: [
-            {
-                href: LINKS.privacy,
-                text: { en: "Privacy Policy", id: "Kebijakan Privasi" },
-            },
-            {
-                href: LINKS.terms,
-                text: { en: "Terms of Service", id: "Syarat & Ketentuan" },
-            },
-        ],
-        title: { en: "Legal", id: "Legal" },
-    },
 ];
 
-/** Turns a nav href into a real one: inside links get the base and locale, outside links stay as they are. */
+/** Turns a nav href into a real one: inside links get the locale prefix, outside links stay as they are. */
 export function hrefOf(href: string, lang: Lang): string {
     if (!href.startsWith("/")) return href;
-    return `${BASE}${lang === "id" ? "/id" : ""}${href}`;
+    return localizeHref(`${BASE}${href}`, { locale: lang });
 }
 
 /** The same page in the other language. */
 export function switchLocale(pathname: string, to: Lang): string {
-    const rest = pathname.startsWith(`${BASE}/id/`)
-        ? pathname.slice(`${BASE}/id`.length)
-        : pathname.slice(BASE.length);
-    return hrefOf(rest || "/", to);
+    return localizeHref(deLocalizeHref(pathname), { locale: to });
 }
 
-export function langOf(pathname: string): Lang {
-    return pathname.startsWith(`${BASE}/id/`) || pathname === `${BASE}/id`
-        ? "id"
-        : "en";
+/** The locale of the page being rendered. */
+export function currentLang(): Lang {
+    return getLocale();
 }

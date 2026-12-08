@@ -12,7 +12,7 @@ SvelteKit with `adapter-static` (every page prerendered from `benchmarks/*.md`),
 
 ## Users
 
-- **Developers choosing a web framework** for a new project, who want to see how Laravel (PHP, plus its Rust and Go ports), TanStack Start, Vite + Svelte, SvelteKit (on Node, on Bun and on Bun with ISR) and Next.js compare under the same load before they commit.
+- **Developers choosing a web framework** for a new project, who want to see how Laravel (PHP, plus its Rust and Go ports), TanStack Start, Vite + Svelte, SvelteKit (on Node, on Bun and on Bun with ISR) and Next.js compare under the same load before they commit. Many arrive from a search like "SvelteKit vs Next.js": each pair has its own head-to-head page with the numbers side by side and the verdict written out, in English and Indonesian.
 - **Contributors** who rerun the suite on a newer framework version and open a pull request with the updated markdown result.
 
 ## Product Purpose

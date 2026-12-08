@@ -1,26 +1,56 @@
+import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { defineConfig } from "vite";
-import { BASE } from "./src/lib/site.ts";
+import { defineConfig, type Plugin } from "vite";
+import { PARAGLIDE } from "./paraglide.config.ts";
+
+/**
+ * Paraglide's runtime imports a URLPattern polyfill (30 KB) on every page. Browsers released since 2025 have
+ * URLPattern built in, so in the browser bundle the polyfill loads only where it is missing.
+ */
+function urlPatternOnDemand(): Plugin {
+    const id = "\0sb-urlpattern";
+    return {
+        enforce: "pre",
+        load: (key) =>
+            key === id
+                ? `if (!("URLPattern" in globalThis)) await import("@inlang/paraglide-js/urlpattern-polyfill");`
+                : undefined,
+        name: "saitobench:urlpattern-on-demand",
+        // The import inside the stand-in (importer === id) resolves to the real polyfill.
+        resolveId: (source, importer, options) =>
+            source === "@inlang/paraglide-js/urlpattern-polyfill" &&
+            importer !== id &&
+            !options?.ssr
+                ? id
+                : undefined,
+    };
+}
 
 export default defineConfig({
     plugins: [
+        urlPatternOnDemand(),
+        paraglideVitePlugin(PARAGLIDE),
         sveltekit({
-            // Every page is prerendered from benchmarks/*.md into ./build/saitobench, so the static assets
-            // directory serves them at the same /saitobench path the azvya.dev Worker forwards.
+            // Prerendered into ./build: pages at build/en/saitobench and build/id/saitobench, the app's own
+            // files under build/saitobench. The azvya.dev Worker forwards all three prefixes here.
             adapter: adapter({
-                assets: `build${BASE}`,
+                assets: "build",
                 fallback: "404.html",
-                pages: `build${BASE}`,
+                pages: "build",
                 strict: true,
             }),
+            appDir: "saitobench/_app",
             compilerOptions: {
                 runes: ({ filename }) =>
                     filename.split(/[/\\]/).includes("node_modules")
                         ? undefined
                         : true,
             },
-            paths: { base: BASE },
+            // The whole stylesheet (about 45 KB) goes inline in every page, so the first paint waits on no request.
+            inlineStyleThreshold: 64_000,
+            // Crawling starts from both localized home pages; every other page is linked from them.
+            prerender: { entries: ["/en/saitobench/", "/id/saitobench/"] },
         }),
     ],
     server: { fs: { allow: ["benchmarks"] } },

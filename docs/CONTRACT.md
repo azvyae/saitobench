@@ -1,6 +1,6 @@
 # Framework app contract
 
-Every framework lives in `frameworks/<id>/` with its own `Dockerfile`. The folder's contents are gitignored; only `frameworks/.keepme` is tracked. The suite is the list in `src/lib/bench/contract.ts` (`SUITE`). To add a framework, append one line there with a lowercase, dash-separated id and its display name; the id is also its folder name and its result file name (`benchmarks/<id>.md`). Print patterns repeat in list order after the seventh framework.
+Every framework lives in `frameworks/<id>/` with its own `Dockerfile`. The folder's contents are gitignored; only `frameworks/.keepme` is tracked. The suite is the list in `src/lib/bench/contract.ts` (`SUITE`). To add a framework, append an entry there with a lowercase, dash-separated id, its display name, its website and its source repository (both are linked from its head-to-head pages), and add its one-paragraph note to `src/lib/i18n/frameworks.ts`; the id is also its folder name and its result file name (`benchmarks/<id>.md`). Print patterns repeat in list order after the seventh framework.
 
 `bun run bench:verify <id>` builds the image, starts it and checks every rule below without load.
 

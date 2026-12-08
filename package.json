@@ -1,9 +1,11 @@
 {
     "dependencies": {
+        "azvya-network": "github:azvyae/azvya-network#v0.6.1",
         "gsap": "^3.15.1"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.8",
+        "@inlang/paraglide-js": "3.5.0",
         "@sveltejs/adapter-static": "^4.0.1",
         "@sveltejs/kit": "^3.2.0",
         "@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -27,16 +29,18 @@
     "scripts": {
         "bench": "bun scripts/bench.ts",
         "bench:verify": "bun scripts/bench.ts --verify",
-        "build": "rm -rf build && vite build",
-        "check": "rm -rf .svelte-kit/output && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-        "ci": "bun run lint && bun run check && bun test && bun run build",
+        "build": "rm -rf build && vite build && bun scripts/sitemap.ts",
+        "check": "rm -rf .svelte-kit/output && bun run paraglide && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+        "ci": "bun run lint && bun run check && bun run test && bun run build",
         "deploy": "bun run build && node node_modules/wrangler/bin/wrangler.js deploy",
         "dev": "vite dev",
         "format": "biome check --write",
         "lint": "biome check",
+        "og": "bun run paraglide && bun scripts/og.ts",
+        "paraglide": "bun scripts/paraglide.ts",
         "prepare": "svelte-kit sync || echo \"\"",
         "preview": "vite preview",
-        "test": "bun test tests"
+        "test": "bun run paraglide && bun test tests"
     },
     "type": "module",
     "version": "0.1.0"

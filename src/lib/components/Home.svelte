@@ -2,10 +2,17 @@
 import { onMount } from "svelte";
 import { CONCURRENCY, ROUTES } from "#lib/bench/contract.js";
 import AdSlot from "#lib/components/AdSlot.svelte";
+import Seo from "#lib/components/Seo.svelte";
 import { HOME } from "#lib/i18n/home.js";
 import { t } from "#lib/i18n/strings.js";
 import { leaders } from "#lib/motion/print.js";
-import { COMPARE_PATH, hrefOf, type Lang } from "#lib/site.js";
+import {
+    BENCHMARKS_PATH,
+    hrefOf,
+    type Lang,
+    LINKS,
+    ORIGIN,
+} from "#lib/site.js";
 
 let { lang }: { lang: Lang } = $props();
 
@@ -17,6 +24,20 @@ const MARKS: Record<number, string> = { 50: "p50", 90: "p90", 99: "p99" };
 const dots = Array.from({ length: 100 }, (_, i) => i + 1);
 const band = (n: number) =>
     n <= 50 ? "fast" : n <= 90 ? "mid" : n <= 99 ? "slow" : "tail";
+
+// Structured data: the site, its publisher and its source code.
+const jsonLd = $derived(
+    JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        description: copy.hero.lede,
+        inLanguage: lang,
+        name: "saitobench",
+        publisher: { "@type": "Organization", name: "azvya.dev", url: ORIGIN },
+        sameAs: [LINKS.repo],
+        url: `${ORIGIN}${hrefOf("/", lang)}`,
+    }).replaceAll("<", "\\u003c"),
+);
 
 let root: HTMLElement | undefined = $state();
 
@@ -38,13 +59,18 @@ onMount(() => {
 });
 </script>
 
+<Seo
+    description={copy.hero.lede}
+    imageAlt="saitobench: {copy.hero.title}"
+    {lang}
+    ogKey="home"
+    path={hrefOf("/", lang)}
+    title={lang === "id"
+        ? "saitobench · benchmark framework web"
+        : "saitobench · web framework benchmark"}
+/>
 <svelte:head>
-    <title>
-        {lang === "id"
-            ? "saitobench · benchmark framework web"
-            : "saitobench · web framework benchmark"}
-    </title>
-    <meta content={copy.hero.lede} name="description">
+    {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <div class="home" bind:this={root}>
@@ -67,7 +93,7 @@ onMount(() => {
                         <div class="home-hero__actions">
                             <a
                                 class="sb-button sb-button--red"
-                                href={hrefOf(COMPARE_PATH, lang)}
+                                href={hrefOf(BENCHMARKS_PATH, lang)}
                                 >{copy.hero.compare}</a
                             >
                             <a
@@ -296,7 +322,7 @@ onMount(() => {
             <h2 id="band-title">{copy.band.title}</h2>
             <a
                 class="sb-button sb-button--red"
-                href={hrefOf(COMPARE_PATH, lang)}
+                href={hrefOf(BENCHMARKS_PATH, lang)}
                 >{copy.band.cta}</a
             >
         </div>

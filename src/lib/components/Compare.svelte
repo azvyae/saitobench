@@ -1,5 +1,5 @@
 <script lang="ts">
-import { onMount } from "svelte";
+import { onMount, untrack } from "svelte";
 import { replaceState } from "$app/navigation";
 import {
     CLIENT_ACTIONS,
@@ -10,13 +10,16 @@ import {
     ROUTES,
 } from "#lib/bench/contract.js";
 import AdSlot from "#lib/components/AdSlot.svelte";
+import Seo from "#lib/components/Seo.svelte";
 import BarChart from "#lib/components/BarChart.svelte";
 import FrameworkTag from "#lib/components/FrameworkTag.svelte";
 import LatencyChart from "#lib/components/LatencyChart.svelte";
 import { type StringKey, t } from "#lib/i18n/strings.js";
 import { leaders } from "#lib/motion/print.js";
 import type { Result } from "#lib/results/markdown.js";
-import { hrefOf, type Lang } from "#lib/site.js";
+import { pairSlug } from "#lib/results/headtohead.js";
+import { m } from "#lib/paraglide/messages.js";
+import { BENCHMARKS_PATH, hrefOf, type Lang } from "#lib/site.js";
 
 let { lang, results }: { lang: Lang; results: Result[] } = $props();
 
@@ -32,7 +35,8 @@ let route = $state(ROUTES[0].id);
 /** The suite runs one concurrency level. */
 const c = CONCURRENCY[0];
 /** Picked framework ids. Every measured framework until the reader picks, or ?f= says otherwise. */
-let picked = $state<string[]>([]);
+// The page is prerendered with every measured framework picked; results never change after that.
+let picked = $state<string[]>(untrack(() => [...measured]));
 let ready = $state(false);
 
 onMount(() => {
@@ -40,7 +44,7 @@ onMount(() => {
     const fromUrl = (params.get("f") ?? "")
         .split(",")
         .filter((id) => measured.has(id));
-    picked = fromUrl.length ? fromUrl : [...measured];
+    if (fromUrl.length) picked = fromUrl;
     const r = params.get("route");
     if (r && ROUTES.some((x) => x.id === r)) route = r;
     ready = true;
@@ -53,13 +57,15 @@ $effect(() => {
     const all = picked.length === measured.size;
     if (all) url.searchParams.delete("f");
     else url.searchParams.set("f", picked.join(","));
-    url.searchParams.set("route", route);
+    // The first route is the default and stays out of the address, like a full selection.
+    if (route === ROUTES[0].id) url.searchParams.delete("route");
+    else url.searchParams.set("route", route);
     url.searchParams.delete("c");
-    replaceState(url, {});
+    if (url.href !== location.href) replaceState(url, {});
 });
 
 const shown = $derived(
-    ready ? results.filter((r) => picked.includes(r.meta.framework)) : results,
+    results.filter((r) => picked.includes(r.meta.framework)),
 );
 const routeLabel = $derived(ROUTES.find((r) => r.id === route)?.label ?? route);
 const rows = $derived(
@@ -78,12 +84,24 @@ const client = $derived(
     }),
 );
 const hasResults = $derived(results.length > 0);
+/** With exactly two frameworks picked, their head-to-head page is one click away. */
+const duo = $derived.by(() => {
+    if (picked.length !== 2) return null;
+    const [a, b] = FRAMEWORKS.filter((f) => picked.includes(f.id));
+    return a && b
+        ? { a, b, href: hrefOf(`${BENCHMARKS_PATH}${pairSlug(a, b)}/`, lang) }
+        : null;
+});
 </script>
 
-<svelte:head>
-    <title>{s("compare.title")} · saitobench</title>
-    <meta content={s("compare.lede")} name="description">
-</svelte:head>
+<Seo
+    description={s("compare.lede")}
+    imageAlt="saitobench: {s("compare.title")}"
+    {lang}
+    ogKey="benchmarks"
+    path={hrefOf(BENCHMARKS_PATH, lang)}
+    title="{s("compare.title")} · saitobench"
+/>
 
 <section class="hero compare-hero sb-gridpaper" aria-labelledby="compare-title">
     <div class="hero__inner">
@@ -135,6 +153,16 @@ const hasResults = $derived(results.length > 0);
                             </label>
                         {/each}
                     </div>
+                    {#if duo}
+                        <a
+                            class="sb-button sb-button--red picker__duo"
+                            href={duo.href}
+                            >{m.h2h_index_open(
+                                { a: duo.a.name, b: duo.b.name },
+                                { locale: lang },
+                            )}</a
+                        >
+                    {/if}
                     <div class="picker__actions">
                         <button
                             class="sb-button sb-button--outline"

@@ -1,0 +1,28 @@
+// Paraglide options, shared by vite.config.ts and scripts/paraglide.ts (which compiles the messages before
+// svelte-check and the unit tests run, outside Vite).
+//
+// Every page lives under a locale prefix: /en/saitobench/… and /id/saitobench/…. Routes are written once under
+// src/routes/saitobench; the reroute hook (src/hooks.ts) maps the localized address onto them.
+//
+// The language cookie is the one every azvya.dev product shares (LOCALE_COOKIE in azvya-network/locale):
+// picking a language here also picks it on azvya.dev, and the reverse. It is spelled out because Vite loads
+// this file under Node, which can't import TypeScript from node_modules; tests/unit/og.test.ts keeps it equal.
+export const PARAGLIDE = {
+    cookieName: "AZVYA_LOCALE",
+    emitTsDeclarations: true,
+    outdir: "./src/lib/paraglide",
+    project: "./project.inlang",
+    strategy: ["url", "cookie", "baseLocale"],
+    trailingSlash: "always",
+    urlPatterns: [
+        {
+            localized: [
+                ["en", "/en/saitobench/:path(.*)?"],
+                ["id", "/id/saitobench/:path(.*)?"],
+            ],
+            pattern: "/saitobench/:path(.*)?",
+        },
+    ],
+} satisfies Parameters<
+    typeof import("@inlang/paraglide-js")["paraglideVitePlugin"]
+>[0];

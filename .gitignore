@@ -24,3 +24,8 @@ Thumbs.db
 # Local tool state
 .impeccable/hook.cache.json
 .impeccable/review/
+
+# Paraglide output and inlang cache
+/src/lib/paraglide
+project.inlang/cache
+project.inlang/.gitignore

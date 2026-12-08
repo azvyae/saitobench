@@ -17,6 +17,10 @@ export const APP_PORT = 8080;
 export interface Framework {
     id: string;
     name: string;
+    /** The project's own website, linked from its head-to-head pages. */
+    site: string;
+    /** The project's source code. */
+    source: string;
     /** Print treatment 1–7 from the design system (`data-series`), repeating in list order. */
     series: number;
 }
@@ -29,21 +33,72 @@ export const SERIES_COUNT = 7;
  * frameworks/<id>/ (docs/CONTRACT.md) and run `bun run bench <id>`.
  */
 const SUITE = [
-    { id: "laravel-php", name: "Laravel · PHP" },
-    { id: "laravel-rust", name: "Laravel · Rust" },
-    { id: "laravel-go", name: "Laravel · Go" },
-    { id: "tanstack-start", name: "TanStack Start" },
-    { id: "vite-svelte", name: "Vite + Svelte" },
-    { id: "sveltekit-node", name: "SvelteKit · Node" },
-    { id: "sveltekit-bun", name: "SvelteKit · Bun" },
-    { id: "sveltekit-bun-isr", name: "SvelteKit · Bun ISR" },
-    { id: "nextjs", name: "Next.js" },
+    {
+        id: "laravel-php",
+        name: "Laravel · PHP",
+        site: "https://laravel.com",
+        source: "https://github.com/laravel/framework",
+    },
+    {
+        id: "laravel-rust",
+        name: "Laravel · Rust",
+        site: "https://crates.io/crates/laravel-rust",
+        source: "https://github.com/laravel/rust",
+    },
+    {
+        id: "laravel-go",
+        name: "Laravel · Go",
+        site: "https://pkg.go.dev/go.laravel.com",
+        source: "https://github.com/laravel/go",
+    },
+    {
+        id: "tanstack-start",
+        name: "TanStack Start",
+        site: "https://tanstack.com/start",
+        source: "https://github.com/TanStack/router",
+    },
+    {
+        id: "vite-svelte",
+        name: "Vite + Svelte",
+        site: "https://svelte.dev",
+        source: "https://github.com/sveltejs/svelte",
+    },
+    {
+        id: "sveltekit-node",
+        name: "SvelteKit · Node",
+        site: "https://svelte.dev/docs/kit",
+        source: "https://github.com/sveltejs/kit",
+    },
+    {
+        id: "sveltekit-bun",
+        name: "SvelteKit · Bun",
+        site: "https://svelte.dev/docs/kit",
+        source: "https://github.com/sveltejs/kit",
+    },
+    {
+        id: "sveltekit-bun-isr",
+        name: "SvelteKit · Bun ISR",
+        site: "https://svelte.dev/docs/kit",
+        source: "https://github.com/sveltejs/kit",
+    },
+    {
+        id: "nextjs",
+        name: "Next.js",
+        site: "https://nextjs.org",
+        source: "https://github.com/vercel/next.js",
+    },
 ];
 
 export const FRAMEWORKS: readonly Framework[] = SUITE.map((f, i) => ({
     ...f,
     series: (i % SERIES_COUNT) + 1,
 }));
+
+/** The name as people search for it: "SvelteKit · Node" reads "SvelteKit (Node)". */
+export function plainName(f: Pick<Framework, "name">): string {
+    const [head, variant] = f.name.split(" · ");
+    return variant ? `${head} (${variant})` : head;
+}
 
 export function frameworkOf(id: string): Framework | undefined {
     return FRAMEWORKS.find((f) => f.id === id);
@@ -152,10 +207,19 @@ export function canonicalJson(value: unknown): string {
     );
 }
 
-const answers = (expected: unknown) => (json: unknown) =>
-    canonicalJson(json) === canonicalJson(expected)
-        ? null
-        : `expected ${canonicalJson(expected).slice(0, 120)}`;
+/**
+ * A probe check against a reference answer. The answer is computed on the first check, not when this module
+ * loads: the site imports the contract on every page, and the process answer is real CPU work.
+ */
+const answers = (expected: () => unknown) => {
+    let want: string | undefined;
+    return (json: unknown) => {
+        want ??= canonicalJson(expected());
+        return canonicalJson(json) === want
+            ? null
+            : `expected ${want.slice(0, 120)}`;
+    };
+};
 
 export const ROUTES: readonly Route[] = [
     {
@@ -164,7 +228,7 @@ export const ROUTES: readonly Route[] = [
         method: "GET",
         path: `/users?limit=${LIST_LIMIT}`,
         probe: {
-            check: answers(
+            check: answers(() =>
                 Array.from({ length: LIST_LIMIT }, (_, i) => seedUser(i + 1)),
             ),
             path: `/users?limit=${LIST_LIMIT}`,
@@ -178,7 +242,7 @@ export const ROUTES: readonly Route[] = [
         method: "POST",
         path: "/process",
         probe: {
-            check: answers(processAnswer(processUsers())),
+            check: answers(() => processAnswer(processUsers())),
             path: "/process",
             status: 200,
         },
