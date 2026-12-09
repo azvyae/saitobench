@@ -37,7 +37,7 @@ export function flipBars(list: HTMLElement, before: Map<string, number>) {
             [{ transform: `scaleX(${from / to})` }, { transform: "scaleX(1)" }],
             {
                 duration: 420,
-                easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+                easing: "steps(5)",
             },
         );
     }

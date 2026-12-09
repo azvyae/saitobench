@@ -29,7 +29,7 @@
     "compare_none": "Clear",
     "compare_notyet": "no result yet",
     "compare_pick": "Frameworks",
-    "compare_seo_title": "Web framework benchmarks for vibe coders · saitobench",
+    "compare_seo_title": "Web framework benchmarks for vibe coders · Saitobench",
     "compare_title": "Web framework benchmarks",
     "crumb_benchmarks": "Benchmarks",
     "empty_body": "No framework has been run yet. Add an app to frameworks/, run the suite, and its result appears here after the next build.",

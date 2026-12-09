@@ -63,8 +63,8 @@ Same hardware limits, same three routes, same load generator for every framework
 
 ## Brand Commitments
 
-- Name: **saitobench** (サイトベンチ, "site bench").
-- Visual reference the user made binding: Japanese retro screenprint posters, two inks (red and navy) on paper, halftone dots, grid paper, heavy katakana display type, rounded callout labels, leader lines to circular detail callouts, comic burst lettering, thick navy bars with cream text. Motion style was delegated to the designer.
+- Name: **Saitobench** ("site bench"), written capitalised in copy.
+- One design for every Azvya.dev product (decided 2026-12-09): Saitobench wears Dot Dev Studio's system from azvya-network (paper, ink and the red balloon, Archivo Black, Archivo and Space Mono, stepped print motion), DESIGN.md. It replaced the earlier Japanese two-ink screenprint look.
 
 ## Evidence on Hand
 

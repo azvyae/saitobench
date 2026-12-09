@@ -1,6 +1,7 @@
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import { PARAGLIDE } from "./paraglide.config.ts";
 
@@ -30,6 +31,7 @@ function urlPatternOnDemand(): Plugin {
 export default defineConfig({
     plugins: [
         urlPatternOnDemand(),
+        tailwindcss(),
         paraglideVitePlugin(PARAGLIDE),
         sveltekit({
             // Prerendered into ./build: pages at build/en/saitobench and build/id/saitobench, the app's own
@@ -47,8 +49,9 @@ export default defineConfig({
                         ? undefined
                         : true,
             },
-            // The whole stylesheet (about 45 KB) goes inline in every page, so the first paint waits on no request.
-            inlineStyleThreshold: 64_000,
+            // The whole stylesheet (about 66 KB, 13 KB gzipped, with Tailwind and the shared Azvya.dev design system)
+            // goes inline in every page, so the first paint waits on no request.
+            inlineStyleThreshold: 80_000,
             // Crawling starts from both localized home pages; every other page is linked from them, except the
             // privacy policy, whose footer link is an absolute azvya.dev URL the crawler doesn't follow.
             prerender: {

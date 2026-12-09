@@ -103,10 +103,6 @@ const duo = $derived.by(() => {
 
 <section class="hero compare-hero sb-gridpaper" aria-labelledby="compare-title">
     <div class="hero__inner">
-        <p class="sb-kana hero__kana" lang="ja" aria-hidden="true" data-pull>
-            ヒカク
-        </p>
-
         <div class="hero__body">
             <div class="hero__intro">
                 <h1 id="compare-title">{s("compare.title")}</h1>
@@ -254,9 +250,7 @@ const duo = $derived.by(() => {
         <section class="spec" aria-labelledby="all-h">
             <div class="spec__head">
                 <h2 id="all-h">{s("results.title")}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >チャート</span
-                >
+                <span class="spec__track" aria-hidden="true">01</span>
             </div>
             <p class="spec__lede">
                 {s("results.lede")} <b class="sb-num">{routeLabel} · c={c}</b>

@@ -1,0 +1,18 @@
+/*
+ * The Azvya.dev design system, the same one every azvya.dev product wears (DESIGN.md): Paper only, no dark mode.
+ * Tokens, type utilities and az-* components come from azvya-network (brand.css), the shared header and footer
+ * look from azvya-network/brand/network.css; fonts are self-hosted here (#lib/styles/fonts.css). Saitobench's own
+ * pieces (charts, tables, the compare tool) live in #lib/styles/saitobench.css and #lib/styles/site.css, written
+ * with the same tokens.
+ */
+@import "tailwindcss";
+@import "./lib/styles/fonts.css";
+@import "azvya-network/brand.css";
+@import "azvya-network/layout.css";
+@import "azvya-network/brand/network.css";
+@import "./lib/styles/tokens.css";
+@import "./lib/styles/saitobench.css";
+@import "./lib/styles/site.css";
+
+/* Tailwind generates the utility classes azvya-network's brand components use. */
+@source "../node_modules/azvya-network/src";

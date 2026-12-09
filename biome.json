@@ -12,6 +12,11 @@
             }
         }
     },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
     "files": {
         "ignoreUnknown": false,
         "includes": [
@@ -25,7 +30,6 @@
             "!bun.lockd",
             "!.wrangler",
             "!worker-configuration.d.ts",
-            "!design",
             "!.claude",
             "!**/*.md",
             "!.impeccable",

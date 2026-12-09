@@ -22,7 +22,6 @@ frameworks/      one folder per framework app, each with a Dockerfile (gitignore
 benchmarks/      one markdown result per framework, overwritten on every run
 scripts/bench.ts the runner
 src/             the static site, built from benchmarks/*.md
-design/          the design system specimen (tokens, components, fonts)
 ```
 
 ## Run it

@@ -1,177 +1,69 @@
 /*
- * saitobench design tokens.
- * Two inks (red, navy) on cream stock. Tints come from halftone and hatch
- * patterns, never from opacity washes over the ink.
+ * Saitobench's names for the Azvya.dev design system's tokens (azvya-network/brand.css, imported before this file).
+ * The charts, tables and compare tool were written against --sb-*; every value now comes from the shared system:
+ * paper, ink and the red balloon, Archivo Black, Archivo and Space Mono, the 3px print corner and the hard shadow.
  */
-
-@font-face {
-    font-family: "Dela Gothic One";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/saitobench/fonts/dela-gothic-one-400-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Dela Gothic One";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/saitobench/fonts/dela-gothic-one-400-latin-ext.woff2")
-        format("woff2");
-    unicode-range:
-        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-        U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Dela Gothic One";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/saitobench/fonts/dela-gothic-one-400-kana.woff2") format("woff2");
-    unicode-range:
-        U+3001-3002, U+300C-300D, U+3099-309A, U+30A1-30FC, U+FF01, U+FF1F;
-}
-@font-face {
-    font-family: "Zen Kaku Gothic New";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/saitobench/fonts/zen-kaku-gothic-new-400-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Zen Kaku Gothic New";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/saitobench/fonts/zen-kaku-gothic-new-400-latin-ext.woff2")
-        format("woff2");
-    unicode-range:
-        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-        U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Zen Kaku Gothic New";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("/saitobench/fonts/zen-kaku-gothic-new-500-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Zen Kaku Gothic New";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("/saitobench/fonts/zen-kaku-gothic-new-700-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Zen Kaku Gothic New";
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-    src: url("/saitobench/fonts/zen-kaku-gothic-new-900-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Martian Mono";
-    font-style: normal;
-    font-weight: 300 800;
-    font-display: swap;
-    src: url("/saitobench/fonts/martian-mono-latin.woff2") format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "M PLUS Rounded 1c";
-    font-style: normal;
-    font-weight: 800;
-    font-display: swap;
-    src: url("/saitobench/fonts/m-plus-rounded-1c-800-latin.woff2")
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 :root {
     /* Stock and inks */
-    --sb-paper: #f4ecd8;
-    --sb-paper-deep: #ebe0c6;
-    --sb-red: #e0333c;
-    --sb-red-press: #c4222c; /* red behind or as small text, 4.9:1 with paper */
-    --sb-red-deep: #a81a24;
-    --sb-navy: #1d2a6e;
-    --sb-navy-press: #121c52;
-    /* Red printed over navy: the only "third colour", and it is an overprint */
-    --sb-overprint: #3a1640;
+    --sb-paper: var(--paper);
+    --sb-paper-deep: var(--paper-deep);
+    --sb-red: var(--red);
+    --sb-red-press: var(--red-ink); /* red behind or as small text */
+    --sb-red-deep: var(--red-ink);
+    --sb-navy: var(--ink);
+    --sb-navy-press: #000;
+    --sb-overprint: var(--sky-deep);
 
-    /* Text roles (all are ink, none are gray) */
-    --sb-ink: var(--sb-navy);
-    --sb-ink-soft: #3c4682; /* navy for secondary text, 7.3:1 on paper */
-    --sb-on-ink: var(--sb-paper);
-    --sb-accent: var(--sb-red-press); /* red text on paper, 4.9:1 */
+    /* Text roles */
+    --sb-ink: var(--ink);
+    --sb-ink-soft: var(--ink-muted);
+    --sb-on-ink: var(--paper);
+    --sb-accent: var(--red-ink);
 
     /* Lines */
-    --sb-rule: 2.5px;
-    --sb-rule-heavy: 5px;
+    --sb-rule: 2px;
+    --sb-rule-heavy: 4px;
     --sb-rule-hair: 1px;
-    --sb-grid-line: var(--sb-navy);
+    --sb-grid-line: var(--rule);
     --sb-grid-size: 32px;
 
-    /* Halftone and hatch screens (the tint system) */
+    /* Flat fills where the screenprint used halftone and hatch: the sheet's own paper tones and haze. */
     --sb-dot-size: 5px;
-    --sb-screen-navy:
-        radial-gradient(var(--sb-navy) 32%, transparent 34%) 0 0 /
-        var(--sb-dot-size) var(--sb-dot-size);
-    --sb-screen-red:
-        radial-gradient(var(--sb-red) 32%, transparent 34%) 0 0 /
-        var(--sb-dot-size) var(--sb-dot-size);
-    --sb-screen-navy-heavy:
-        radial-gradient(var(--sb-navy) 46%, transparent 48%) 0 0 /
-        var(--sb-dot-size) var(--sb-dot-size);
+    --sb-screen-navy: var(--paper-deep);
+    --sb-screen-red: var(--paper-deep);
+    --sb-screen-navy-heavy: var(--haze);
     --sb-hatch-navy: repeating-linear-gradient(
         -45deg,
-        var(--sb-navy) 0 2px,
+        var(--ink) 0 2px,
         transparent 2px 6px
     );
     --sb-hatch-red: repeating-linear-gradient(
         -45deg,
-        var(--sb-red) 0 2px,
+        var(--red) 0 2px,
         transparent 2px 6px
     );
 
-    /* Type */
-    --sb-font-display: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
-    --sb-font-label: "M PLUS Rounded 1c", "Zen Kaku Gothic New", sans-serif;
-    --sb-font-body: "Zen Kaku Gothic New", system-ui, sans-serif;
-    --sb-font-data: "Martian Mono", ui-monospace, monospace;
+    /* Type: the poster face for headings, Archivo for reading and labels, Space Mono for every measured number. */
+    --sb-font-display: var(--font-display);
+    --sb-font-label: var(--font-mono);
+    --sb-font-body: var(--font-sans);
+    --sb-font-data: var(--font-mono);
 
     --sb-text-xs: 0.75rem;
     --sb-text-sm: 0.875rem;
-    --sb-text-base: 1.0625rem;
+    --sb-text-base: 1rem;
     --sb-text-lg: 1.25rem;
     --sb-text-xl: 1.625rem;
     --sb-text-2xl: clamp(1.875rem, 1.3rem + 2.2vw, 2.75rem);
-    --sb-text-3xl: clamp(2.5rem, 1.6rem + 3.8vw, 4.25rem);
+    --sb-text-3xl: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);
     --sb-text-kana: clamp(4.5rem, 2rem + 10vw, 11rem);
 
-    --sb-leading-tight: 1.05;
-    --sb-leading-body: 1.6;
+    --sb-leading-tight: 0.98;
+    --sb-leading-body: 1.55;
     --sb-measure: 68ch;
 
-    /* Space: 4px base, poster margins are generous */
+    /* Space */
     --sb-space-1: 0.25rem;
     --sb-space-2: 0.5rem;
     --sb-space-3: 0.75rem;
@@ -182,26 +74,26 @@
     --sb-space-8: 4.5rem;
     --sb-space-9: 7rem;
 
-    /* Shape */
-    --sb-radius-pill: 999px;
-    --sb-radius-plate: 14px;
-    --sb-radius-tag: 8px;
+    /* Shape: the print corner everywhere, round only where a thing is a dot. */
+    --sb-radius-pill: var(--radius-sm);
+    --sb-radius-plate: 0;
+    --sb-radius-tag: var(--radius-sm);
 
-    /* Motion: the squeegee pull */
-    --sb-ease-pull: cubic-bezier(0.16, 1, 0.3, 1);
-    --sb-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+    /* Motion: stepped, never eased (12fps print motion). */
+    --sb-ease-pull: steps(3, end);
+    --sb-ease-exit: steps(2, end);
     --sb-dur-feedback: 120ms;
-    --sb-dur-state: 220ms;
-    --sb-dur-pull: 620ms;
-    --sb-stagger: 45ms;
+    --sb-dur-state: 160ms;
+    --sb-dur-pull: 420ms;
+    --sb-stagger: 83ms;
 
-    /* Framework series: 7 print treatments, readable without colour */
-    --sb-series-1: var(--sb-navy);
-    --sb-series-2: var(--sb-red);
-    --sb-series-3: var(--sb-screen-navy-heavy), var(--sb-paper);
-    --sb-series-4: var(--sb-screen-red), var(--sb-paper);
-    --sb-series-5: var(--sb-hatch-navy), var(--sb-paper);
-    --sb-series-6: var(--sb-hatch-red), var(--sb-paper);
-    --sb-series-7: var(--sb-paper);
+    /* Framework series: seven inks from the balloon palette, each one solid and nameable. */
+    --sb-series-1: var(--ink);
+    --sb-series-2: var(--red);
+    --sb-series-3: var(--sky-deep);
+    --sb-series-4: var(--balloon-gold);
+    --sb-series-5: var(--balloon-green);
+    --sb-series-6: var(--balloon-mauve);
+    --sb-series-7: var(--sb-hatch-navy), var(--paper);
     color-scheme: light;
 }
