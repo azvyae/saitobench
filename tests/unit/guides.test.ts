@@ -133,7 +133,7 @@ describe("guides: pages and copy", () => {
         const heads = all.map((c) => c.hero.title);
         expect(new Set(heads).size).toBe(heads.length);
         for (const c of all) {
-            expect(c.meta.title.endsWith(" · saitobench")).toBe(true);
+            expect(c.meta.title.endsWith(" · Saitobench")).toBe(true);
             expect(c.meta.description.length).toBeLessThanOrEqual(170);
         }
     });

@@ -44,7 +44,7 @@ export const GUIDES_HUB: Record<Lang, GuidesHubCopy> = {
             title: "Rather read the raw numbers? Every chart in these guides comes from the benchmarks page.",
         },
         hero: {
-            lede: "Each guide starts from a question people type before they commit to a stack, then answers it with the charts that matter for that question. The numbers come from the same result files as the rest of saitobench, so every guide changes when a framework is rerun.",
+            lede: "Each guide starts from a question people type before they commit to a stack, then answers it with the charts that matter for that question. The numbers come from the same result files as the rest of Saitobench, so every guide changes when a framework is rerun.",
             title: "Guides for picking a web stack",
         },
         intro: [
@@ -53,7 +53,7 @@ export const GUIDES_HUB: Record<Lang, GuidesHubCopy> = {
         meta: {
             description:
                 "Ten guides for choosing a web framework, from vibe coding to SaaS to Bun vs Node, each answered with real benchmark charts measured on 2 CPU and 2 GB.",
-            title: "Guides for picking a web stack · saitobench",
+            title: "Guides for picking a web stack · Saitobench",
         },
     },
     id: {
@@ -66,7 +66,7 @@ export const GUIDES_HUB: Record<Lang, GuidesHubCopy> = {
             title: "Mau lihat angka mentahnya? Semua grafik di panduan ini berasal dari halaman benchmark.",
         },
         hero: {
-            lede: "Tiap panduan berangkat dari pertanyaan yang biasa diketik orang sebelum menentukan tech stack, lalu menjawabnya dengan grafik yang relevan untuk pertanyaan itu. Angkanya dari file hasil yang sama dengan bagian lain saitobench, jadi isi panduan ikut berubah setiap ada framework yang diukur ulang.",
+            lede: "Tiap panduan berangkat dari pertanyaan yang biasa diketik orang sebelum menentukan tech stack, lalu menjawabnya dengan grafik yang relevan untuk pertanyaan itu. Angkanya dari file hasil yang sama dengan bagian lain Saitobench, jadi isi panduan ikut berubah setiap ada framework yang diukur ulang.",
             title: "Panduan memilih tech stack web",
         },
         intro: [
@@ -75,7 +75,7 @@ export const GUIDES_HUB: Record<Lang, GuidesHubCopy> = {
         meta: {
             description:
                 "Sepuluh panduan memilih framework web, dari vibe coding, SaaS, sampai Bun vs Node, masing-masing dijawab dengan grafik benchmark asli di 2 CPU dan 2 GB.",
-            title: "Panduan memilih tech stack web · saitobench",
+            title: "Panduan memilih tech stack web · Saitobench",
         },
     },
 };
@@ -117,7 +117,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Bun vs Node measured with real apps: the same SvelteKit code on each runtime, plus Next.js, TanStack Start and Vite + Svelte, at 1,024 connections.",
-                title: "Bun vs Node performance for real web apps · saitobench",
+                title: "Bun vs Node performance for real web apps · Saitobench",
             },
             related: [
                 "the fastest stacks across all routes",
@@ -194,7 +194,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Bun vs Node diukur dengan app nyata: kode SvelteKit yang sama di tiap runtime, plus Next.js, TanStack Start, dan Vite + Svelte, di 1.024 koneksi.",
-                title: "Performa Bun vs Node untuk app web · saitobench",
+                title: "Performa Bun vs Node untuk app web · Saitobench",
             },
             related: [
                 "framework web tercepat di semua rute",
@@ -273,7 +273,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "A ready first prompt for your coding assistant that names the framework, version and runtime, picked from real benchmark results on a 2 CPU, 2 GB box.",
-                title: "A first prompt that names your tech stack · saitobench",
+                title: "A first prompt that names your tech stack · Saitobench",
             },
             prompt: [
                 "Build this app with {name}, version {version}, running on {runtime}.",
@@ -355,7 +355,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Prompt pertama untuk asisten coding yang sudah menyebut framework, versi, dan runtime, dipilih dari hasil benchmark asli di mesin 2 CPU, 2 GB.",
-                title: "Prompt tech stack untuk vibe coding · saitobench",
+                title: "Prompt tech stack untuk vibe coding · Saitobench",
             },
             prompt: [
                 "Bangun app ini dengan {name}, versi {version}, di runtime {runtime}.",
@@ -439,7 +439,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Which frontend framework is lightest? The same 1,000-row page in Next.js, SvelteKit, TanStack Start, Laravel and more, timed at 4x CPU throttle.",
-                title: "Fastest frontend framework, measured in a browser · saitobench",
+                title: "Fastest frontend framework, measured in a browser · Saitobench",
             },
             related: [
                 "the full web app comparison",
@@ -514,7 +514,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Framework frontend mana yang paling ringan? Halaman 1.000 baris yang sama di Next.js, SvelteKit, TanStack Start, Laravel, dan lainnya, dengan CPU diperlambat 4x.",
-                title: "Framework frontend paling ringan, diuji di browser · saitobench",
+                title: "Framework frontend paling ringan, diuji di browser · Saitobench",
             },
             related: [
                 "perbandingan untuk website lengkap",
@@ -591,7 +591,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Fastest web framework in 2026, measured: Laravel, Next.js, SvelteKit, TanStack Start and more ranked by requests per second and p99 latency on 2 CPU and 2 GB.",
-                title: "Fastest web framework 2026, ranked · saitobench",
+                title: "Fastest web framework 2026, ranked · Saitobench",
             },
             related: [
                 "how the ranking is produced",
@@ -674,7 +674,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Framework web tercepat, hasil pengukuran: Laravel, Next.js, SvelteKit, TanStack Start, dan lainnya diurutkan dari request per detik dan latensi p99 di 2 CPU, 2 GB.",
-                title: "Framework tercepat untuk web, diurutkan · saitobench",
+                title: "Framework tercepat untuk web, diurutkan · Saitobench",
             },
             related: [
                 "cara peringkat ini dibuat",
@@ -759,7 +759,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Choosing a framework for a SaaS? See which stacks serve JSON fastest, handle heavy validated POSTs and never drop a request, measured on 2 CPU and 2 GB.",
-                title: "Best framework for SaaS backends, measured · saitobench",
+                title: "Best framework for SaaS backends, measured · Saitobench",
             },
             related: [
                 "frameworks for a full web app",
@@ -835,7 +835,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Memilih framework untuk SaaS? Lihat stack yang paling cepat melayani JSON, kuat menahan POST berat tervalidasi, dan tidak membuang request, di 2 CPU dan 2 GB.",
-                title: "Framework terbaik untuk SaaS, diukur · saitobench",
+                title: "Framework terbaik untuk SaaS, diukur · Saitobench",
             },
             related: [
                 "framework untuk website lengkap",
@@ -913,7 +913,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Which framework to build a web app or website with? Server rendering speed and browser cost for Next.js, SvelteKit, TanStack Start and Laravel, measured.",
-                title: "Best framework for building a web app · saitobench",
+                title: "Best framework for building a web app · Saitobench",
             },
             related: [
                 "the SaaS angle with failed requests",
@@ -988,7 +988,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Framework apa untuk membuat website atau web app? Kecepatan render di server dan beban di browser untuk Next.js, SvelteKit, TanStack Start, dan Laravel.",
-                title: "Framework terbaik untuk membuat website · saitobench",
+                title: "Framework terbaik untuk membuat website · Saitobench",
             },
             related: [
                 "sudut pandang SaaS dan request gagal",
@@ -1065,7 +1065,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Laravel vs Node.js measured: Laravel on PHP, plus its Rust and Go ports, against Next.js, SvelteKit and TanStack Start on the same 2 CPU, 2 GB server.",
-                title: "Laravel vs Node.js performance compared · saitobench",
+                title: "Laravel vs Node.js performance compared · Saitobench",
             },
             related: [
                 "which stack fits a SaaS",
@@ -1140,7 +1140,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Laravel atau Node.js? Laravel di PHP, plus versi Rust dan Go-nya, melawan Next.js, SvelteKit, dan TanStack Start di server 2 CPU, 2 GB yang sama.",
-                title: "Laravel atau Node.js, perbandingan performanya · saitobench",
+                title: "Laravel atau Node.js, perbandingan performanya · Saitobench",
             },
             related: [
                 "stack yang cocok untuk SaaS",
@@ -1217,7 +1217,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "How many requests can a 2 CPU, 2 GB server handle? Real throughput per minute, memory and failed requests for nine web frameworks under heavy load.",
-                title: "How much traffic can a 2 CPU, 2 GB server handle · saitobench",
+                title: "How much traffic can a 2 CPU, 2 GB server handle · Saitobench",
             },
             related: [
                 "the stack that fits a vibe-coded app",
@@ -1293,7 +1293,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Server 2 CPU, 2 GB kuat menampung berapa request? Throughput per menit, memori, dan request gagal dari sembilan framework web di bawah beban berat.",
-                title: "Server kecil 2 CPU, 2 GB kuat berapa user · saitobench",
+                title: "Server kecil 2 CPU, 2 GB kuat berapa user · Saitobench",
             },
             related: [
                 "stack untuk app hasil vibe coding",
@@ -1371,7 +1371,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "The best tech stack for vibe coding, ranked by real numbers: requests per second and memory for Laravel, Next.js, SvelteKit and more on one small server.",
-                title: "Best tech stack for vibe coding, by the numbers · saitobench",
+                title: "Best tech stack for vibe coding, by the numbers · Saitobench",
             },
             related: [
                 "a ready first prompt with the stack named",
@@ -1447,7 +1447,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Tech stack vibe coding diurutkan dari angka asli: request per detik dan memori untuk Laravel, Next.js, SvelteKit, dan lainnya di satu server kecil.",
-                title: "Tech stack vibe coding, dilihat dari angkanya · saitobench",
+                title: "Tech stack vibe coding, dilihat dari angkanya · Saitobench",
             },
             related: [
                 "prompt pertama yang sudah menyebut stack",
@@ -1525,7 +1525,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "An open web framework benchmark for 2026: the exact method, the versions measured, and the commands to rerun any framework or add a new one by pull request.",
-                title: "Web framework benchmark 2026, method and rerun · saitobench",
+                title: "Web framework benchmark 2026, method and rerun · Saitobench",
             },
             related: [
                 "the fastest frameworks it found",
@@ -1595,7 +1595,7 @@ export const GUIDE_COPY: Record<string, Record<Lang, GuideCopy>> = {
             meta: {
                 description:
                     "Benchmark framework web yang terbuka: metode lengkapnya, versi yang diukur, dan perintah untuk menjalankan ulang framework atau menambah yang baru lewat pull request.",
-                title: "Benchmark framework web, metode dan cara mengulangnya · saitobench",
+                title: "Benchmark framework web, metode dan cara mengulangnya · Saitobench",
             },
             related: [
                 "framework tercepat menurut hasilnya",

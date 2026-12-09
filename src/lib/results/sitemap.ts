@@ -1,4 +1,4 @@
-// The sitemap of every saitobench page in both languages, with hreflang alternates. Pure, so tests can read it;
+// The sitemap of every Saitobench page in both languages, with hreflang alternates. Pure, so tests can read it;
 // scripts/sitemap.ts writes it to build/saitobench/sitemap.xml after the build.
 
 import { FRAMEWORKS, type Framework } from "#lib/bench/contract";
@@ -11,7 +11,7 @@ export const SITE_ORIGIN = "https://azvya.dev";
 export const SITEMAP_LOCALES = ["en", "id"] as const;
 
 /**
- * Paths inside saitobench (no locale): home, benchmarks, the privacy policy, the guides hub and its guides, then
+ * Paths inside Saitobench (no locale): home, benchmarks, the privacy policy, the guides hub and its guides, then
  * one head-to-head per pair of measured frameworks.
  */
 export function sitemapPaths(measured: readonly Framework[]): string[] {

@@ -2,6 +2,7 @@
 import { rememberLocale } from "azvya-network/locale";
 import { page } from "$app/state";
 import { type MenuColumn, NetworkFooter } from "azvya-network";
+import SaitobenchLogo from "#lib/components/SaitobenchLogo.svelte";
 import { t } from "#lib/i18n/strings";
 import {
     FOOTER_COLUMNS,
@@ -29,9 +30,8 @@ const columns: MenuColumn[] = $derived(
 
 <NetworkFooter {columns} current="saitobench" {lang}>
     {#snippet brand()}
-        <a class="sb-logo" href={hrefOf("/", lang)} aria-label="saitobench">
-            <span class="sb-logo__name">saitobench</span>
-            <span class="sb-logo__kana" lang="ja">サイトベンチ</span>
+        <a class="sb-logo" href={hrefOf("/", lang)} aria-label="Saitobench">
+            <SaitobenchLogo />
         </a>
         <p>{t(lang, "foot.tagline")}</p>
         <p class="footer__by">
@@ -44,7 +44,7 @@ const columns: MenuColumn[] = $derived(
     {/snippet}
     {#snippet base()}
         <p>{t(lang, "foot.note")}</p>
-        <nav class="footer__lang" aria-label="Language">
+        <nav class="az-footer-lang" aria-label="Language">
             <a
                 href={switchLocale(page.url.pathname, "en")}
                 data-sveltekit-reload

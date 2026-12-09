@@ -28,7 +28,7 @@ export const PRIVACY: Record<Lang, PolicyCopy> = {
     en: {
         cardLine: "Cloudflare, Google AdSense and your rights",
         description:
-            "What saitobench collects, why, who processes it (Cloudflare, Google AdSense) and your rights over it.",
+            "What Saitobench collects, why, who processes it (Cloudflare, Google AdSense) and your rights over it.",
         effective: "In effect from",
         intro: "This policy covers saitobench's pages under azvya.dev/en/saitobench and azvya.dev/id/saitobench. Saitobench has no account, form or checkout: you read benchmark results, and that is all the pages do.",
         sections: [
@@ -74,15 +74,15 @@ export const PRIVACY: Record<Lang, PolicyCopy> = {
                 title: "5. Changes",
             },
         ],
-        seoTitle: "Privacy Policy · saitobench",
+        seoTitle: "Privacy Policy · Saitobench",
         title: "Privacy Policy",
     },
     id: {
         cardLine: "Cloudflare, Google AdSense, dan hak kamu",
         description:
-            "Data apa yang dikumpulkan saitobench, untuk apa, siapa yang ikut memprosesnya (Cloudflare, Google AdSense), dan apa hak kamu.",
+            "Data apa yang dikumpulkan Saitobench, untuk apa, siapa yang ikut memprosesnya (Cloudflare, Google AdSense), dan apa hak kamu.",
         effective: "Berlaku sejak",
-        intro: "Kebijakan ini berlaku untuk halaman saitobench di azvya.dev/id/saitobench dan azvya.dev/en/saitobench. Saitobench tidak punya akun, formulir, atau checkout. Kamu membaca hasil benchmark, dan cuma itu yang dikerjakan halamannya.",
+        intro: "Kebijakan ini berlaku untuk halaman Saitobench di azvya.dev/id/saitobench dan azvya.dev/en/saitobench. Saitobench tidak punya akun, formulir, atau checkout. Kamu membaca hasil benchmark, dan cuma itu yang dikerjakan halamannya.",
         sections: [
             {
                 body: [
@@ -126,7 +126,7 @@ export const PRIVACY: Record<Lang, PolicyCopy> = {
                 title: "5. Perubahan",
             },
         ],
-        seoTitle: "Kebijakan Privasi · saitobench",
+        seoTitle: "Kebijakan Privasi · Saitobench",
         title: "Kebijakan Privasi",
     },
 };

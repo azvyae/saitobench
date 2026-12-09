@@ -10,17 +10,12 @@
 
 .hero__inner {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sb-space-6);
     align-items: start;
     max-width: 78rem;
     padding: var(--sb-space-5) var(--sb-space-5) var(--sb-space-6);
     margin-inline: auto;
-}
-
-.hero__kana {
-    padding-top: var(--sb-space-2);
-    font-size: clamp(5rem, 1rem + 7.5vw, 8.75rem);
 }
 
 .hero__body {
@@ -100,18 +95,6 @@
     bottom: var(--sb-space-6);
 }
 
-.hero__burst {
-    position: absolute;
-    top: var(--sb-space-5);
-    right: max(var(--sb-space-5), calc(50% - 39rem + var(--sb-space-5)));
-    width: 11rem;
-}
-
-.hero__burst .sb-burst__text {
-    font-size: 2.1rem;
-    letter-spacing: -0.06em;
-}
-
 /* ---------- Specimen document ---------- */
 
 .doc {
@@ -179,17 +162,35 @@
     font-size: var(--sb-text-2xl);
 }
 
-.spec__kana {
-    font-family: var(--sb-font-display);
-    font-size: var(--sb-text-2xl);
-    line-height: 1;
-    color: var(--sb-red);
+/* The section's track number, as on the back of a sleeve. */
+.spec__track {
+    font: 700 13px / 1 var(--sb-font-data);
+    color: var(--red-ink);
+    letter-spacing: 0.06em;
     white-space: nowrap;
-    text-shadow: 0.05em 0.04em 0 var(--sb-navy);
 }
 
 .spec__lede {
     max-width: var(--sb-measure);
+}
+
+/* The starburst seal overlapping the hero's top-right edge. */
+.hero__star {
+    position: absolute;
+    top: var(--sb-space-4);
+    right: max(var(--sb-space-5), calc(50% - 39rem + var(--sb-space-5)));
+    z-index: 3;
+    width: 8.5rem;
+    height: 8.5rem;
+    padding: 1.4rem;
+    font-size: 0.9rem;
+    rotate: 8deg;
+}
+
+.closing__balloons {
+    display: flex;
+    gap: var(--sb-space-2);
+    align-items: end;
 }
 
 /* Charts */
@@ -248,44 +249,17 @@
     color: var(--sb-ink-soft);
 }
 
-.sb-logo__mini {
-    font-family: var(--sb-font-display);
-    color: var(--sb-navy);
-}
-
 /* ---------- Small screens ---------- */
 
 @media (max-width: 56rem) {
-    .sb-masthead__inner {
-        flex-wrap: wrap;
-        gap: var(--sb-space-3) var(--sb-space-4);
-    }
-
-    .sb-masthead nav {
-        gap: var(--sb-space-4);
-        order: 3;
-        width: 100%;
-        margin: 0;
-    }
-
-    .sb-masthead .sb-seg {
-        margin-inline-start: auto;
+    .hero__star {
+        display: none;
     }
 
     .hero__inner {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--sb-space-3);
         padding-top: var(--sb-space-5);
-    }
-
-    .hero__kana {
-        padding: 0;
-        font-size: clamp(3rem, 14vw, 5rem);
-        writing-mode: horizontal-tb;
-    }
-
-    .hero__burst {
-        display: none;
     }
 
     .sb-seg--wrap {
@@ -313,10 +287,6 @@
     }
     .hero .sb-method {
         order: 5;
-    }
-
-    .sb-masthead__inner {
-        padding-block: var(--sb-space-2);
     }
 
     .hero__plate,
@@ -347,10 +317,6 @@
         right: auto;
         bottom: var(--sb-space-5);
         left: var(--sb-space-4);
-    }
-
-    .spec__kana {
-        font-size: var(--sb-text-xl);
     }
 
     .sb-row,
@@ -399,28 +365,6 @@
     }
 }
 
-@media (max-width: 30rem) {
-    .sb-logo__name {
-        font-size: 1rem;
-    }
-
-    .sb-logo__kana {
-        font-size: 0.75rem;
-    }
-
-    .sb-masthead .sb-seg label {
-        padding: 0.4em 0.7em 0.35em;
-    }
-}
-
-.closing__burst {
-    width: 7rem;
-}
-
-.closing__burst .sb-burst__text {
-    font-size: 1.5rem;
-}
-
 .closing__inner > h2 {
     flex: 1 1 20rem;
 }
@@ -429,6 +373,7 @@
 
 .page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sb-space-9);
     max-width: 64rem;
     padding: var(--sb-space-8) var(--sb-space-5) var(--sb-space-9);
@@ -529,235 +474,39 @@
     margin-inline: 0.35em;
 }
 
-/* ---------- Navbar: a printed plate floating centred over the page ---------- */
-
-.azn-header__bar,
-.azn-header__panel,
-.azn-header__mobile {
-    background: var(--sb-paper);
-    border: var(--sb-rule-heavy) solid var(--sb-navy);
-    border-radius: var(--sb-radius-plate);
-}
-
-.azn-header__bar {
-    padding: 0.4rem 0.45rem 0.4rem 0.6rem;
-}
-
-.nav__logo {
-    margin-inline-end: -1.6rem;
-    transform-origin: left center;
-    scale: 0.82;
-}
-
-.azn-header__trigger {
-    padding: 0.6em 0.85em 0.55em;
-    font: 800 var(--sb-text-sm) / 1 var(--sb-font-label);
-    color: var(--sb-navy);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: none;
-    border: 0;
-    border-radius: var(--sb-radius-pill);
-}
-
-/* Text never sits on a halftone: hover is a solid navy plate with paper text. */
-.azn-header__trigger:hover,
-.azn-header__trigger[aria-expanded="true"] {
-    color: var(--sb-paper);
-    background: var(--sb-navy);
-}
-
-.azn-header__chevron {
-    transition: rotate var(--sb-dur-state) var(--sb-ease-pull);
-}
-
-.azn-header__panel,
-.azn-header__mobile {
-    padding: var(--sb-space-4);
-}
-
-.azn-header__featured {
-    padding: var(--sb-space-4);
-    color: var(--sb-paper);
-    background: var(--sb-navy);
-    border-radius: var(--sb-radius-tag);
-}
-
-.azn-header__featured:hover {
-    background: var(--sb-navy-press);
-}
-
-.azn-header__featured-title {
-    font-family: var(--sb-font-display);
-    font-size: var(--sb-text-lg);
-    line-height: 1.1;
-}
-
-.azn-header__featured-body {
-    font-size: var(--sb-text-sm);
-    line-height: 1.45;
-}
-
-.azn-header__column-title {
-    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
-    color: var(--sb-ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
-
-.azn-header__link {
-    padding: 0.35rem 0.5rem;
-    margin-inline: -0.5rem;
-    font-size: var(--sb-text-sm);
-    color: var(--sb-navy);
-    border-radius: var(--sb-radius-tag);
-}
-
-.azn-header__label {
-    font-weight: 700;
-}
-
-.azn-header__description {
-    font-size: var(--sb-text-xs);
-    line-height: 1.4;
-}
-
-.azn-header__note,
-.azn-footer__note {
-    margin-left: 0.4em;
-    font: 800 var(--sb-text-xs) / 1 var(--sb-font-label);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-/* Hover is a solid navy plate with paper text, never a halftone under text. */
-a.azn-header__link:hover {
-    color: var(--sb-paper);
-    background: var(--sb-navy);
-}
-
-.azn-header__link[aria-current="page"] .azn-header__label {
-    color: var(--sb-red-press);
-}
-
-a.azn-header__link[aria-current="page"]:hover .azn-header__label {
-    color: var(--sb-paper);
-}
-
-.nav__cta {
-    padding: 0.75em 1.2em 0.7em;
-}
-
-.azn-header__toggle {
-    color: var(--sb-navy);
-    background: none;
-    border: var(--sb-rule) solid var(--sb-navy);
-    border-radius: var(--sb-radius-tag);
-}
-
-.azn-header__section,
-.azn-header__mobile > a {
-    padding-bottom: var(--sb-space-3);
-    border-bottom: var(--sb-rule-hair) dotted var(--sb-navy);
-}
-
-.azn-header__summary {
-    font: 800 var(--sb-text-base) / 1.2 var(--sb-font-label);
-    color: var(--sb-navy);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
+/* ---------- Header and footer: the shared azvya.dev skin (azvya-network/brand/network.css) ---------- */
 
 /* Room for the floating bar above every first section */
 main {
     padding-top: 5.25rem;
 }
 
-@media (max-width: 30rem) {
-    .nav__cta {
+/* The wordmark in the header and footer: its height sets its size. */
+.az-nav-logo .sbw {
+    height: 32px;
+}
+
+@media (max-width: 40rem) {
+    .az-nav-logo .sbw {
+        height: 24px;
+    }
+}
+
+@media (max-width: 25rem) {
+    .az-nav-cta {
         display: none;
     }
 }
 
-/* ---------- Footer: SaaS-style link columns ---------- */
-
-.azn-footer {
-    color: var(--sb-paper);
-    background: var(--sb-navy);
-    border-top: var(--sb-rule-heavy) solid var(--sb-navy);
+.azn-footer__brand .sbw {
+    height: 40px;
 }
 
-.azn-footer__inner {
-    max-width: 78rem;
-    padding: var(--sb-space-8) var(--sb-space-5) var(--sb-space-7);
-    margin-inline: auto;
-}
-
-.azn-footer__brand {
-    max-width: 30rem;
-}
-
-.azn-footer__brand p {
-    margin: 0;
-    font-size: var(--sb-text-sm);
-    line-height: 1.55;
-}
-
-.azn-footer__brand .sb-logo {
-    justify-self: start;
-    outline: var(--sb-rule) solid var(--sb-paper);
-}
-
-.azn-footer__title {
-    margin-bottom: var(--sb-space-3);
-    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
-    color: var(--sb-paper);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    opacity: 0.75;
-}
-
-.azn-footer a {
-    font-size: var(--sb-text-sm);
-    color: var(--sb-paper);
-    text-decoration: none;
-}
-
-.azn-footer a:hover,
-.azn-footer a[aria-current="page"] {
-    text-decoration: underline 2px var(--sb-red);
-    text-underline-offset: 0.25em;
-}
-
-.azn-footer__column[data-group="contact"] a,
 .footer__by a {
     font-weight: 700;
-}
-
-.footer__by a {
-    text-decoration: underline 2px var(--sb-red);
+    color: var(--ink);
+    text-decoration: underline 2px var(--red);
     text-underline-offset: 0.25em;
-}
-
-.azn-footer__base {
-    max-width: 78rem;
-    padding: var(--sb-space-4) var(--sb-space-5) var(--sb-space-5);
-    margin-inline: auto;
-    font-size: var(--sb-text-xs);
-    border-top: var(--sb-rule-hair) dotted var(--sb-paper);
-}
-
-.azn-footer__base p {
-    margin: 0;
-}
-
-.footer__lang {
-    display: flex;
-    gap: var(--sb-space-4);
-}
-
-.footer__lang a[aria-current="page"] {
-    font-weight: 800;
 }
 
 /* ---------- Compare: framework picker ---------- */
@@ -793,16 +542,16 @@ main {
     width: 1rem;
     height: 1rem;
     margin: 0;
-    accent-color: var(--sb-red-press);
+    accent-color: var(--ink);
 }
 
+/* A picked framework is lit like the track now playing. */
 .picker__chip:has(input:checked) {
-    background: var(--sb-paper);
-    box-shadow: inset 0 0 0 var(--sb-rule-heavy) var(--sb-red-press);
+    background: var(--haze);
 }
 
 .picker__chip:has(input:focus-visible) {
-    outline: var(--sb-rule) solid var(--sb-red);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -824,7 +573,9 @@ main {
 }
 
 .picker__actions .sb-button {
-    padding: 0.6em 1.1em 0.55em;
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 14px;
 }
 
 .compare-method {
@@ -1234,7 +985,7 @@ main {
 .h2h-crumbs {
     display: flex;
     gap: var(--sb-space-2);
-    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
+    font: 700 var(--sb-text-xs) / 1.2 var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -1244,7 +995,7 @@ main {
 }
 
 .h2h-kicker {
-    font: 800 var(--sb-text-sm) / 1 var(--sb-font-label);
+    font: 700 var(--sb-text-sm) / 1 var(--sb-font-label);
     color: var(--sb-red-press);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -1266,7 +1017,7 @@ main {
 .pairs__badge {
     justify-self: start;
     padding: 0.45em 0.9em 0.4em;
-    font: 800 var(--sb-text-sm) / 1.1 var(--sb-font-label);
+    font: 700 var(--sb-text-sm) / 1.1 var(--sb-font-label);
     color: var(--sb-paper);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -1352,7 +1103,7 @@ main {
 }
 
 .h2h-card dt {
-    font: 800 var(--sb-text-xs) / 1.6 var(--sb-font-label);
+    font: 700 var(--sb-text-xs) / 1.6 var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -1384,7 +1135,7 @@ main {
 
 .h2h-related h3 {
     margin: 0 0 var(--sb-space-3);
-    font: 800 var(--sb-text-sm) / 1.2 var(--sb-font-label);
+    font: 700 var(--sb-text-sm) / 1.2 var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -1520,11 +1271,10 @@ main {
     text-decoration: none;
 }
 
-.guide-card__kana {
-    font-family: var(--sb-font-display);
-    font-size: var(--sb-text-xl);
-    line-height: 1;
-    color: var(--sb-red-press);
+.guide-card__n {
+    font: 700 13px / 1 var(--sb-font-data);
+    color: var(--red-ink);
+    letter-spacing: 0.06em;
 }
 
 .guide-card__title {
@@ -1540,7 +1290,7 @@ main {
 
 .guide-card__open {
     margin-top: var(--sb-space-2);
-    font: 800 var(--sb-text-xs) / 1.2 var(--sb-font-label);
+    font: 700 var(--sb-text-xs) / 1.2 var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-decoration: underline 2px var(--sb-red);
@@ -1548,10 +1298,6 @@ main {
 }
 
 .guide-card:hover {
-    color: var(--sb-paper);
-    background: var(--sb-navy);
-}
-
-.guide-card:hover .guide-card__kana {
-    color: var(--sb-paper);
+    color: var(--sb-navy);
+    background: var(--haze);
 }

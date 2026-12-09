@@ -1,4 +1,4 @@
-// GSAP motion for the home page, in the design system's print language: ink wipes in left to right
+// GSAP motion for the home page, in the Azvya.dev design system's stepped print motion: ink wipes in left to right
 // (the squeegee pull), stamps and dots land in hard steps, requests travel the leader line from oha to the app.
 // Everything is visible without it: GSAP only animates from a hidden state when motion is allowed.
 
@@ -11,7 +11,7 @@ export async function homeMotion(root: HTMLElement): Promise<() => void> {
     ]);
     gsap.registerPlugin(ScrollTrigger);
 
-    const pull = "expo.out"; // closest to cubic-bezier(0.16, 1, 0.3, 1)
+    const pull = "steps(5)"; // the design system's stepped print motion, 12fps
     const ctx = gsap.context(() => {
         // Section heads and plates: wipe in from the left as they enter.
         for (const el of root.querySelectorAll<HTMLElement>("[data-wipe]")) {

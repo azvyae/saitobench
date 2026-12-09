@@ -1,4 +1,6 @@
 <script lang="ts">
+import Balloon from "azvya-network/brand/balloon.svelte";
+import Starburst from "azvya-network/brand/starburst.svelte";
 import { onMount } from "svelte";
 import { CONCURRENCY, ROUTES } from "#lib/bench/contract";
 import AdSlot from "#lib/components/AdSlot.svelte";
@@ -26,7 +28,7 @@ const jsonLd = $derived(
         "@type": "WebSite",
         description: copy.meta.description,
         inLanguage: lang,
-        name: "saitobench",
+        name: "Saitobench",
         publisher: { "@type": "Organization", name: "azvya.dev", url: ORIGIN },
         sameAs: [LINKS.repo],
         url: `${ORIGIN}${hrefOf("/", lang)}`,
@@ -55,7 +57,7 @@ onMount(() => {
 
 <Seo
     description={copy.meta.description}
-    imageAlt="saitobench: {copy.hero.title}"
+    imageAlt="Saitobench: {copy.hero.title}"
     {lang}
     ogKey="home"
     path={hrefOf("/", lang)}
@@ -68,15 +70,6 @@ onMount(() => {
 <div class="home" bind:this={root}>
     <section class="hero home-hero sb-gridpaper" aria-labelledby="home-title">
         <div class="hero__inner">
-            <p
-                class="sb-kana hero__kana"
-                lang="ja"
-                aria-hidden="true"
-                data-pull
-            >
-                サイトベンチ
-            </p>
-
             <div class="hero__body">
                 <div class="hero__intro">
                     <h1 id="home-title">{copy.hero.title}</h1>
@@ -130,32 +123,16 @@ onMount(() => {
                 </div>
             </div>
         </div>
-        <div
-            class="hero__burst sb-burst"
-            aria-hidden="true"
-            data-pop
-            style:--delay="520ms"
+        <Starburst class="hero__star" data-pop="" tone="red"
+            >Open<br>source</Starburst
         >
-            <svg aria-hidden="true" viewBox="0 0 100 100">
-                <use
-                    href="#burst"
-                    fill="#e0333c"
-                    stroke="#1d2a6e"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                />
-            </svg>
-            <span class="sb-burst__text" lang="ja">ガッ!!</span>
-        </div>
     </section>
 
     <div class="page">
         <section class="spec" id="stack" aria-labelledby="stack-h">
             <div class="spec__head" data-wipe>
                 <h2 id="stack-h">{copy.stack.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >スタック</span
-                >
+                <span class="spec__track" aria-hidden="true">01</span>
             </div>
             <p class="spec__lede">{copy.stack.lede}</p>
             <ol class="steps" data-stagger>
@@ -172,9 +149,7 @@ onMount(() => {
         <section class="spec" id="setup" aria-labelledby="setup-h">
             <div class="spec__head" data-wipe>
                 <h2 id="setup-h">{copy.setup.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >セットアップ</span
-                >
+                <span class="spec__track" aria-hidden="true">02</span>
             </div>
             <p class="spec__lede">{copy.setup.lede}</p>
             <ol class="steps" data-stagger>
@@ -191,9 +166,7 @@ onMount(() => {
         <section class="spec" id="routes" aria-labelledby="routes-h">
             <div class="spec__head" data-wipe>
                 <h2 id="routes-h">{copy.routes.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >ルート</span
-                >
+                <span class="spec__track" aria-hidden="true">03</span>
             </div>
             <p class="spec__lede">{copy.routes.lede}</p>
             <ul class="route-cards" data-stagger>
@@ -216,9 +189,7 @@ onMount(() => {
         <section class="spec" id="metrics" aria-labelledby="metrics-h">
             <div class="spec__head" data-wipe>
                 <h2 id="metrics-h">{copy.metrics.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >メトリクス</span
-                >
+                <span class="spec__track" aria-hidden="true">04</span>
             </div>
             <p class="spec__lede">{copy.metrics.lede}</p>
 
@@ -259,9 +230,7 @@ onMount(() => {
         <section class="spec" id="concurrency" aria-labelledby="conc-h">
             <div class="spec__head" data-wipe>
                 <h2 id="conc-h">{copy.concurrency.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >コネクション</span
-                >
+                <span class="spec__track" aria-hidden="true">05</span>
             </div>
             <p class="spec__lede">{copy.concurrency.lede}</p>
             <ul class="levels">
@@ -284,9 +253,7 @@ onMount(() => {
         <section class="spec" id="client" aria-labelledby="client-h">
             <div class="spec__head" data-wipe>
                 <h2 id="client-h">{copy.client.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >ブラウザ</span
-                >
+                <span class="spec__track" aria-hidden="true">06</span>
             </div>
             <p class="spec__lede">{copy.client.lede}</p>
             <ol class="client-steps" data-stagger>
@@ -302,9 +269,7 @@ onMount(() => {
         <section class="spec" id="limits" aria-labelledby="limits-h">
             <div class="spec__head" data-wipe>
                 <h2 id="limits-h">{copy.limits.title}</h2>
-                <span class="spec__kana" lang="ja" aria-hidden="true"
-                    >ゲンカイ</span
-                >
+                <span class="spec__track" aria-hidden="true">07</span>
             </div>
             <ul class="method-list" data-stagger>
                 {#each copy.limits.items as item, i (i)}
@@ -318,17 +283,10 @@ onMount(() => {
 
     <section class="sb-band closing" aria-labelledby="band-title">
         <div class="closing__inner">
-            <div class="sb-burst closing__burst" aria-hidden="true" data-stamp>
-                <svg aria-hidden="true" viewBox="0 0 100 100">
-                    <use
-                        href="#burst"
-                        fill="#c4222c"
-                        stroke="#f4ecd8"
-                        stroke-width="3"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-                <span class="sb-burst__text" lang="ja">ドン!</span>
+            <div class="closing__balloons" aria-hidden="true" data-stamp>
+                <Balloon size={64} />
+                <Balloon color="gold" size={40} />
+                <Balloon color="green" size={28} />
             </div>
             <h2 id="band-title">{copy.band.title}</h2>
             <a

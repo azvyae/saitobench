@@ -150,13 +150,10 @@ const jsonLd = $derived(
 
 <section class="hero guide-hero sb-gridpaper" aria-labelledby="guide-title">
     <div class="hero__inner">
-        <p class="sb-kana hero__kana" lang="ja" aria-hidden="true" data-pull>
-            {topic.kana}
-        </p>
         <div class="hero__body">
             <div class="hero__intro">
                 <nav class="h2h-crumbs" aria-label="Breadcrumb">
-                    <a href={hrefOf("/", lang)}>saitobench</a>
+                    <a href={hrefOf("/", lang)}>Saitobench</a>
                     <span aria-hidden="true">/</span>
                     <a href={hrefOf(GUIDES_PATH, lang)}
                         >{m.guide_crumb({}, o)}</a
@@ -205,7 +202,7 @@ const jsonLd = $derived(
             <section class="spec" aria-labelledby="sec-{i}">
                 <div class="spec__head">
                     <h2 id="sec-{i}">{section.title}</h2>
-                    <span class="spec__kana sb-num guide-label"
+                    <span class="spec__track sb-num guide-label"
                         >{panelLabel(panel)}</span
                     >
                 </div>
@@ -494,9 +491,7 @@ const jsonLd = $derived(
     <section class="spec" id="how" aria-labelledby="how-h">
         <div class="spec__head">
             <h2 id="how-h">{m.guide_how_heading({}, o)}</h2>
-            <span class="spec__kana" lang="ja" aria-hidden="true"
-                >ホウホウ</span
-            >
+            <span class="spec__track" aria-hidden="true">01</span>
         </div>
         <ol class="steps">
             {#each copy.steps as step, i (i)}
@@ -514,9 +509,7 @@ const jsonLd = $derived(
     <section class="spec" aria-labelledby="faq-h">
         <div class="spec__head">
             <h2 id="faq-h">{m.guide_faq_heading({}, o)}</h2>
-            <span class="spec__kana" lang="ja" aria-hidden="true"
-                >シツモン</span
-            >
+            <span class="spec__track" aria-hidden="true">02</span>
         </div>
         <dl class="guide-faq">
             {#each copy.faq as x, i (i)}

@@ -1,0 +1,128 @@
+/* Archivo Black, Archivo and Space Mono, the same latin subsets Dot Dev Studio serves (azvyae/studio scripts/fonts.ts), with metric-matched fallbacks. */
+
+@font-face {
+    font-display: swap;
+    font-family: "Archivo Black";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/saitobench/fonts/archivo-black-400.14bcba69.woff2")
+        format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/saitobench/fonts/archivo-400.30e03c6f.woff2") format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/saitobench/fonts/archivo-700.a8bf8692.woff2") format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 800;
+    src: url("/saitobench/fonts/archivo-800.070281f1.woff2") format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/saitobench/fonts/space-mono-400.e3454bcb.woff2") format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 700;
+    src: url("/saitobench/fonts/space-mono-700.53833ddb.woff2") format("woff2");
+    unicode-range:
+        U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2190-2193,
+        U+2212;
+}
+
+@font-face {
+    ascent-override: 76.01%;
+    descent-override: 18.18%;
+    font-family: "Archivo Black Fallback";
+    font-weight: 400;
+    line-gap-override: 0.00%;
+    size-adjust: 115.51%;
+    src: local("Arial Bold");
+}
+
+@font-face {
+    ascent-override: 89.49%;
+    descent-override: 21.40%;
+    font-family: "Archivo Fallback";
+    font-weight: 400;
+    line-gap-override: 0.00%;
+    size-adjust: 98.11%;
+    src: local("Arial");
+}
+
+@font-face {
+    ascent-override: 90.04%;
+    descent-override: 21.54%;
+    font-family: "Archivo Fallback";
+    font-weight: 700;
+    line-gap-override: 0.00%;
+    size-adjust: 97.51%;
+    src: local("Arial Bold");
+}
+
+@font-face {
+    ascent-override: 85.69%;
+    descent-override: 20.49%;
+    font-family: "Archivo Fallback";
+    font-weight: 800;
+    line-gap-override: 0.00%;
+    size-adjust: 102.47%;
+    src: local("Arial Bold");
+}
+
+@font-face {
+    ascent-override: 109.82%;
+    descent-override: 35.40%;
+    font-family: "Space Mono Fallback";
+    font-weight: 400;
+    line-gap-override: 0.00%;
+    size-adjust: 101.98%;
+    src: local("Courier New");
+}
+
+@font-face {
+    ascent-override: 109.82%;
+    descent-override: 35.40%;
+    font-family: "Space Mono Fallback";
+    font-weight: 700;
+    line-gap-override: 0.00%;
+    size-adjust: 101.98%;
+    src: local("Courier New");
+}

@@ -1,4 +1,4 @@
-// Copy for the home page: why the stack matters when an assistant writes the code, then how saitobench
+// Copy for the home page: why the stack matters when an assistant writes the code, then how Saitobench
 // measures. EN and ID ("kamu"). Wording follows what vibe coders search for ("best tech stack for vibe coding",
 // "tech stack vibe coding").
 // Every figure here comes from the contract (src/lib/bench/contract.ts); no result numbers on this page.
@@ -68,7 +68,7 @@ const en: HomeCopy = {
     },
     hero: {
         compare: "See the benchmarks",
-        lede: "Vibe coding gets an app running in an afternoon, but the stack under it decides how many visitors one small server can hold and what hosting costs once they show up. saitobench runs each web framework alone on 2 CPUs and 2 GB of RAM, sends them all the same load and prints what happens, so you can pick a stack before the first prompt.",
+        lede: "Vibe coding gets an app running in an afternoon, but the stack under it decides how many visitors one small server can hold and what hosting costs once they show up. Saitobench runs each web framework alone on 2 CPUs and 2 GB of RAM, sends them all the same load and prints what happens, so you can pick a stack before the first prompt.",
         method: "How it is measured",
         title: "The best tech stack for vibe coding, measured.",
     },
@@ -85,7 +85,7 @@ const en: HomeCopy = {
     meta: {
         description:
             "Laravel, Next.js, SvelteKit, TanStack Start and more under the same load on a 2 CPU, 2 GB box. Pick the tech stack for your vibe-coded app on numbers.",
-        title: "Best tech stack for vibe coding · saitobench",
+        title: "Best tech stack for vibe coding · Saitobench",
     },
     metrics: {
         cpu: [
@@ -184,7 +184,7 @@ const id: HomeCopy = {
     },
     hero: {
         compare: "Lihat benchmarknya",
-        lede: "Vibe coding bisa bikin app jalan dalam satu sore, tapi tech stack di bawahnya yang menentukan berapa pengunjung yang sanggup ditampung satu server kecil dan berapa biaya hosting begitu mereka datang. saitobench menjalankan tiap framework web sendirian di 2 CPU dan 2 GB RAM, memberi semuanya beban yang sama, lalu mencetak hasilnya, supaya kamu bisa milih stack sebelum prompt pertama.",
+        lede: "Vibe coding bisa bikin app jalan dalam satu sore, tapi tech stack di bawahnya yang menentukan berapa pengunjung yang sanggup ditampung satu server kecil dan berapa biaya hosting begitu mereka datang. Saitobench menjalankan tiap framework web sendirian di 2 CPU dan 2 GB RAM, memberi semuanya beban yang sama, lalu mencetak hasilnya, supaya kamu bisa milih stack sebelum prompt pertama.",
         method: "Cara mengukurnya",
         title: "Tech stack terbaik buat vibe coding, diukur.",
     },
@@ -201,7 +201,7 @@ const id: HomeCopy = {
     meta: {
         description:
             "Laravel, Next.js, SvelteKit, TanStack Start, dan lainnya diuji di mesin 2 CPU, 2 GB yang sama. Pilih tech stack buat app vibe coding kamu dari angkanya.",
-        title: "Tech stack terbaik buat vibe coding · saitobench",
+        title: "Tech stack terbaik buat vibe coding · Saitobench",
     },
     metrics: {
         cpu: [

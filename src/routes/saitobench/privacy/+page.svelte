@@ -24,9 +24,6 @@ const date = $derived(
 
 <section class="hero sb-gridpaper" aria-labelledby="privacy-title">
     <div class="hero__inner">
-        <p class="sb-kana hero__kana" lang="ja" aria-hidden="true">
-            プライバシー
-        </p>
         <div class="hero__body">
             <h1 id="privacy-title">{copy.title}</h1>
             <p class="hero__lede sb-textbox">{copy.intro}</p>

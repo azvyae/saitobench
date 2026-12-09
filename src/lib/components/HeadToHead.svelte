@@ -98,7 +98,7 @@ const jsonLd = $derived(
     {lang}
     ogKey={h2h.slug}
     {path}
-    title="{story.title} · saitobench"
+    title="{story.title} · Saitobench"
     type="article"
 />
 <svelte:head>
@@ -107,12 +107,9 @@ const jsonLd = $derived(
 
 <section class="hero h2h-hero sb-gridpaper" aria-labelledby="h2h-title">
     <div class="hero__inner">
-        <p class="sb-kana hero__kana" lang="ja" aria-hidden="true" data-pull>
-            タイマン
-        </p>
         <div class="hero__body">
             <nav class="h2h-crumbs" aria-label="Breadcrumb">
-                <a href={hrefOf("/", lang)}>saitobench</a>
+                <a href={hrefOf("/", lang)}>Saitobench</a>
                 <span aria-hidden="true">/</span>
                 <a href={hrefOf(BENCHMARKS_PATH, lang)}
                     >{m.crumb_benchmarks({}, o)}</a
@@ -146,7 +143,7 @@ const jsonLd = $derived(
         <section class="spec h2h-route" aria-labelledby="route-{r.route}">
             <div class="spec__head">
                 <h2 id="route-{r.route}">{r.heading}</h2>
-                <span class="spec__kana sb-num">{routeLabel(r.route)}</span>
+                <span class="spec__track sb-num">{routeLabel(r.route)}</span>
             </div>
             {#if routeItems[r.route]}
                 <p class="spec__lede">{routeItems[r.route].body}</p>
@@ -179,7 +176,7 @@ const jsonLd = $derived(
     <section class="spec h2h-route" aria-labelledby="client-h">
         <div class="spec__head">
             <h2 id="client-h">{m.h2h_client_heading({}, o)}</h2>
-            <span class="spec__kana sb-num">/client</span>
+            <span class="spec__track sb-num">/client</span>
         </div>
         {#if h2h.client}
             <div class="sb-plate chart-plate">
@@ -208,7 +205,7 @@ const jsonLd = $derived(
     <section class="spec" aria-labelledby="table-h">
         <div class="spec__head">
             <h2 id="table-h">{m.h2h_table_heading({}, o)}</h2>
-            <span class="spec__kana sb-num">c=1024</span>
+            <span class="spec__track sb-num">c=1024</span>
         </div>
         <div class="sb-table-wrap">
             <table class="sb-table">
