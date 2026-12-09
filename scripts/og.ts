@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import { locales } from "#lib/paraglide/runtime.js";
 import { parseResult } from "#lib/results/markdown";
 import { OG_SIZE, type OgCard, ogCards } from "#lib/results/og";
-import { LOGO } from "../src/lib/components/logo-paths.ts";
+import { logoSvg } from "../src/lib/components/logo-paths.ts";
 
 const root = join(import.meta.dir, "..");
 const fonts = join(root, "static/saitobench/fonts");
@@ -26,8 +26,8 @@ const css = [
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// The Saitobench wordmark in paper ink on the ink bar, the balloon in brand red.
-const wordmark = `<svg viewBox="${LOGO.viewBox}" height="46"><path d="${LOGO.ink}" fill="#ece4d2"/><circle cx="${LOGO.balloon.cx}" cy="${LOGO.balloon.cy}" r="${LOGO.balloon.r}" fill="#cf3427"/><ellipse cx="${LOGO.shine.cx}" cy="${LOGO.shine.cy}" rx="${LOGO.shine.rx}" ry="${LOGO.shine.ry}" fill="#f3c9c2" transform="rotate(-40 ${LOGO.shine.cx} ${LOGO.shine.cy})"/></svg>`;
+// The Saitobench mark in paper ink on the ink bar, the balloon in brand red.
+const wordmark = logoSvg("#ece4d2", 'height="64"');
 
 const balloon = (x: number, y: number, r: number, color: string) =>
     `<i class="b" style="left:${x}px;top:${y}px;width:${r * 2}px;height:${r * 2}px;background:${color}"></i>`;
