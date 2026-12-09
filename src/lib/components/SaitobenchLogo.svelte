@@ -1,39 +1,22 @@
 <script lang="ts">
-import { LOGO } from "./logo-paths";
+import { logoSvg } from "./logo-paths";
 
 /**
- * The Saitobench wordmark (outlined SVG, never live type): ink follows `currentColor`, the balloon stays brand red.
- * Size it with the height of its box.
+ * Saitobench's mark: "dot", the red balloon, "dev", and SAITOBENCH under it, the same family as Dot Dev Studio's
+ * (outlined SVG, never live type). Ink follows `currentColor`, the balloon stays brand red. Size it with the height
+ * of its box.
  */
 let {
     class: className = "",
     label = "Saitobench",
 }: { class?: string; label?: string } = $props();
+
+const svg = $derived(
+    logoSvg("currentColor", `role="img" aria-label="${label}"`),
+);
 </script>
 
-<svg
-    aria-label={label}
-    class={["sbw", className]}
-    role="img"
-    viewBox={LOGO.viewBox}
-    xmlns="http://www.w3.org/2000/svg"
->
-    <path d={LOGO.ink} fill="currentColor" />
-    <circle
-        cx={LOGO.balloon.cx}
-        cy={LOGO.balloon.cy}
-        fill="#cf3427"
-        r={LOGO.balloon.r}
-    />
-    <ellipse
-        cx={LOGO.shine.cx}
-        cy={LOGO.shine.cy}
-        fill="#f3c9c2"
-        rx={LOGO.shine.rx}
-        ry={LOGO.shine.ry}
-        transform="rotate(-40 {LOGO.shine.cx} {LOGO.shine.cy})"
-    />
-</svg>
+<span class={["sbw", className]}>{@html svg}</span>
 
 <style>
 /* Zero specificity, so the header and footer set the height. */
@@ -41,5 +24,10 @@ let {
     display: block;
     width: auto;
     height: 1em;
+    line-height: 0;
+}
+.sbw :global(svg) {
+    height: 100%;
+    width: auto;
 }
 </style>

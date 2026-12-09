@@ -483,13 +483,7 @@ main {
 
 /* The wordmark in the header and footer: its height sets its size. */
 .az-nav-logo .sbw {
-    height: 32px;
-}
-
-@media (max-width: 40rem) {
-    .az-nav-logo .sbw {
-        height: 24px;
-    }
+    height: 40px;
 }
 
 @media (max-width: 25rem) {
@@ -499,7 +493,7 @@ main {
 }
 
 .azn-footer__brand .sbw {
-    height: 40px;
+    height: 56px;
 }
 
 .footer__by a {
