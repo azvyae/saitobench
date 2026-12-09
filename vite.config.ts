@@ -34,8 +34,8 @@ export default defineConfig({
         tailwindcss(),
         paraglideVitePlugin(PARAGLIDE),
         sveltekit({
-            // Prerendered into ./build: pages at build/en/saitobench and build/id/saitobench, the app's own
-            // files under build/saitobench. The azvya.dev Worker forwards all three prefixes here.
+            // Prerendered into ./build: English pages at build/en/saitobench, Indonesian pages and the app's own
+            // files under build/saitobench. The azvya.dev Worker forwards both prefixes here.
             adapter: adapter({
                 assets: "build",
                 fallback: "404.html",
@@ -57,9 +57,9 @@ export default defineConfig({
             prerender: {
                 entries: [
                     "/en/saitobench/",
-                    "/id/saitobench/",
+                    "/saitobench/",
                     "/en/saitobench/privacy/",
-                    "/id/saitobench/privacy/",
+                    "/saitobench/privacy/",
                 ],
             },
         }),

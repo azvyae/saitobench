@@ -266,7 +266,7 @@ describe("committed results", () => {
         if (rest[0] && rest[1])
             expect(lastmodOf(pairPath(rest[0], rest[1]))).toBe("2026-12-01");
         expect(xml).toContain(
-            "<loc>https://azvya.dev/id/saitobench/benchmarks/</loc>",
+            "<loc>https://azvya.dev/saitobench/benchmarks/</loc>",
         );
         expect(xml).toContain('hreflang="x-default"');
     });

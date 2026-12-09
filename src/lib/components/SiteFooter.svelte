@@ -1,7 +1,7 @@
 <script lang="ts">
 import { rememberLocale } from "azvya-network/locale";
 import { page } from "$app/state";
-import { type MenuColumn, NetworkFooter } from "azvya-network";
+import { localePath, type MenuColumn, NetworkFooter } from "azvya-network";
 import SaitobenchLogo from "#lib/components/SaitobenchLogo.svelte";
 import { t } from "#lib/i18n/strings";
 import {
@@ -36,8 +36,12 @@ const columns: MenuColumn[] = $derived(
         <p>{t(lang, "foot.tagline")}</p>
         <p class="footer__by">
             {t(lang, "foot.by")}
-            <a data-sveltekit-reload href="{ORIGIN}/{lang}">Azvya.dev</a>.
-            <a data-sveltekit-reload href="{ORIGIN}/{lang}/studio"
+            <a data-sveltekit-reload href="{ORIGIN}{localePath("/", lang)}"
+                >Azvya.dev</a
+            >.
+            <a
+                data-sveltekit-reload
+                href="{ORIGIN}{localePath("/studio", lang)}"
                 >{t(lang, "foot.studio")}</a
             >
         </p>

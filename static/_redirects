@@ -1,15 +1,15 @@
-# saitobench moved under a locale prefix: azvya.dev/en/saitobench/ and azvya.dev/id/saitobench/.
-# The old addresses keep working with a permanent redirect.
-/saitobench /en/saitobench/ 301
-/saitobench/ /en/saitobench/ 301
-/saitobench/compare /en/saitobench/benchmarks/ 301
-/saitobench/compare/ /en/saitobench/benchmarks/ 301
-/saitobench/id /id/saitobench/ 301
-/saitobench/id/ /id/saitobench/ 301
-/saitobench/id/compare /id/saitobench/benchmarks/ 301
-/saitobench/id/compare/ /id/saitobench/benchmarks/ 301
+# Indonesian pages carry no language prefix (azvya.dev/saitobench/), English ones live under azvya.dev/en/saitobench/.
+# The old addresses keep working with a permanent redirect; azvya.dev answers most of them before they get here.
+/saitobench/compare /saitobench/benchmarks/ 301
+/saitobench/compare/ /saitobench/benchmarks/ 301
+/saitobench/id /saitobench/ 301
+/saitobench/id/ /saitobench/ 301
+/saitobench/id/compare /saitobench/benchmarks/ 301
+/saitobench/id/compare/ /saitobench/benchmarks/ 301
+/id/saitobench /saitobench/ 301
+/id/saitobench/* /saitobench/:splat 301
 # Head-to-head pages moved up from /benchmarks/<a>-vs-<b>/ to /<a>-vs-<b>/.
 /en/saitobench/benchmarks/:pair/ /en/saitobench/:pair/ 301
 /en/saitobench/benchmarks/:pair /en/saitobench/:pair/ 301
-/id/saitobench/benchmarks/:pair/ /id/saitobench/:pair/ 301
-/id/saitobench/benchmarks/:pair /id/saitobench/:pair/ 301
+/saitobench/benchmarks/:pair/ /saitobench/:pair/ 301
+/saitobench/benchmarks/:pair /saitobench/:pair/ 301
