@@ -1,5 +1,5 @@
 // Where Saitobench lives, what the navbar and footer link to. Paths starting with "/" are inside Saitobench and
-// get the locale prefix (/en/saitobench/…, /id/saitobench/…) from Paraglide; full URLs point at azvya.dev or GitHub.
+// get the locale prefix (/en/saitobench/… in English, none in Indonesian: /saitobench/…) from Paraglide; full URLs point at azvya.dev or GitHub.
 
 import { type Framework, frameworkOf } from "#lib/bench/contract";
 import {

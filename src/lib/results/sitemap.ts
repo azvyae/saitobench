@@ -26,7 +26,7 @@ export function sitemapPaths(measured: readonly Framework[]): string[] {
 }
 
 export const localizedUrl = (path: string, locale: string) =>
-    `${SITE_ORIGIN}/${locale}/saitobench${path}`;
+    `${SITE_ORIGIN}${locale === "en" ? "/en" : ""}/saitobench${path}`;
 
 const esc = (s: string) => s.replaceAll("&", "&amp;");
 

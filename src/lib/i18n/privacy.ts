@@ -30,7 +30,7 @@ export const PRIVACY: Record<Lang, PolicyCopy> = {
         description:
             "What Saitobench collects, why, who processes it (Cloudflare, Google AdSense) and your rights over it.",
         effective: "In effect from",
-        intro: "This policy covers saitobench's pages under azvya.dev/en/saitobench and azvya.dev/id/saitobench. Saitobench has no account, form or checkout: you read benchmark results, and that is all the pages do.",
+        intro: "This policy covers saitobench's pages under azvya.dev/saitobench and azvya.dev/en/saitobench. Saitobench has no account, form or checkout: you read benchmark results, and that is all the pages do.",
         sections: [
             {
                 body: [
@@ -82,7 +82,7 @@ export const PRIVACY: Record<Lang, PolicyCopy> = {
         description:
             "Data apa yang dikumpulkan Saitobench, untuk apa, siapa yang ikut memprosesnya (Cloudflare, Google AdSense), dan apa hak kamu.",
         effective: "Berlaku sejak",
-        intro: "Kebijakan ini berlaku untuk halaman Saitobench di azvya.dev/id/saitobench dan azvya.dev/en/saitobench. Saitobench tidak punya akun, formulir, atau checkout. Kamu membaca hasil benchmark, dan cuma itu yang dikerjakan halamannya.",
+        intro: "Kebijakan ini berlaku untuk halaman Saitobench di azvya.dev/saitobench dan azvya.dev/en/saitobench. Saitobench tidak punya akun, formulir, atau checkout. Kamu membaca hasil benchmark, dan cuma itu yang dikerjakan halamannya.",
         sections: [
             {
                 body: [

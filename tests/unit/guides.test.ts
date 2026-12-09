@@ -276,7 +276,9 @@ describe("guides: sitemap and cards", () => {
         const later = sitemapXml({ ...runs, [ids[0] ?? ""]: "2099-01-01" });
         for (const t of TOPICS)
             for (const lang of LANGS) {
-                const loc = `https://azvya.dev/${lang}/saitobench${guidePath(t.slug)}`;
+                const at = (l: string) =>
+                    `https://azvya.dev${l === "en" ? "/en" : ""}/saitobench${guidePath(t.slug)}`;
+                const loc = at(lang);
                 const lastmod = (xml: string) =>
                     xml.match(
                         new RegExp(
@@ -287,7 +289,7 @@ describe("guides: sitemap and cards", () => {
                 expect(lastmod(early)).toBe(GUIDES_UPDATED);
                 expect(lastmod(later)).toBe("2099-01-01");
                 expect(early).toContain(
-                    `hreflang="${lang === "en" ? "id" : "en"}" href="https://azvya.dev/${lang === "en" ? "id" : "en"}/saitobench${guidePath(t.slug)}"`,
+                    `hreflang="${lang === "en" ? "id" : "en"}" href="${at(lang === "en" ? "id" : "en")}"`,
                 );
             }
     });

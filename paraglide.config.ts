@@ -1,8 +1,10 @@
 // Paraglide options, shared by vite.config.ts and scripts/paraglide.ts (which compiles the messages before
 // svelte-check and the unit tests run, outside Vite).
 //
-// Every page lives under a locale prefix: /en/saitobench/… and /id/saitobench/…. Routes are written once under
-// src/routes/saitobench; the reroute hook (src/hooks.ts) maps the localized address onto them.
+// Indonesian pages carry no language prefix and English pages live under /en: /saitobench/… and
+// /en/saitobench/…, as on every azvya.dev product. Routes are written once under src/routes/saitobench; the
+// reroute hook (src/hooks.ts) maps the English address onto them. Old /id/saitobench/… addresses are sent for
+// good to the bare ones by the azvya.dev Worker.
 //
 // The language cookie is the one every azvya.dev product shares (LOCALE_COOKIE in azvya-network/locale):
 // picking a language here also picks it on azvya.dev, and the reverse. It is spelled out because Vite loads
@@ -22,7 +24,7 @@ export const PARAGLIDE = {
         {
             localized: [
                 ["en", "/en/saitobench/:path(.*)?"],
-                ["id", "/id/saitobench/:path(.*)?"],
+                ["id", "/saitobench/:path(.*)?"],
             ],
             pattern: "/saitobench/:path(.*)?",
         },
