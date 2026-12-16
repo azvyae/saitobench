@@ -92,7 +92,7 @@ export interface HeadToHead {
     };
 }
 
-/** Where a head-to-head page lives inside saitobench: right under it, /<lang>/saitobench/<a>-vs-<b>/. */
+/** Where a head-to-head page lives inside Saitobench: at the root, /<a>-vs-<b>/, under /en in English. */
 export function pairPath(a: Framework, b: Framework): string {
     return `/${pairSlug(a, b)}/`;
 }

@@ -1,5 +1,5 @@
 // Social preview cards (Open Graph and Twitter): one 1200×630 image per page and language, drawn by
-// `bun run og` into static/saitobench/og/<lang>/<key>.png. The text on each card comes from here, so
+// `bun run og` into static/og/<lang>/<key>.png. The text on each card comes from here, so
 // the card and the page always say the same thing.
 
 import { FRAMEWORKS } from "#lib/bench/contract";
@@ -11,7 +11,7 @@ import { TOPICS } from "#lib/results/guides";
 import { headToHead, pairSlug, pairsOf } from "#lib/results/headtohead";
 import type { Result } from "#lib/results/markdown";
 import { storyOf } from "#lib/results/story";
-import { BASE, type Lang, ORIGIN } from "#lib/site";
+import { type Lang, ORIGIN } from "#lib/site";
 
 export const OG_SIZE = { height: 630, width: 1200 } as const;
 
@@ -28,7 +28,7 @@ export interface OgCard {
 
 /** Absolute URL of a card's image. */
 export const ogImageUrl = (lang: Lang, key: string) =>
-    `${ORIGIN}${BASE}/og/${lang}/${key}.png`;
+    `${ORIGIN}/og/${lang}/${key}.png`;
 
 /** Every card of the site in one language, from the committed results. */
 export function ogCards(results: Result[], lang: Lang): OgCard[] {

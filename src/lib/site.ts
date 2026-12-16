@@ -1,5 +1,5 @@
 // Where Saitobench lives, what the navbar and footer link to. Paths starting with "/" are inside Saitobench and
-// get the locale prefix (/en/saitobench/… in English, none in Indonesian: /saitobench/…) from Paraglide; full URLs point at azvya.dev or GitHub.
+// get the locale prefix (/en/… in English, none in Indonesian) from Paraglide; full URLs point at azvya.dev or GitHub.
 
 import { type Framework, frameworkOf } from "#lib/bench/contract";
 import {
@@ -9,10 +9,11 @@ import {
     localizeHref,
 } from "#lib/paraglide/runtime.js";
 
-/** Routes live under src/routes/saitobench; the public address puts the locale first (the azvya.dev Worker forwards it). */
-export const BASE = "/saitobench";
+/** Saitobench's own address: Indonesian pages at /, English pages under /en. */
+export const ORIGIN = "https://saitobench.azvya.dev";
 
-export const ORIGIN = "https://azvya.dev";
+/** Azvya Erstevan's personal site, which lists every product: the publisher in structured data, the footer's credit. */
+export const AZVYA_ORIGIN = "https://azvya.dev";
 
 const REPO = "https://github.com/azvyae/saitobench";
 
@@ -219,7 +220,7 @@ export const FOOTER_COLUMNS: { id: string; title: Text; links: NavLink[] }[] = [
 /** Turns a nav href into a real one: inside links get the locale prefix, outside links stay as they are. */
 export function hrefOf(href: string, lang: Lang): string {
     if (!href.startsWith("/")) return href;
-    return localizeHref(`${BASE}${href}`, { locale: lang });
+    return localizeHref(href, { locale: lang });
 }
 
 /** The same page in the other language. */

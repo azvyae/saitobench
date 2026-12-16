@@ -1,5 +1,5 @@
 // The sitemap of every Saitobench page in both languages, with hreflang alternates. Pure, so tests can read it;
-// scripts/sitemap.ts writes it to build/saitobench/sitemap.xml after the build.
+// scripts/sitemap.ts writes it to build/sitemap.xml after the build.
 
 import { FRAMEWORKS, type Framework } from "#lib/bench/contract";
 import { GUIDES_UPDATED } from "#lib/i18n/guides";
@@ -7,7 +7,7 @@ import { PRIVACY_EFFECTIVE } from "#lib/i18n/privacy";
 import { GUIDE_SLUGS, GUIDES_PATH, guidePath } from "#lib/results/guide-paths";
 import { pairPath, pairsOf } from "#lib/results/headtohead";
 
-export const SITE_ORIGIN = "https://azvya.dev";
+export const SITE_ORIGIN = "https://saitobench.azvya.dev";
 export const SITEMAP_LOCALES = ["en", "id"] as const;
 
 /**
@@ -26,7 +26,7 @@ export function sitemapPaths(measured: readonly Framework[]): string[] {
 }
 
 export const localizedUrl = (path: string, locale: string) =>
-    `${SITE_ORIGIN}${locale === "en" ? "/en" : ""}/saitobench${path}`;
+    `${SITE_ORIGIN}${locale === "en" ? "/en" : ""}${path}`;
 
 const esc = (s: string) => s.replaceAll("&", "&amp;");
 

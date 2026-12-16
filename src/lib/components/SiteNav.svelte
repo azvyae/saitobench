@@ -2,7 +2,6 @@
 import { type Menu, NetworkHeader } from "azvya-network";
 import { FRAMEWORKS, plainName } from "#lib/bench/contract";
 import { pairPath } from "#lib/results/headtohead";
-import SaitobenchLogo from "#lib/components/SaitobenchLogo.svelte";
 import { t } from "#lib/i18n/strings";
 import {
     BENCHMARKS_PATH,
@@ -74,16 +73,17 @@ const menus: Menu[] = $derived(
 <NetworkHeader current="saitobench" {lang} {menus}>
     {#snippet logo()}
         <a
-            class="sb-logo az-nav-logo"
+            class="sb-logo nav__logo"
             href={hrefOf("/", lang)}
             aria-label="Saitobench"
         >
-            <SaitobenchLogo />
+            <span class="sb-logo__name">saitobench</span>
+            <span class="sb-logo__kana" lang="ja">サイトベンチ</span>
         </a>
     {/snippet}
     {#snippet end()}
         <a
-            class="az-btn az-btn--sm az-nav-cta"
+            class="sb-button sb-button--red nav__cta"
             href={hrefOf(BENCHMARKS_PATH, lang)}
             >{t(lang, "nav.compare")}</a
         >

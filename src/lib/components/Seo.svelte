@@ -18,7 +18,7 @@ let {
     lang: Lang;
     /** The card's file name: "home", "benchmarks" or a pair slug. */
     ogKey: string;
-    /** The page's own localized path, "/en/saitobench/benchmarks/". */
+    /** The page's own localized path, "/en/benchmarks/". */
     path: string;
     title: string;
     type?: "website" | "article";

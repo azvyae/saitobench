@@ -277,7 +277,7 @@ describe("guides: sitemap and cards", () => {
         for (const t of TOPICS)
             for (const lang of LANGS) {
                 const at = (l: string) =>
-                    `https://azvya.dev${l === "en" ? "/en" : ""}/saitobench${guidePath(t.slug)}`;
+                    `https://saitobench.azvya.dev${l === "en" ? "/en" : ""}${guidePath(t.slug)}`;
                 const loc = at(lang);
                 const lastmod = (xml: string) =>
                     xml.match(

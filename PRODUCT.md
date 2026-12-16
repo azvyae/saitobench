@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-SvelteKit with `adapter-static` (every page prerendered from `benchmarks/*.md`), Bun as runtime and package manager. Deployed later as a Cloudflare Worker serving static assets, connected to the GitHub repo so each merge to `main` redeploys. The repo must stay wrangler-safe (a `wrangler.jsonc` that deploys static assets with no secrets in git).
+SvelteKit with `adapter-static` (every page prerendered from `benchmarks/*.md`), Bun as runtime and package manager. Deployed as a Cloudflare Worker serving static assets on its own address, `https://saitobench.azvya.dev`, connected to the GitHub repo so each merge to `main` redeploys. The repo must stay wrangler-safe (a `wrangler.jsonc` that deploys static assets with no secrets in git).
 
 ## Users
 
@@ -24,7 +24,7 @@ Each run overwrites a markdown file in `benchmarks/`; the site is a static build
 
 ## Guides
 
-Ten landing pages answer the searches a reader types before picking a stack, each in English and Indonesian at `/<lang>/saitobench/guides/<slug>/` (one slug for both languages, as every saitobench address), with a hub at `/guides/` that links them all. Footer link: Benchmark > Guides.
+Ten landing pages answer the searches a reader types before picking a stack, each in Indonesian at `/guides/<slug>/` and in English at `/en/guides/<slug>/` (one slug for both languages, as every Saitobench address), with a hub at `/guides/` that links them all. Footer link: Benchmark > Guides.
 
 | Slug | Search it answers (en / id) | Reads from the results |
 | --- | --- | --- |
@@ -59,12 +59,13 @@ Same hardware limits, same three routes, same load generator for every framework
 - Metrics: RPS, p50, p90, p99 latency, CPU usage, memory usage, client-side processing cost.
 - Concurrency levels: 64, 512, 1024.
 - Site copy in English and Bahasa Indonesia (two locales from the start). Indonesian uses "kamu".
-- Open decisions: exact client-side test method, license, domain.
+- Open decisions: exact client-side test method, license.
 
 ## Brand Commitments
 
-- Name: **Saitobench** ("site bench"), written capitalised in copy.
-- One design for every Azvya.dev product (decided 2026-12-09): Saitobench wears Dot Dev Studio's system from azvya-network (paper, ink and the red balloon, Archivo Black, Archivo and Space Mono, stepped print motion), DESIGN.md. It replaced the earlier Japanese two-ink screenprint look.
+- Name: **Saitobench** (サイトベンチ, "site bench"), written capitalised in copy; the logo lockup sets it lowercase.
+- Visual reference the user made binding: Japanese retro screenprint posters, two inks (red and navy) on paper, halftone dots, grid paper, heavy katakana display type, rounded callout labels, leader lines to circular detail callouts, comic burst lettering, thick navy bars with cream text. Motion style was delegated to the designer.
+- Its own address and its own design system (decided 2026-12-16): every Azvya.dev product is its own website, Worker and repo. Saitobench lives at `https://saitobench.azvya.dev` and wears the screenprint system above (DESIGN.md), not the shared print-poster look it wore from 2026-12-09, which is Dot Dev Studio's.
 
 ## Evidence on Hand
 

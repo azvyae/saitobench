@@ -1,7 +1,6 @@
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import { PARAGLIDE } from "./paraglide.config.ts";
 
@@ -31,36 +30,28 @@ function urlPatternOnDemand(): Plugin {
 export default defineConfig({
     plugins: [
         urlPatternOnDemand(),
-        tailwindcss(),
         paraglideVitePlugin(PARAGLIDE),
         sveltekit({
-            // Prerendered into ./build: English pages at build/en/saitobench, Indonesian pages and the app's own
-            // files under build/saitobench. The azvya.dev Worker forwards both prefixes here.
+            // Prerendered into ./build, served at saitobench.azvya.dev: Indonesian pages at the root, English pages
+            // under build/en, the app's own files in build/_app.
             adapter: adapter({
                 assets: "build",
                 fallback: "404.html",
                 pages: "build",
                 strict: true,
             }),
-            appDir: "saitobench/_app",
             compilerOptions: {
                 runes: ({ filename }) =>
                     filename.split(/[/\\]/).includes("node_modules")
                         ? undefined
                         : true,
             },
-            // The whole stylesheet (about 66 KB, 13 KB gzipped, with Tailwind and the shared Azvya.dev design system)
-            // goes inline in every page, so the first paint waits on no request.
-            inlineStyleThreshold: 80_000,
-            // Crawling starts from both localized home pages; every other page is linked from them, except the
-            // privacy policy, whose footer link is an absolute azvya.dev URL the crawler doesn't follow.
+            // The whole stylesheet (about 45 KB) goes inline in every page, so the first paint waits on no request.
+            inlineStyleThreshold: 64_000,
+            // Crawling starts from both localized home pages; every other page is linked from them. The privacy
+            // policy is listed too: its footer link comes from azvya-network, not from this repo.
             prerender: {
-                entries: [
-                    "/en/saitobench/",
-                    "/saitobench/",
-                    "/en/saitobench/privacy/",
-                    "/saitobench/privacy/",
-                ],
+                entries: ["/en/", "/", "/en/privacy/", "/privacy/"],
             },
         }),
     ],

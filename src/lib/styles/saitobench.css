@@ -1,7 +1,6 @@
 /*
- * Saitobench's components (charts, tables, the compare tool), drawn in the Azvya.dev design system:
- * ink rules on paper, the 3px print corner, the hard print shadow and stepped motion. Import after tokens.css.
- * Class prefix: sb-.
+ * saitobench components. Import after tokens.css.
+ * Class prefix: sb-. Every component is drawn in two inks on paper.
  */
 
 /* ---------- Base and browser surfaces ---------- */
@@ -30,13 +29,14 @@ body {
 }
 
 ::selection {
-    color: var(--ink);
-    background: var(--balloon-gold);
+    color: var(--sb-paper);
+    background: var(--sb-red);
 }
 
 :focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline: var(--sb-rule) solid var(--sb-red);
+    outline-offset: 3px;
+    border-radius: var(--sb-radius-tag);
 }
 
 a {
@@ -59,14 +59,8 @@ h3 {
     font-family: var(--sb-font-display);
     font-weight: 400;
     line-height: var(--sb-leading-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
-}
-
-/* Page titles are the poster line: Archivo Black in capitals. */
-h1 {
-    text-transform: uppercase;
-    letter-spacing: -0.025em;
 }
 
 p {
@@ -99,42 +93,90 @@ samp {
 /* ---------- Grounds ---------- */
 
 .sb-gridpaper {
-    /* The sheet itself: plain paper stock (the shared system prints no grid). */
+    /* navy ink grid, printed as a dotted rule so display type stays on top */
     background-color: var(--sb-paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 .5H32M.5 0V32' stroke='%231d2a6e' stroke-width='1' stroke-dasharray='1.5 2.5' fill='none'/%3E%3C/svg%3E");
+    background-size: var(--sb-grid-size) var(--sb-grid-size);
 }
 
 /* The poster frame: a heavy navy rule with rounded corners */
 .sb-plate {
     position: relative;
     background: var(--sb-paper);
-    border: var(--sb-rule) solid var(--sb-navy);
-    border-radius: 0;
+    border: var(--sb-rule-heavy) solid var(--sb-navy);
+    border-radius: var(--sb-radius-plate);
 }
 
-/* A plate that is a link lifts off the sheet onto its hard shadow, in two frames. */
-a.sb-plate {
-    transition:
-        transform 0.12s steps(2),
-        box-shadow 0.12s steps(2);
+/* ---------- Masthead (thick navy bar) ---------- */
+
+.sb-masthead {
+    color: var(--sb-on-ink);
+    background: var(--sb-navy);
+    border-bottom: var(--sb-rule-heavy) solid var(--sb-red);
 }
 
-a.sb-plate:hover {
-    box-shadow: var(--shadow-print);
-    transform: translate(-3px, -3px);
+.sb-masthead__inner {
+    display: flex;
+    gap: var(--sb-space-5);
+    align-items: center;
+    max-width: 78rem;
+    padding: var(--sb-space-3) var(--sb-space-5);
+    margin-inline: auto;
 }
 
-/* Logo: the Saitobench wordmark, outlined from Archivo Black, the red balloon as the dot of the i. */
+.sb-masthead nav {
+    display: flex;
+    gap: var(--sb-space-5);
+    margin-inline-start: auto;
+}
+
+.sb-masthead nav a {
+    font-family: var(--sb-font-label);
+    font-size: var(--sb-text-sm);
+    font-weight: 800;
+    color: var(--sb-on-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration-color: transparent;
+}
+
+.sb-masthead nav a:hover,
+.sb-masthead nav a[aria-current="page"] {
+    color: var(--sb-on-ink);
+    text-decoration-color: var(--sb-red);
+}
+
+/* Logo lockup: cream pill with the name, red block with the kana */
 .sb-logo {
     display: inline-flex;
-    align-items: center;
-    color: var(--ink);
+    align-items: stretch;
+    overflow: hidden;
+    line-height: 1;
     text-decoration: none;
+    border: var(--sb-rule) solid var(--sb-paper);
+    border-radius: var(--sb-radius-pill);
 }
 
-.sb-logo svg {
-    display: block;
-    width: auto;
-    height: 1.75rem;
+.sb-logo__name {
+    padding: 0.45em 0.7em 0.45em 0.85em;
+    font-family: var(--sb-font-display);
+    font-size: 1.125rem;
+    color: var(--sb-navy);
+    background: var(--sb-paper);
+}
+
+.sb-logo__kana {
+    display: flex;
+    align-items: center;
+    padding: 0.55em 0.85em 0.5em 0.7em;
+    font-family: var(--sb-font-display);
+    font-size: 0.875rem;
+    color: var(--sb-paper);
+    background: var(--sb-red-press);
+}
+
+.sb-masthead .sb-logo:hover .sb-logo__name {
+    color: var(--sb-red-press);
 }
 
 /* ---------- Labels: pills, tags, stamps ---------- */
@@ -143,14 +185,17 @@ a.sb-plate:hover {
     display: inline-flex;
     gap: 0.5em;
     align-items: center;
-    padding: 6px 10px;
-    font: 700 12px / 1 var(--sb-font-data);
+    padding: 0.6em 1.1em 0.55em;
+    font-family: var(--sb-font-label);
+    font-size: var(--sb-text-sm);
+    font-weight: 800;
+    line-height: 1;
     color: var(--sb-navy);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     white-space: nowrap;
     background: var(--sb-paper);
-    border: 1.5px solid var(--sb-navy);
+    border: var(--sb-rule) solid var(--sb-navy);
     border-radius: var(--sb-radius-pill);
 }
 
@@ -169,21 +214,20 @@ a.sb-plate:hover {
     display: inline-flex;
     gap: 0.45em;
     align-items: baseline;
-    font-family: var(--sb-font-body);
+    font-family: var(--sb-font-label);
     font-size: var(--sb-text-sm);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
     color: var(--sb-navy);
 }
 
-/* Each framework is a balloon in its own ink. */
 .sb-tag__swatch {
     flex: none;
     align-self: center;
-    width: 0.95em;
-    height: 0.95em;
-    border: 1.5px solid var(--sb-navy);
-    border-radius: 999px;
+    width: 1.05em;
+    height: 1.05em;
+    border: 2px solid var(--sb-navy);
+    border-radius: 3px;
 }
 
 .sb-tag__ver {
@@ -200,9 +244,9 @@ a.sb-plate:hover {
     gap: 0.1em;
     align-items: center;
     padding: 0.45em 0.8em 0.4em;
-    font-family: var(--sb-font-data);
+    font-family: var(--sb-font-label);
     font-size: var(--sb-text-xs);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.1;
     color: var(--sb-red-press);
     text-transform: uppercase;
@@ -213,6 +257,12 @@ a.sb-plate:hover {
     border: var(--sb-rule) solid var(--sb-red);
     border-radius: var(--sb-radius-tag);
     rotate: -4deg;
+}
+
+.sb-stamp__kana {
+    font-family: var(--sb-font-display);
+    font-size: 1.05em;
+    letter-spacing: 0.04em;
 }
 
 /* Method strip: hardware caps travel with every number */
@@ -231,10 +281,11 @@ a.sb-plate:hover {
     overflow: hidden;
     font-family: var(--sb-font-data);
     font-size: var(--sb-text-xs);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--sb-navy);
+    background: var(--sb-screen-navy);
     background-color: var(--sb-paper);
-    border: 1.5px solid var(--sb-navy);
+    border: 2px solid var(--sb-navy);
     border-radius: var(--sb-radius-tag);
 }
 
@@ -254,53 +305,65 @@ a.sb-plate:hover {
 
 .sb-button {
     display: inline-flex;
-    gap: var(--space-2);
+    gap: 0.6em;
     align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: var(--space-3) var(--space-5);
-    font: 700 15px / 1 var(--sb-font-body);
-    color: var(--on-red);
-    letter-spacing: 0.01em;
-    white-space: nowrap;
+    padding: 0.95em 1.5em 0.9em;
+    font-family: var(--sb-font-label);
+    font-size: var(--sb-text-sm);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--sb-paper);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     text-decoration: none;
     cursor: pointer;
-    background: var(--red-ink);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius-sm);
+    background: var(--sb-navy);
+    border: var(--sb-rule) solid var(--sb-navy);
+    border-radius: var(--sb-radius-pill);
     transition:
-        transform 0.12s steps(2),
-        box-shadow 0.12s steps(2);
+        background-color var(--sb-dur-feedback) linear,
+        color var(--sb-dur-feedback) linear,
+        translate var(--sb-dur-feedback) var(--sb-ease-pull);
 }
 
-/* The print jump: the button lifts off the sheet onto its hard shadow. */
 .sb-button:hover {
-    color: var(--on-red);
-    box-shadow: var(--shadow-print);
-    transform: translate(-2px, -2px);
+    color: var(--sb-paper);
+    background: var(--sb-navy-press);
 }
 
+/* Pressing the button presses the ink down a pixel */
 .sb-button:active {
-    box-shadow: none;
-    transform: translate(0, 0);
+    translate: 0 1px;
 }
 
 .sb-button--red {
-    background: var(--red-ink);
+    background: var(--sb-red-press);
+    border-color: var(--sb-red-press);
 }
 
-.sb-button--outline,
+.sb-button--red:hover {
+    background: var(--sb-red-deep);
+    border-color: var(--sb-red-deep);
+}
+
+.sb-button--outline {
+    color: var(--sb-navy);
+    background: var(--sb-paper);
+}
+
 .sb-button--outline:hover {
-    color: var(--ink);
-    background: transparent;
+    color: var(--sb-paper);
+    background: var(--sb-navy);
 }
 
 .sb-button:disabled,
 .sb-button[aria-disabled="true"] {
+    color: var(--sb-ink-soft);
     cursor: not-allowed;
-    box-shadow: none;
-    opacity: 0.45;
-    transform: none;
+    background: var(--sb-paper-deep);
+    border-color: var(--sb-ink-soft);
+    border-style: dashed;
+    translate: none;
 }
 
 .sb-button svg {
@@ -321,7 +384,7 @@ a.sb-plate:hover {
 
 .sb-seg--wrap {
     flex-wrap: wrap;
-    border-radius: var(--sb-radius-pill);
+    border-radius: 1.4rem;
 }
 
 .sb-seg input {
@@ -334,7 +397,7 @@ a.sb-plate:hover {
     padding: 0.5em 0.95em 0.45em;
     font-family: var(--sb-font-data);
     font-size: var(--sb-text-sm);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.1;
     color: var(--sb-navy);
     white-space: nowrap;
@@ -356,12 +419,12 @@ a.sb-plate:hover {
 }
 
 .sb-seg input:focus-visible + label {
-    outline: 2px solid var(--focus);
+    outline: var(--sb-rule) solid var(--sb-red);
     outline-offset: 2px;
 }
 
 .sb-seg--label label {
-    font-family: var(--sb-font-data);
+    font-family: var(--sb-font-label);
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -384,7 +447,54 @@ a.sb-plate:hover {
     background: var(--sb-red-press);
 }
 
-/* ---------- Section heading ---------- */
+/* ---------- Kana column and misregistration ---------- */
+
+.sb-kana {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-size: var(--sb-text-kana);
+    line-height: 0.92;
+    color: var(--sb-red);
+    letter-spacing: -0.04em;
+    /* The navy plate sits a few pixels out of register */
+    text-shadow: 0.035em 0.03em 0 var(--sb-navy);
+    user-select: none;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+}
+
+.sb-kana--h {
+    writing-mode: horizontal-tb;
+}
+
+/* ---------- Burst (section opener) ---------- */
+
+.sb-burst {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 7.5rem;
+    aspect-ratio: 1;
+}
+
+.sb-burst svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sb-burst__text {
+    position: relative;
+    font-family: var(--sb-font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--sb-paper);
+    white-space: nowrap;
+    rotate: -8deg;
+}
 
 .sb-heading {
     display: flex;
@@ -420,7 +530,7 @@ a.sb-plate:hover {
     inset: 6px;
     z-index: -1;
     content: "";
-    background: var(--sb-paper-deep);
+    background: var(--sb-screen-navy);
     border-radius: 50%;
     -webkit-mask: radial-gradient(circle at 50% 50%, transparent 52%, #000 53%);
     mask: radial-gradient(circle at 50% 50%, transparent 52%, #000 53%);
@@ -434,16 +544,16 @@ a.sb-plate:hover {
 .sb-callout__value {
     font-family: var(--sb-font-data);
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.1;
     color: var(--sb-navy);
 }
 
 .sb-callout__label {
     max-width: 7.5em;
-    font-family: var(--sb-font-data);
+    font-family: var(--sb-font-label);
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     color: var(--sb-red-press);
     text-transform: uppercase;
@@ -503,9 +613,9 @@ a.sb-plate:hover {
 /* Which way is better, on its own line under the title */
 .sb-chart__better {
     flex-basis: 100%;
-    font-family: var(--sb-font-data);
+    font-family: var(--sb-font-label);
     font-size: var(--sb-text-xs);
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.04em;
 }
 
@@ -539,7 +649,7 @@ a.sb-plate:hover {
     min-width: 3px;
     height: 100%;
     border: var(--sb-rule) solid var(--sb-navy);
-    border-radius: 0;
+    border-radius: 0 var(--sb-radius-pill) var(--sb-radius-pill) 0;
     transform-origin: left center;
 }
 
@@ -547,13 +657,13 @@ a.sb-plate:hover {
     padding-inline-start: 0.6em;
     font-family: var(--sb-font-data);
     font-size: var(--sb-text-sm);
-    font-weight: 700;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
     color: var(--sb-navy);
     white-space: nowrap;
 }
 
-/* Series fills: one balloon ink per framework, the seventh hatched so it still reads without colour */
+/* Series fills: print treatments, readable in grayscale */
 [data-series="1"] {
     background: var(--sb-series-1);
 }
@@ -720,12 +830,12 @@ a.sb-plate:hover {
 }
 
 .sb-table thead th {
-    font-family: var(--sb-font-data);
+    font-family: var(--sb-font-label);
     font-size: var(--sb-text-xs);
-    font-weight: 700;
+    font-weight: 800;
     color: var(--sb-paper);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     background: var(--sb-navy);
     border-bottom: 0;
 }
@@ -796,7 +906,7 @@ a.sb-plate:hover {
     background: var(--sb-navy);
 }
 
-/* ---------- Motion: ink printed in stepped frames ---------- */
+/* ---------- Motion: the squeegee pull ---------- */
 
 @keyframes sb-pull {
     from {
@@ -831,10 +941,25 @@ a.sb-plate:hover {
     }
 }
 
+@keyframes sb-register {
+    from {
+        text-shadow: 0.11em 0.09em 0 var(--sb-navy);
+    }
+    to {
+        text-shadow: 0.035em 0.03em 0 var(--sb-navy);
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .sb-motion [data-pull] {
         animation: sb-pull var(--sb-dur-pull) var(--sb-ease-pull) both;
         animation-delay: calc(var(--i, 0) * var(--sb-stagger));
+    }
+
+    .sb-motion .sb-kana[data-pull] {
+        animation:
+            sb-pull 760ms var(--sb-ease-pull) both,
+            sb-register 900ms 260ms steps(4, end) both;
     }
 
     .sb-motion [data-pop] {

@@ -104,7 +104,7 @@ describe("pairs", () => {
 });
 
 describe("where head-to-heads live and which ones are listed", () => {
-    test("a head-to-head sits right under saitobench, not under /benchmarks", () => {
+    test("a head-to-head sits at the root of Saitobench, not under /benchmarks", () => {
         expect(pairPath(fw("sveltekit-node"), fw("nextjs"))).toBe(
             "/sveltekit-node-vs-nextjs/",
         );
@@ -256,7 +256,7 @@ describe("committed results", () => {
         const lastmodOf = (path: string) =>
             xml.match(
                 new RegExp(
-                    `<loc>https://azvya.dev/en/saitobench${path}</loc>\\s*<lastmod>([\\d-]+)</lastmod>`,
+                    `<loc>https://saitobench.azvya.dev/en${path}</loc>\\s*<lastmod>([\\d-]+)</lastmod>`,
                 ),
             )?.[1];
         expect(lastmodOf("/")).toBe("2026-12-07");
@@ -266,7 +266,7 @@ describe("committed results", () => {
         if (rest[0] && rest[1])
             expect(lastmodOf(pairPath(rest[0], rest[1]))).toBe("2026-12-01");
         expect(xml).toContain(
-            "<loc>https://azvya.dev/saitobench/benchmarks/</loc>",
+            "<loc>https://saitobench.azvya.dev/benchmarks/</loc>",
         );
         expect(xml).toContain('hreflang="x-default"');
     });
