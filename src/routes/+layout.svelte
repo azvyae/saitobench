@@ -1,5 +1,8 @@
 <script lang="ts">
-import "../app.css";
+import "#lib/styles/tokens.css";
+import "#lib/styles/saitobench.css";
+import "azvya-network/layout.css";
+import "#lib/styles/site.css";
 import { ADSENSE_CLIENT, hasAnyAdSlot } from "#lib/ads";
 import Icons from "#lib/components/Icons.svelte";
 import SiteFooter from "#lib/components/SiteFooter.svelte";

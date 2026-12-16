@@ -35,7 +35,9 @@ const pairs = $derived(
     <section class="spec pairs" aria-labelledby="pairs-h" id="head-to-head">
         <div class="spec__head">
             <h2 id="pairs-h">{m.h2h_index_heading({}, o)}</h2>
-            <span class="spec__track" aria-hidden="true">01</span>
+            <span class="spec__kana" lang="ja" aria-hidden="true"
+                >タイマン</span
+            >
         </div>
         <p class="spec__lede">{m.h2h_index_lede({}, o)}</p>
         <ul class="pairs__list">

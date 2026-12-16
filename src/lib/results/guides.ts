@@ -67,6 +67,8 @@ export type Pair = readonly [string, string];
 
 export interface Topic {
     slug: string;
+    /** Katakana printed behind the hero, as on every other page. */
+    kana: string;
     /** One panel per section of the copy, in order. */
     panels: Panel[];
     /** Head-to-head pages linked from the related block, as framework ids in suite order. */
@@ -493,6 +495,7 @@ const pairOrBenchmarks = (results: readonly Result[], a: string, b: string) =>
 
 export const TOPICS: Topic[] = [
     {
+        kana: "バイブ",
         pairs: [
             ["sveltekit-node", "nextjs"],
             ["tanstack-start", "nextjs"],
@@ -539,6 +542,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "サイソク",
         pairs: [
             ["laravel-rust", "sveltekit-bun"],
             ["vite-svelte", "sveltekit-node"],
@@ -595,6 +599,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "サース",
         pairs: [
             ["laravel-php", "nextjs"],
             ["laravel-php", "sveltekit-node"],
@@ -635,6 +640,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "ランタイム",
         pairs: [
             ["sveltekit-node", "sveltekit-bun"],
             ["sveltekit-bun", "sveltekit-bun-isr"],
@@ -706,6 +712,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "キャパ",
         pairs: [
             ["laravel-php", "laravel-go"],
             ["sveltekit-node", "sveltekit-bun"],
@@ -760,6 +767,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "ララベル",
         pairs: [
             ["laravel-php", "nextjs"],
             ["laravel-php", "sveltekit-node"],
@@ -842,6 +850,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "ウェブアプリ",
         pairs: [
             ["sveltekit-node", "nextjs"],
             ["tanstack-start", "nextjs"],
@@ -882,6 +891,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "フロント",
         pairs: [
             ["tanstack-start", "nextjs"],
             ["vite-svelte", "sveltekit-node"],
@@ -923,6 +933,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "ソクテイ",
         pairs: [
             ["sveltekit-node", "nextjs"],
             ["laravel-php", "laravel-go"],
@@ -966,6 +977,7 @@ export const TOPICS: Topic[] = [
         },
     },
     {
+        kana: "プロンプト",
         pairs: [
             ["sveltekit-node", "nextjs"],
             ["tanstack-start", "nextjs"],

@@ -22,6 +22,7 @@ frameworks/      one folder per framework app, each with a Dockerfile (gitignore
 benchmarks/      one markdown result per framework, overwritten on every run
 scripts/bench.ts the runner
 src/             the static site, built from benchmarks/*.md
+design/          the design system specimen (tokens, components, fonts)
 ```
 
 ## Run it
@@ -41,24 +42,24 @@ bun run bench                        # every app found in frameworks/
 ## Site
 
 ```bash
-bun run dev      # http://localhost:5173/en/saitobench/
+bun run dev      # http://localhost:5173/ (English at /en/)
 bun run build    # static output in ./build
 bun run og       # redraw the social preview cards after results change
 ```
 
-The site is prerendered from `benchmarks/*.md`. Pages are localized by [Paraglide](https://paraglidejs.com): Indonesian at **azvya.dev/saitobench/** without a prefix, English at **azvya.dev/en/saitobench/** (locally http://localhost:5173/en/saitobench/). The app's own files are under `/saitobench/` (`/saitobench/_app`, fonts, `sitemap.xml`).
+The site is prerendered from `benchmarks/*.md`. Pages are localized by [Paraglide](https://paraglidejs.com): Indonesian at **saitobench.azvya.dev/** without a prefix, English at **saitobench.azvya.dev/en/** (locally http://localhost:5173/en/). The app's own files sit at the root (`/_app`, `/fonts`, `/og`, `sitemap.xml`, `robots.txt`).
 
 | Page | Path |
 | --- | --- |
-| Method | `/<lang>/saitobench/` |
-| Benchmarks (every framework, every route, the six newest head-to-heads) | `/<lang>/saitobench/benchmarks/` |
-| Head to head, one per pair of measured frameworks, with a written verdict and links to the other matchups of both frameworks | `/<lang>/saitobench/<a>-vs-<b>/` |
+| Method | `/`, `/en/` |
+| Benchmarks (every framework, every route, the six newest head-to-heads) | `/benchmarks/`, `/en/benchmarks/` |
+| Head to head, one per pair of measured frameworks, with a written verdict and links to the other matchups of both frameworks | `/<a>-vs-<b>/`, `/en/<a>-vs-<b>/` |
 
-Each head-to-head page is generated from the two result files: the verdict (tie, slight edge, clear win, far ahead, another class) comes from `src/lib/results/headtohead.ts` and the sentences from `messages/{en,id}.json` (`h2h_*`), so rerunning a framework rewrites every page it appears on. The navbar's Frameworks menu lists every framework's benchmarks and a hand-picked set of popular head-to-heads (`POPULAR_PAIRS` in `src/lib/site.ts`). Every chart says which way is better and prints the best value in solid red. The language switch lives in the footer only. Saitobench's own privacy policy (`/<lang>/saitobench/privacy/`, copy in `src/lib/i18n/privacy.ts`) covers Cloudflare, Google AdSense and the language cookie; the footer links to it from azvya-network. `bun run build` also writes `build/saitobench/sitemap.xml` with every page in both languages and hreflang alternates; azvya.dev's `robots.txt` points at it. The old addresses (`/id/saitobench/…`, `/saitobench/compare/`, `/saitobench/id/…`, `…/saitobench/benchmarks/<a>-vs-<b>/`) redirect through `static/_redirects`; azvya.dev answers most of them first, and sends a visitor whose language cookie names the other language to the same page in theirs.
+Each head-to-head page is generated from the two result files: the verdict (tie, slight edge, clear win, far ahead, another class) comes from `src/lib/results/headtohead.ts` and the sentences from `messages/{en,id}.json` (`h2h_*`), so rerunning a framework rewrites every page it appears on. The navbar's Frameworks menu lists every framework's benchmarks and a hand-picked set of popular head-to-heads (`POPULAR_PAIRS` in `src/lib/site.ts`). Every chart says which way is better and prints the best value in solid red. The language switch lives in the footer only. Saitobench's own privacy policy (`/privacy/` and `/en/privacy/`, copy in `src/lib/i18n/privacy.ts`) covers Cloudflare, Google AdSense and the language cookie; the footer links to it from azvya-network. `bun run build` also writes `build/sitemap.xml` with every page in both languages and hreflang alternates; `static/robots.txt` points at it. The old addresses under `azvya.dev/saitobench/…` and `azvya.dev/en/saitobench/…` are redirected for good by the azvya.dev Worker; the paths that had moved before that (`/compare/`, `/id/…`, `/benchmarks/<a>-vs-<b>/`) redirect through `static/_redirects`.
 
-The language choice is one cookie for every azvya.dev product (`AZVYA_LOCALE`, from `azvya-network/locale`), so picking Indonesian here also means Indonesian on azvya.dev. Every page carries a canonical URL, hreflang alternates, Open Graph and Twitter tags (`src/lib/components/Seo.svelte`) and a 1200×630 preview card in its own language. The cards are PNGs in `static/saitobench/og/<lang>/`, drawn with Playwright by `bun run og`; run it after a bench changes results (a unit test fails when a page has no card).
+The language choice is a cookie with the name every azvya.dev product uses (`AZVYA_LOCALE`, from `azvya-network/locale`); each product is its own host, so each site remembers its own choice. Every page carries a canonical URL, hreflang alternates, Open Graph and Twitter tags (`src/lib/components/Seo.svelte`) and a 1200×630 preview card in its own language. The cards are PNGs in `static/og/<lang>/`, drawn with Playwright by `bun run og`; run it after a bench changes results (a unit test fails when a page has no card).
 
-It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets); the azvya.dev Worker forwards `/saitobench*` and `/en/saitobench*` to it through a service binding.
+It deploys as a Cloudflare Worker serving static assets (`wrangler.jsonc`, no bindings or secrets) on its own custom domain, `saitobench.azvya.dev`. The header and footer are the headless `NetworkHeader` and `NetworkFooter` from [azvya-network](https://github.com/azvyae/azvya-network) with Saitobench's own skin; the look is Saitobench's own design system ([DESIGN.md](DESIGN.md)).
 
 ## Contribute
 

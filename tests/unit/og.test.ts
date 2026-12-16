@@ -27,12 +27,7 @@ describe("social preview cards", () => {
             const cards = ogCards(results, lang);
             expect(cards.length).toBe(sitemapPaths(measured).length);
             for (const card of cards) {
-                const file = join(
-                    root,
-                    "static/saitobench/og",
-                    lang,
-                    `${card.key}.png`,
-                );
+                const file = join(root, "static/og", lang, `${card.key}.png`);
                 expect(existsSync(file)).toBe(true);
                 // PNG header: width and height at bytes 16..24.
                 const png = readFileSync(file);
@@ -46,17 +41,17 @@ describe("social preview cards", () => {
         }
     });
 
-    test("cards speak the page's language and live on azvya.dev", () => {
+    test("cards speak the page's language and live on Saitobench's own address", () => {
         const [en] = ogCards(results, "en");
         const [id] = ogCards(results, "id");
         expect(en.title).not.toBe(id.title);
         expect(ogImageUrl("id", "home")).toBe(
-            "https://azvya.dev/saitobench/og/id/home.png",
+            "https://saitobench.azvya.dev/og/id/home.png",
         );
     });
 });
 
-test("the language cookie is the one every azvya.dev product shares", () => {
+test("the language cookie has the name every azvya.dev product uses", () => {
     expect(PARAGLIDE.cookieName).toBe(LOCALE_COOKIE);
     expect(PARAGLIDE.strategy).toEqual(["url", "baseLocale"]);
 });

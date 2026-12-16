@@ -17,6 +17,7 @@ const guides = $derived(
     TOPICS.map((t) => ({
         card: GUIDE_COPY[t.slug][lang].card,
         href: hrefOf(guidePath(t.slug), lang),
+        kana: t.kana,
         slug: t.slug,
     })),
 );
@@ -71,6 +72,9 @@ const jsonLd = $derived(
 
 <section class="hero guide-hero sb-gridpaper" aria-labelledby="guides-title">
     <div class="hero__inner">
+        <p class="sb-kana hero__kana" lang="ja" aria-hidden="true" data-pull>
+            ガイド
+        </p>
         <div class="hero__body">
             <div class="hero__intro">
                 <nav class="h2h-crumbs" aria-label="Breadcrumb">
@@ -91,17 +95,20 @@ const jsonLd = $derived(
     <section class="spec" aria-labelledby="list-h">
         <div class="spec__head">
             <h2 id="list-h">{m.guide_crumb({}, o)}</h2>
-            <span class="spec__track" aria-hidden="true">01</span>
+            <span class="spec__kana" lang="ja" aria-hidden="true">ガイド</span>
         </div>
         {#each copy.intro as p, i (i)}
             <p class="spec__lede">{p}</p>
         {/each}
         <ul class="guide-cards">
-            {#each guides as g, i (g.slug)}
+            {#each guides as g (g.slug)}
                 <li>
                     <a class="sb-plate guide-card" href={g.href}>
-                        <span class="guide-card__n sb-num" aria-hidden="true"
-                            >{String(i + 1).padStart(2, "0")}</span
+                        <span
+                            class="guide-card__kana"
+                            lang="ja"
+                            aria-hidden="true"
+                            >{g.kana}</span
                         >
                         <span class="guide-card__title">{g.card.title}</span>
                         <span class="guide-card__line">{g.card.line}</span>

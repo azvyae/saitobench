@@ -3,7 +3,7 @@
 
 export const GUIDES_PATH = "/guides/";
 
-/** Where a guide lives inside saitobench: /<lang>/saitobench/guides/<slug>/. One slug for both languages. */
+/** Where a guide lives inside Saitobench: /guides/<slug>/, under /en in English. One slug for both languages. */
 export const guidePath = (slug: string) => `${GUIDES_PATH}${slug}/`;
 
 /** Every guide's slug, in hub order; tests/unit/guides.test.ts keeps it equal to the topics' slugs. */
