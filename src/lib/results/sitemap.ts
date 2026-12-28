@@ -79,6 +79,8 @@ export function sitemapXml(runs: Readonly<Record<string, string>>): string {
     );
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
+        // Makes it readable in a browser (static/sitemap.css).
+        '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
         ...urls,
         "</urlset>",
