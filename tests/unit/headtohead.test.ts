@@ -252,6 +252,10 @@ describe("committed results", () => {
         runs[x.id] = "2026-12-07";
         const xml = sitemapXml(runs);
         expect(xml.match(/<url>/g)?.length).toBe(paths.length * 2);
+        // Chrome shows bare text when a sitemap has xhtml:link and no stylesheet.
+        expect(xml).toContain(
+            '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
+        );
         // Each page's lastmod is the latest run it shows.
         const lastmodOf = (path: string) =>
             xml.match(
